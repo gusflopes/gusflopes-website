@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gusflopes.dev — Tecnologia e negócio, partes do mesmo sistema.</title>
+  <meta name="description" content="Arquitetura, plataformas e IA aplicada por Gustavo Lopes. Advogado, contador e engenheiro de software." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --bg-badge: #fafafa;
+      --bg-field: #f6f5f5;
+      --bg-dot: #e7e5e5;
+      --surface-card: #f7f6f7;
+      --surface-row-start: #f6f4f7;
+      --surface-row-end: #f9f8f9;
+      --surface-input: #f7f7f7;
+      --ink-primary: #111111;
+      --ink-muted: #888888;
+      --ink-inactive: #777777;
+      --ink-body: #666666;
+      --accent: #ff4d00;
+      --accent-hover: #e3460a;
+      --btn-dark: #151515;
+      --btn-dark-hover: #000000;
+      --dark-ground: #0e0e0e;
+      --dark-board: #1a1a1a;
+      --dark-border: #262626;
+      --dark-ring: #333333;
+      --on-dark: #ffffff;
+      --status-green: #3fb950;
+      --hairline-light: #eeeeee;
+      --container: 1230px;
+      --gutter: 105px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container) + var(--gutter) * 2);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Icons */
+    .icon {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* Header */
+    .site-header {
+      padding-top: 28px;
+      padding-bottom: 12px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--accent);
+      outline: none;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 11px 18px;
+      border-radius: 6px;
+      background-color: var(--ink-primary);
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      transition: background-color 150ms ease, transform 100ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      background-color: var(--btn-dark-hover);
+    }
+
+    .btn-header:active {
+      transform: translateY(1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 112px;
+      padding-bottom: 128px;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-portrait {
+      width: 96px;
+      height: 96px;
+      border-radius: 9999px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 36px;
+      background-color: #ececec;
+    }
+
+    .hero-title {
+      font-size: 64px;
+      line-height: 69px;
+      font-weight: 600;
+      letter-spacing: -2.2px;
+      color: var(--ink-primary);
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-title .line-mask,
+    .reveal-title .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+      margin-bottom: -4px;
+    }
+
+    .hero-title .line-inner,
+    .reveal-title .line-inner {
+      display: block;
+    }
+
+    .tone-muted {
+      color: var(--ink-muted);
+    }
+
+    .hero-subline {
+      margin: 22px auto 0;
+      max-width: 560px;
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .hero-actions {
+      margin-top: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark,
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 16px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: #ffffff;
+      transition: background-color 150ms ease, transform 100ms ease;
+    }
+
+    .btn-dark {
+      background-color: var(--btn-dark);
+    }
+
+    .btn-dark:hover {
+      background-color: var(--btn-dark-hover);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-dark .btn-arrow,
+    .btn-accent .btn-arrow {
+      transition: transform 150ms ease;
+    }
+
+    .btn-dark:hover .btn-arrow,
+    .btn-accent:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    .btn-dark:active,
+    .btn-accent:active {
+      transform: translateY(1px);
+    }
+
+    /* Weekly Index */
+    .weekly-section {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .weekly-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      min-height: 520px;
+    }
+
+    .weekly-index {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .weekly-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      width: 100%;
+      text-align: left;
+      padding: 28px 32px;
+      border-radius: 10px;
+      background: transparent;
+      transition: background 180ms ease;
+    }
+
+    .weekly-row.is-active {
+      background: linear-gradient(90deg, var(--surface-row-start) 0%, var(--surface-row-end) 100%);
+    }
+
+    .weekly-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: var(--ink-muted);
+      margin-top: 12px;
+      flex-shrink: 0;
+      transition: background-color 180ms ease;
+    }
+
+    .weekly-row.is-active .weekly-dot,
+    .weekly-row:hover .weekly-dot {
+      background-color: var(--accent);
+    }
+
+    .weekly-row-title {
+      display: block;
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      letter-spacing: -0.6px;
+      color: var(--ink-inactive);
+      transition: color 180ms ease;
+    }
+
+    .weekly-row.is-active .weekly-row-title,
+    .weekly-row:hover .weekly-row-title {
+      color: var(--ink-primary);
+    }
+
+    .weekly-row-desc {
+      display: block;
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .featured-card {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--hairline-light);
+      border-radius: 12px;
+      padding: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+      color: var(--ink-muted);
+    }
+
+    .eyebrow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .featured-title {
+      margin-top: 20px;
+      font-size: 28px;
+      line-height: 35px;
+      font-weight: 600;
+      letter-spacing: -0.6px;
+      color: var(--ink-primary);
+    }
+
+    .featured-excerpt {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-muted);
+    }
+
+    .featured-action {
+      margin-top: 28px;
+    }
+
+    /* Ecosystem */
+    .ecosystem-section {
+      padding-top: 196px;
+      padding-bottom: 140px;
+    }
+
+    .section-headline {
+      margin-top: 28px;
+      font-size: 48px;
+      line-height: 54px;
+      font-weight: 600;
+      letter-spacing: -1.4px;
+      color: var(--ink-primary);
+    }
+
+    .ecosystem-field {
+      margin-top: 96px;
+      background-color: var(--bg-field);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border-radius: 16px;
+      padding: 72px 56px 64px;
+    }
+
+    .eco-grid-top {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .eco-grid-bottom {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .eco-card {
+      background-color: var(--surface-card);
+      border: 1px solid rgba(17, 17, 17, 0.04);
+      border-radius: 16px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 224px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background-color: var(--bg-badge);
+      border: 1px solid rgba(17, 17, 17, 0.05);
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .status-badge.is-live {
+      color: var(--status-green);
+    }
+
+    .status-badge.is-idea {
+      color: var(--accent);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .status-badge.is-live .status-dot {
+      background-color: var(--status-green);
+    }
+
+    .status-badge.is-idea .status-dot {
+      background-color: var(--accent);
+    }
+
+    .eco-card-body {
+      margin-top: 36px;
+    }
+
+    .eco-card-name {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      color: var(--ink-primary);
+    }
+
+    .eco-card-desc {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* Homelab */
+    .homelab-section {
+      background-color: var(--dark-ground);
+      color: var(--on-dark);
+      padding-top: 120px;
+      padding-bottom: 136px;
+      overflow: hidden;
+    }
+
+    .homelab-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .homelab-title-wrap {
+      max-width: 680px;
+    }
+
+    .homelab-section .section-headline {
+      color: var(--on-dark);
+    }
+
+    .homelab-desc {
+      margin-top: 24px;
+      max-width: 680px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* Layer Tabs */
+    .layer-tabs {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--dark-border);
+    }
+
+    .layer-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      background-color: #ffffff;
+      border-radius: 6px;
+      transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1), width 220ms cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .layer-tab {
+      position: relative;
+      z-index: 1;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 200ms ease;
+      white-space: nowrap;
+    }
+
+    .layer-tab.is-active {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .layer-tab:hover:not(.is-active) {
+      color: #ffffff;
+    }
+
+    /* System Diagram */
+    .diagram-stage {
+      position: relative;
+      margin-top: 72px;
+      padding-top: 38px;
+    }
+
+    .diagram-planes {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+    }
+
+    .diagram-plane {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 36px;
+      border: 1px solid var(--dark-ring);
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(14,14,14,0) 100%);
+    }
+
+    .diagram-plane.p1 {
+      top: 0;
+      width: 78%;
+      opacity: 0.35;
+    }
+
+    .diagram-plane.p2 {
+      top: 12px;
+      width: 86%;
+      opacity: 0.55;
+    }
+
+    .diagram-plane.p3 {
+      top: 24px;
+      width: 93%;
+      opacity: 0.78;
+    }
+
+    .diagram-board-wrap {
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    }
+
+    .diagram-board {
+      position: relative;
+      background-color: var(--dark-board);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      padding: 56px 40px;
+      box-shadow: 0 0 0 1px var(--dark-ring), 0 0 24px var(--dark-ground);
+      overflow: hidden;
+    }
+
+    /* Corner Brackets */
+    .bracket {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #444444;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+      transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease;
+    }
+
+    .bracket-tl {
+      top: 14px;
+      left: 14px;
+      border-width: 1.5px 0 0 1.5px;
+    }
+
+    .bracket-tr {
+      top: 14px;
+      right: 14px;
+      border-width: 1.5px 1.5px 0 0;
+    }
+
+    .bracket-bl {
+      bottom: 14px;
+      left: 14px;
+      border-width: 0 0 1.5px 1.5px;
+    }
+
+    .bracket-br {
+      bottom: 14px;
+      right: 14px;
+      border-width: 0 1.5px 1.5px 0;
+    }
+
+    .diagram-board.is-pre-reveal .bracket-tl { transform: translate(-8px, -8px); opacity: 0.4; }
+    .diagram-board.is-pre-reveal .bracket-tr { transform: translate(8px, -8px); opacity: 0.4; }
+    .diagram-board.is-pre-reveal .bracket-bl { transform: translate(-8px, 8px); opacity: 0.4; }
+    .diagram-board.is-pre-reveal .bracket-br { transform: translate(8px, 8px); opacity: 0.4; }
+
+    /* Connectors background SVG */
+    .diagram-connectors {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .diagram-rows {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .diagram-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      transition: opacity 200ms ease;
+    }
+
+    .diagram-row.is-dimmed {
+      opacity: 0.32;
+    }
+
+    .diagram-row.is-highlighted .chip {
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      background-color: #202020;
+    }
+
+    .diagram-row.is-highlighted .chip .icon {
+      color: #ffffff;
+    }
+
+    .diagram-row-middle {
+      display: grid;
+      grid-template-columns: 1fr 220px 1fr;
+      align-items: center;
+      gap: 24px;
+      padding: 8px 0;
+    }
+
+    .middle-side {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .middle-side.left {
+      justify-content: flex-end;
+    }
+
+    .middle-side.right {
+      justify-content: flex-start;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background-color: #161616;
+      border: 1px solid var(--dark-border);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: #cccccc;
+      transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+      white-space: nowrap;
+    }
+
+    .chip .icon {
+      width: 15px;
+      height: 15px;
+      color: #888888;
+      transition: color 200ms ease;
+    }
+
+    /* Core Hub */
+    .core-hub {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      border-radius: 20px;
+      background: radial-gradient(circle at 75% 22%, rgba(255, 77, 0, 0.14) 0%, #141414 60%);
+      border: 1px solid rgba(255, 77, 0, 0.55);
+      box-shadow:
+        inset -1px 1px 0 rgba(255, 77, 0, 0.75),
+        0 0 36px rgba(255, 77, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+      transition: border-color 500ms ease, box-shadow 500ms ease;
+    }
+
+    .diagram-board.is-pre-reveal .core-hub {
+      border-color: var(--dark-border);
+      box-shadow: none;
+    }
+
+    .core-hub-icon {
+      width: 34px;
+      height: 34px;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .core-hub-title {
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .core-hub-sub {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* Homelab Stats & CTA Bar */
+    .homelab-meta {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .homelab-stats {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 15px;
+      line-height: 20px;
+      color: var(--ink-muted);
+    }
+
+    .homelab-stats strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .homelab-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 500;
+      color: #ffffff;
+      transition: color 150ms ease;
+    }
+
+    .homelab-cta:hover {
+      color: var(--accent);
+    }
+
+    /* Newsletter */
+    .newsletter-section {
+      background-color: var(--bg-paper);
+      padding-top: 132px;
+      padding-bottom: 120px;
+    }
+
+    .newsletter-body {
+      margin-top: 22px;
+      max-width: 640px;
+      font-size: 18px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    .newsletter-form {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--surface-input);
+      border: 1.5px solid transparent;
+      border-radius: 6px;
+      padding: 18px 20px 18px 28px;
+      min-height: 90px;
+      transition: border-color 150ms ease;
+    }
+
+    .newsletter-form:focus-within {
+      border-color: var(--accent);
+    }
+
+    .newsletter-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .newsletter-input-wrap .icon {
+      width: 20px;
+      height: 20px;
+      color: var(--ink-muted);
+    }
+
+    .newsletter-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .newsletter-submit {
+      padding: 16px 26px;
+      white-space: nowrap;
+    }
+
+    .newsletter-feedback {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--status-green);
+      min-height: 22px;
+    }
+
+    /* Sobre strip */
+    .sobre-strip {
+      padding-top: 32px;
+      padding-bottom: 32px;
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .sobre-text {
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--ink-muted);
+      max-width: 820px;
+    }
+
+    .sobre-text strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--hairline-light);
+      padding-top: 56px;
+      padding-bottom: 40px;
+      min-height: 180px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 15px;
+      line-height: 20px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+    }
+
+    .footer-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .footer-link .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Motion states (JS-enhanced, visible by default if JS fails) */
+    .js-ready .hero-title .line-inner {
+      transform: translateY(105%);
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready.is-loaded .hero-title .line-inner {
+      transform: translateY(0);
+    }
+
+    .js-ready .hero-subline,
+    .js-ready .hero-actions {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .js-ready.is-loaded .hero-subline,
+    .js-ready.is-loaded .hero-actions {
+      opacity: 1;
+    }
+
+    .js-ready .weekly-row {
+      opacity: 0;
+      transition: opacity 300ms ease, background 180ms ease;
+    }
+
+    .js-ready.is-loaded .weekly-row {
+      opacity: 1;
+    }
+
+    .js-ready .eco-card {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 500ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .eco-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-ready .newsletter-section .reveal-title .line-inner {
+      transform: translateY(105%);
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-ready .newsletter-section.is-visible .reveal-title .line-inner {
+      transform: translateY(0);
+    }
+
+    .js-ready .newsletter-form {
+      opacity: 0;
+      transition: opacity 400ms ease 200ms, border-color 150ms ease;
+    }
+
+    .js-ready .newsletter-section.is-visible .newsletter-form {
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      :root {
+        --gutter: 40px;
+      }
+
+      .weekly-grid {
+        gap: 40px;
+      }
+
+      .eco-grid-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .eco-grid-bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .diagram-row-middle {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .middle-side.left,
+      .middle-side.right {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .nav-list {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 72px;
+        padding-bottom: 84px;
+        min-height: auto;
+      }
+
+      .hero-portrait {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 28px;
+      }
+
+      .hero-title {
+        font-size: 40px;
+        line-height: 44px;
+        letter-spacing: -1.4px;
+      }
+
+      .section-headline {
+        font-size: 32px;
+        line-height: 37px;
+        letter-spacing: -0.9px;
+      }
+
+      .weekly-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .weekly-row {
+        padding: 20px;
+      }
+
+      .weekly-row-title {
+        font-size: 22px;
+        line-height: 28px;
+      }
+
+      .featured-card {
+        padding: 28px;
+      }
+
+      .featured-title {
+        font-size: 22px;
+        line-height: 29px;
+      }
+
+      .ecosystem-section {
+        padding-top: 112px;
+        padding-bottom: 96px;
+      }
+
+      .ecosystem-field {
+        margin-top: 48px;
+        padding: 32px 20px;
+      }
+
+      .eco-grid-top,
+      .eco-grid-bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .eco-card {
+        padding: 28px;
+        min-height: auto;
+      }
+
+      .homelab-section {
+        padding-top: 88px;
+        padding-bottom: 96px;
+      }
+
+      .homelab-header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+
+      .layer-tabs {
+        flex-wrap: wrap;
+      }
+
+      .diagram-board {
+        padding: 36px 20px;
+      }
+
+      .newsletter-section {
+        padding-top: 88px;
+        padding-bottom: 88px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+      }
+
+      .newsletter-submit {
+        width: 100%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 150ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .js-ready .hero-title .line-inner,
+      .js-ready .newsletter-section .reveal-title .line-inner,
+      .js-ready .eco-card {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      .js-ready .hero-subline,
+      .js-ready .hero-actions,
+      .js-ready .weekly-row,
+      .js-ready .newsletter-form {
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="gusflopes.dev início">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="14" fill="#111111" />
+          <path d="M19.5 10.5V8.5H9.5V19.5H19.5V13.5H14V15.5H17.2V17.4H11.7V10.6H19.5V10.5Z" fill="#ffffff" />
+        </svg>
+        <span>gusflopes.dev</span>
+      </a>
+
+      <div class="header-right">
+        <nav aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a href="#semana" class="nav-link">Notícias</a></li>
+            <li><a href="#semana" class="nav-link">Análise</a></li>
+            <li><a href="#semana" class="nav-link">Radar</a></li>
+            <li><a href="#semana" class="nav-link">Artigos</a></li>
+            <li><a href="#ecossistema" class="nav-link">Ferramentas</a></li>
+            <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          </ul>
+        </nav>
+        <a href="#newsletter" class="btn-header">Assinar Newsletter</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <img
+        src="img0.jpg"
+        alt="Retrato de Gustavo Lopes, advogado, contador e engenheiro de software"
+        width="96"
+        height="96"
+        class="hero-portrait"
+        data-img="0"
+      />
+      <h1 class="hero-title">
+        <span class="line-mask"><span class="line-inner" style="transition-delay: 0ms;">Tecnologia e negócio,</span></span>
+        <span class="line-mask"><span class="line-inner tone-muted" style="transition-delay: 120ms;">partes do mesmo sistema.</span></span>
+      </h1>
+      <p class="hero-subline" style="transition-delay: 320ms;">
+        Arquitetura, plataformas e IA aplicada por Gustavo Lopes.
+      </p>
+      <div class="hero-actions" style="transition-delay: 320ms;">
+        <a href="#semana" class="btn-dark">
+          <span>Ler análise completa</span>
+          <svg class="icon btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="13 6 19 12 13 18"></polyline>
+          </svg>
+        </a>
+        <a href="#newsletter" class="btn-accent">
+          <span>Assinar newsletter</span>
+          <svg class="icon btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="13 6 19 12 13 18"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- O que sai toda semana -->
+    <section id="semana" class="weekly-section container" aria-label="O que sai toda semana">
+      <div class="weekly-grid">
+        <div class="weekly-index" role="tablist" aria-label="Editorias semanais">
+          <button type="button" class="weekly-row" role="tab" aria-selected="false" data-key="noticias" style="transition-delay: 420ms;">
+            <span class="weekly-dot" aria-hidden="true"></span>
+            <span>
+              <span class="weekly-row-title">Notícias</span>
+              <span class="weekly-row-desc">Curadoria diária de IA e tecnologia</span>
+            </span>
+          </button>
+
+          <button type="button" class="weekly-row is-active" role="tab" aria-selected="true" data-key="analise" style="transition-delay: 480ms;">
+            <span class="weekly-dot" aria-hidden="true"></span>
+            <span>
+              <span class="weekly-row-title">Análise da semana</span>
+              <span class="weekly-row-desc">Ensaio autoral sobre o que mudou e por que importa</span>
+            </span>
+          </button>
+
+          <button type="button" class="weekly-row" role="tab" aria-selected="false" data-key="radar" style="transition-delay: 540ms;">
+            <span class="weekly-dot" aria-hidden="true"></span>
+            <span>
+              <span class="weekly-row-title">Radar</span>
+              <span class="weekly-row-desc">Tecnologias que valem a pena adotar ou evitar</span>
+            </span>
+          </button>
+
+          <button type="button" class="weekly-row" role="tab" aria-selected="false" data-key="artigos" style="transition-delay: 600ms;">
+            <span class="weekly-dot" aria-hidden="true"></span>
+            <span>
+              <span class="weekly-row-title">Artigos</span>
+              <span class="weekly-row-desc">Guias técnicos e ensaios profundos</span>
+            </span>
+          </button>
+        </div>
+
+        <article class="featured-card" aria-live="polite">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="featured-eyebrow">ANÁLISE DA SEMANA</span>
+          </div>
+          <h2 id="featured-title" class="featured-title">
+            O Fim da Linha de Comando: Por Que o Futuro do Code Agent é o Agente Autônomo (e Como a Hub67 Está Se Preparando Para Ele)
+          </h2>
+          <div class="featured-action">
+            <a id="featured-cta" href="#newsletter" class="btn-dark">
+              <span id="featured-cta-label">Ler análise completa</span>
+              <svg class="icon btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- O Ecossistema -->
+    <section id="ecossistema" class="ecosystem-section container">
+      <div class="eyebrow">O ECOSSISTEMA</div>
+      <h2 class="section-headline">
+        Plataformas e produtos<br />
+        <span class="tone-muted">construídos em conjunto.</span>
+      </h2>
+
+      <div class="ecosystem-field">
+        <div class="eco-grid-top">
+          <article class="eco-card" style="transition-delay: 0ms;">
+            <span class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              em breve
+            </span>
+            <div class="eco-card-body">
+              <h3 class="eco-card-name">hub67.ai</h3>
+              <p class="eco-card-desc">A holding que contrata e cresce</p>
+            </div>
+          </article>
+
+          <article class="eco-card" style="transition-delay: 70ms;">
+            <span class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              em breve
+            </span>
+            <div class="eco-card-body">
+              <h3 class="eco-card-name">HubLaw</h3>
+              <p class="eco-card-desc">Legaltech de IA para escritórios de advocacia</p>
+            </div>
+          </article>
+
+          <article class="eco-card" style="transition-delay: 140ms;">
+            <span class="status-badge is-idea">
+              <span class="status-dot" aria-hidden="true"></span>
+              em ideia
+            </span>
+            <div class="eco-card-body">
+              <h3 class="eco-card-name">Shelfye</h3>
+              <p class="eco-card-desc">Marketplace digital para criadores e empresas</p>
+            </div>
+          </article>
+
+          <article class="eco-card" style="transition-delay: 210ms;">
+            <span class="status-badge is-live">
+              <span class="status-dot" aria-hidden="true"></span>
+              no ar
+            </span>
+            <div class="eco-card-body">
+              <h3 class="eco-card-name">Pesquisa (P&amp;D)</h3>
+              <p class="eco-card-desc">Sessões de pesquisa sobre agentes, ferramentas e design</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="eco-grid-bottom">
+          <article class="eco-card" style="transition-delay: 280ms;">
+            <span class="status-badge is-live">
+              <span class="status-dot" aria-hidden="true"></span>
+              no ar
+            </span>
+            <div class="eco-card-body">
+              <h3 class="eco-card-name">Simulador da Reforma Tributária</h3>
+              <p class="eco-card-desc">Diagnóstico e simulação no motor oficial da Receita Federal</p>
+            </div>
+          </article>
+
+          <article class="eco-card" style="transition-delay: 350ms;">
+            <span class="status-badge is-live">
+              <span class="status-dot" aria-hidden="true"></span>
+              no ar
+            </span>
+            <div class="eco-card-body">
+              <h3 class="eco-card-name">Plataforma de Dados</h3>
+              <p class="eco-card-desc">Infraestrutura de dados e analytics para o ecossistema</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- O Homelab -->
+    <section id="homelab" class="homelab-section">
+      <div class="container">
+        <div class="homelab-header">
+          <div class="homelab-title-wrap">
+            <div class="eyebrow">O HOMELAB</div>
+            <h2 class="section-headline">
+              Infraestrutura de empresa<br />
+              <span class="tone-muted">rodando em casa.</span>
+            </h2>
+          </div>
+
+          <div class="layer-tabs" role="tablist" aria-label="Camadas do homelab">
+            <div class="layer-pill" id="layer-pill" aria-hidden="true"></div>
+            <button type="button" class="layer-tab is-active" role="tab" aria-selected="true" data-layer="0">Hardware</button>
+            <button type="button" class="layer-tab" role="tab" aria-selected="false" data-layer="1">Cluster</button>
+            <button type="button" class="layer-tab" role="tab" aria-selected="false" data-layer="2">Plataforma</button>
+            <button type="button" class="layer-tab" role="tab" aria-selected="false" data-layer="3">Agentes</button>
+            <button type="button" class="layer-tab" role="tab" aria-selected="false" data-layer="4">Produtos</button>
+          </div>
+        </div>
+
+        <p class="homelab-desc">
+          K3s, GitOps e agentes de IA sempre ligados. O laboratório onde todos os produtos do ecossistema nascem e são testados antes de ir para produção.
+        </p>
+
+        <!-- Diagram -->
+        <div class="diagram-stage" role="region" aria-label="Diagrama de camadas do homelab">
+          <div class="diagram-planes" aria-hidden="true">
+            <div class="diagram-plane p1"></div>
+            <div class="diagram-plane p2"></div>
+            <div class="diagram-plane p3"></div>
+          </div>
+
+          <div class="diagram-board-wrap">
+            <div class="diagram-board is-pre-reveal" id="diagram-board">
+              <span class="bracket bracket-tl" aria-hidden="true"></span>
+              <span class="bracket bracket-tr" aria-hidden="true"></span>
+              <span class="bracket bracket-bl" aria-hidden="true"></span>
+              <span class="bracket bracket-br" aria-hidden="true"></span>
+
+              <!-- Vertical connectors & orange nodes -->
+              <svg class="diagram-connectors" viewBox="0 0 1150 540" preserveAspectRatio="none" aria-hidden="true">
+                <g stroke="#262626" stroke-width="1">
+                  <line x1="180" y1="70" x2="180" y2="470" />
+                  <line x1="380" y1="70" x2="380" y2="470" />
+                  <line x1="575" y1="70" x2="575" y2="470" />
+                  <line x1="770" y1="70" x2="770" y2="470" />
+                  <line x1="970" y1="70" x2="970" y2="470" />
+                </g>
+                <g fill="#ff4d00">
+                  <circle cx="180" cy="148" r="2.5" />
+                  <circle cx="380" cy="212" r="2.5" />
+                  <circle cx="575" cy="118" r="3" />
+                  <circle cx="575" cy="422" r="3" />
+                  <circle cx="770" cy="212" r="2.5" />
+                  <circle cx="970" cy="392" r="2.5" />
+                </g>
+              </svg>
+
+              <div class="diagram-rows">
+                <!-- Row 0: Hardware -->
+                <div class="diagram-row is-highlighted" data-layer-row="0">
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"></rect><rect x="3" y="14" width="18" height="6" rx="1"></rect><line x1="7" y1="7" x2="7.01" y2="7"></line><line x1="7" y1="17" x2="7.01" y2="17"></line></svg>
+                    Raspberry Pi 5
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"></rect><rect x="3" y="14" width="18" height="6" rx="1"></rect><line x1="7" y1="7" x2="7.01" y2="7"></line><line x1="7" y1="17" x2="7.01" y2="17"></line></svg>
+                    Ubuntu Server
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+                    K3s
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+                    ArgoCD
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    Tailscale
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path></svg>
+                    PostgreSQL
+                  </span>
+                </div>
+
+                <!-- Row 1: Cluster -->
+                <div class="diagram-row" data-layer-row="1">
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    OpenTelemetry
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path></svg>
+                    ClickHouse
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+                    Langfuse
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    MCP Gateway
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v8M8 12h8"></path></svg>
+                    Ollama
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    vLLM
+                  </span>
+                </div>
+
+                <!-- Row 2: Plataforma + Core Hub -->
+                <div class="diagram-row diagram-row-middle" data-layer-row="2">
+                  <div class="middle-side left">
+                    <span class="chip">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      N8n
+                    </span>
+                    <span class="chip">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline></svg>
+                      HubSpot CRM
+                    </span>
+                    <span class="chip">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                      ERP Financeiro
+                    </span>
+                  </div>
+
+                  <div class="core-hub">
+                    <svg class="core-hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                      <polyline points="2 12 12 17 22 12"></polyline>
+                      <polyline points="2 17 12 22 22 17"></polyline>
+                    </svg>
+                    <div class="core-hub-title">homelab</div>
+                    <div class="core-hub-sub">core</div>
+                  </div>
+
+                  <div class="middle-side right">
+                    <span class="chip">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                      RAG Documental
+                    </span>
+                    <span class="chip">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Agente de Marketing
+                    </span>
+                    <span class="chip">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Agente de Vendas
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Row 3: Agentes -->
+                <div class="diagram-row" data-layer-row="3">
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v8M8 12h8"></path></svg>
+                    Agente de Suporte
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+                    Coletor DJEN
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><line x1="8" y1="8" x2="16" y2="8"></line></svg>
+                    Calculadora de CUST Jos.
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+                    Simulador de Reforma Trib.
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M9 12l2 2 4-4"></path></svg>
+                    Agente de Compliance
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+                    Agente de Pesquisa Jur.
+                  </span>
+                </div>
+
+                <!-- Row 4: Produtos -->
+                <div class="diagram-row" data-layer-row="4">
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"></rect><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    App de Atendimento
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    Plataforma de Dados
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"></rect><rect x="3" y="14" width="18" height="6" rx="1"></rect></svg>
+                    DataLab (Scraping)
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+                    Backend ERP
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+                    Backend HubLaw
+                  </span>
+                  <span class="chip">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    Agente de RAG
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="homelab-meta">
+          <div class="homelab-stats">
+            <span><strong>4 nós</strong> (3 Raspberry Pi 5 + 1 worker amd64 GPU)</span>
+            <span>·</span>
+            <span><strong>~20 aplicações</strong></span>
+            <span>·</span>
+            <span><strong>1 único sistema de alertas</strong></span>
+          </div>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="homelab-cta">
+            <span>Acompanhe a série Configurando meu Home Lab</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="8 7 17 7 17 16"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="newsletter-section container">
+      <div class="eyebrow">NEWSLETTER</div>
+      <h2 class="section-headline reveal-title">
+        <span class="line-mask"><span class="line-inner" style="transition-delay: 0ms;">Tecnologia e negócio,</span></span>
+        <span class="line-mask"><span class="line-inner tone-muted" style="transition-delay: 100ms;">sem o hype.</span></span>
+      </h2>
+      <p class="newsletter-body">
+        Toda semana: o que mudou em IA, por que importa para quem trabalha ou empreende, e uma coisa prática para testar. Sem hype.
+      </p>
+
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <div class="newsletter-input-wrap">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+          <input
+            type="email"
+            id="newsletter-email"
+            class="newsletter-input"
+            placeholder="seu@email.com"
+            aria-label="Seu endereço de e-mail"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-accent newsletter-submit">
+          <span>Assinar newsletter</span>
+          <svg class="icon btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="13 6 19 12 13 18"></polyline>
+          </svg>
+        </button>
+      </form>
+      <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre-strip container" aria-label="Sobre Gustavo Lopes">
+      <p class="sobre-text">
+        <strong>Sobre Gustavo Lopes:</strong> advogado, contador e engenheiro de software — aplico Direito e Contabilidade para resolver problemas de negócio com tecnologia e IA.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 gusflopes.dev</div>
+
+      <ul class="footer-links">
+        <li>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+            LinkedIn
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+            YouTube
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+            GitHub
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+            Instagram
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-link">
+            X
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://bsky.app" target="_blank" rel="noopener noreferrer" class="footer-link">
+            Bluesky
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#newsletter" class="footer-link">Newsletter</a>
+        </li>
+      </ul>
+
+      <a href="#sobre" class="footer-link">Sobre o projeto</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reducedMotion) {
+          document.documentElement.classList.add('js-ready');
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              document.documentElement.classList.add('is-loaded');
+            });
+          });
+        }
+
+        // Scroll reveals
+        var ecoCards = document.querySelectorAll('.eco-card');
+        var diagramBoard = document.getElementById('diagram-board');
+        var newsletterSection = document.getElementById('newsletter');
+
+        if ('IntersectionObserver' in window && !reducedMotion) {
+          var revealObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var el = entry.target;
+              if (el.id === 'diagram-board') {
+                el.classList.remove('is-pre-reveal');
+              } else {
+                el.classList.add('is-visible');
+              }
+              observer.unobserve(el);
+            });
+          }, { threshold: 0.15 });
+
+          ecoCards.forEach(function (card) { revealObserver.observe(card); });
+          if (diagramBoard) revealObserver.observe(diagramBoard);
+          if (newsletterSection) revealObserver.observe(newsletterSection);
+        } else {
+          ecoCards.forEach(function (card) { card.classList.add('is-visible'); });
+          if (diagramBoard) diagramBoard.classList.remove('is-pre-reveal');
+          if (newsletterSection) newsletterSection.classList.add('is-visible');
+        }
+
+        // Weekly interactive index
+        var weeklyData = {
+          noticias: {
+            eyebrow: 'NOTÍCIAS',
+            title: 'Curadoria Diária de IA: Os Novos Modelos de Raciocínio, MCP em Produção e o Impacto Real em Times de Engenharia',
+            cta: 'Ver curadoria do dia'
+          },
+          analise: {
+            eyebrow: 'ANÁLISE DA SEMANA',
+            title: 'O Fim da Linha de Comando: Por Que o Futuro do Code Agent é o Agente Autônomo (e Como a Hub67 Está Se Preparando Para Ele)',
+            cta: 'Ler análise completa'
+          },
+          radar: {
+            eyebrow: 'RADAR',
+            title: 'Tech Radar 2026: O Que Adotar, Testar, Avaliar e Evitar em Arquitetura de Agentes e Dados',
+            cta: 'Explorar o radar'
+          },
+          artigos: {
+            eyebrow: 'ARTIGOS',
+            title: 'Engenharia, Negócios e Bastidores: Como Estruturar um ERP Financeiro e Jurídico com MCP Sem Perder Previsibilidade',
+            cta: 'Ler artigos'
+          }
+        };
+
+        var weeklyRows = document.querySelectorAll('.weekly-row');
+        var featuredEyebrow = document.getElementById('featured-eyebrow');
+        var featuredTitle = document.getElementById('featured-title');
+        var featuredCtaLabel = document.getElementById('featured-cta-label');
+
+        weeklyRows.forEach(function (row) {
+          row.addEventListener('click', function () {
+            var key = row.getAttribute('data-key');
+            var data = weeklyData[key];
+            if (!data) return;
+
+            weeklyRows.forEach(function (r) {
+              r.classList.remove('is-active');
+              r.setAttribute('aria-selected', 'false');
+            });
+            row.classList.add('is-active');
+            row.setAttribute('aria-selected', 'true');
+
+            if (featuredEyebrow) featuredEyebrow.textContent = data.eyebrow;
+            if (featuredTitle) featuredTitle.textContent = data.title;
+            if (featuredCtaLabel) featuredCtaLabel.textContent = data.cta;
+          });
+        });
+
+        // Homelab layer tabs & sliding pill
+        var layerTabs = document.querySelectorAll('.layer-tab');
+        var layerPill = document.getElementById('layer-pill');
+        var diagramRows = document.querySelectorAll('[data-layer-row]');
+
+        function setLayer(index) {
+          var activeTab = layerTabs[index];
+          if (!activeTab) return;
+
+          layerTabs.forEach(function (tab, i) {
+            var isCurrent = i === index;
+            tab.classList.toggle('is-active', isCurrent);
+            tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          });
+
+          if (layerPill) {
+            layerPill.style.width = activeTab.offsetWidth + 'px';
+            layerPill.style.transform = 'translateX(' + (activeTab.offsetLeft - 4) + 'px)';
+          }
+
+          diagramRows.forEach(function (row) {
+            var rowIdx = parseInt(row.getAttribute('data-layer-row'), 10);
+            if (rowIdx === index) {
+              row.classList.add('is-highlighted');
+              row.classList.remove('is-dimmed');
+            } else {
+              row.classList.remove('is-highlighted');
+              row.classList.add('is-dimmed');
+            }
+          });
+        }
+
+        layerTabs.forEach(function (tab, index) {
+          tab.addEventListener('mouseenter', function () { setLayer(index); });
+          tab.addEventListener('click', function () { setLayer(index); });
+          tab.addEventListener('focus', function () { setLayer(index); });
+        });
+
+        window.addEventListener('resize', function () {
+          var current = Array.prototype.findIndex.call(layerTabs, function (t) {
+            return t.classList.contains('is-active');
+          });
+          setLayer(current >= 0 ? current : 0);
+        });
+
+        setLayer(0);
+
+        // Newsletter form feedback
+        var form = document.getElementById('newsletter-form');
+        var emailInput = document.getElementById('newsletter-email');
+        var feedback = document.getElementById('newsletter-feedback');
+
+        if (form && emailInput && feedback) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var value = emailInput.value.trim();
+            if (!value || value.indexOf('@') === -1 || value.indexOf('.') === -1) {
+              feedback.style.color = '#ff4d00';
+              feedback.textContent = 'Digite um endereço de e-mail válido para assinar.';
+              emailInput.focus();
+              return;
+            }
+            feedback.style.color = '#3fb950';
+            feedback.textContent = 'Inscrição registrada. Confira sua caixa de entrada na próxima edição.';
+            emailInput.value = '';
+          });
+        }
+      } catch (err) {
+        // Keep page completely usable if anything fails
+        document.documentElement.classList.remove('js-ready');
+      }
+    })();
+  </script>
+</body>
+</html>

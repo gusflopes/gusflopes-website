@@ -4,6 +4,7 @@ import { Services } from '../Services';
 import { LatestContent, type FeaturedVideo } from '../LatestContent';
 import { Eixos, type EixoResumo } from '../Eixos';
 import { Ferramenta } from '../Ferramenta';
+import { Ecossistema } from '../Ecossistema';
 import type { FundoResponsivo } from '../../lib/imagens';
 
 interface HomePageProps {
@@ -22,6 +23,8 @@ export function HomePage({ recente, video, eixos = [], fundo }: HomePageProps) {
           → noite (close da ferramenta) → papel (o que contratar) → fita → noite. Nenhum trecho escuro
           longo: o vídeo saiu da noite e o quadro deixou de encostar no close. */}
       <Eixos eixos={eixos} />
+      {/* design/juice: creme (ecossistema) → noite (homelab em camadas), antes do vídeo. */}
+      <Ecossistema />
       <LatestContent video={video} />
       <Themes fundo={fundo} />
       <Ferramenta />

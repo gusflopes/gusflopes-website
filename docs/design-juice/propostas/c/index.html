@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gusflopes.dev — Entre o Código e o Negócio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --bg-field: #f8f8f8;
+      --bg-chip: #fafafa;
+      --rule: #e5e5e5;
+      --rule-top: #111111;
+      --ink-primary: #050505;
+      --ink-card: #111111;
+      --ink-article: #222222;
+      --ink-intro: #333333;
+      --ink-muted: #888888;
+      --ink-desc: #777777;
+      --ink-placeholder: #999999;
+      --ink-faded: #aaaaaa;
+      --ink-homelab: #b5b5b5;
+
+      --tag-live-fg: #00875a;
+      --tag-live-bg: #e6f6ef;
+      --tag-build-fg: #b45309;
+      --tag-build-bg: #fef3c7;
+      --tag-idea-fg: #6b21ef;
+      --tag-idea-bg: #f3e8ff;
+
+      --door-orange-bg: #ff6525;
+      --door-orange-fg: #2b190c;
+      --door-orange-arrow: #d94e14;
+
+      --door-green-bg: #00875a;
+      --door-green-fg: #e6f6ef;
+      --door-green-arrow: #006e48;
+
+      --door-violet-bg: #6b21ef;
+      --door-violet-fg: #f3e8ff;
+      --door-violet-arrow: #5b1ebd;
+
+      --door-blue-bg: #1d4ed8;
+      --door-blue-fg: #dbeafe;
+      --door-blue-arrow: #1e40af;
+
+      --diag-border: #000000;
+      --diag-dash: #e2e2e2;
+      --diag-node: #f6f6f6;
+      --diag-base: #ececec;
+      --diag-plate-1: #dddddd;
+      --diag-plate-2: #eeeeee;
+      --diag-plate-3: #f7f7f7;
+
+      --font-sans: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* =========================================
+       TOP BAR / HEADER
+    ========================================= */
+    .topbar {
+      position: relative;
+      width: 100%;
+      min-height: 56px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg-paper);
+    }
+
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--rule-top);
+      transform-origin: left center;
+      animation: drawTopRule 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawTopRule {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 44px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      flex-shrink: 0;
+    }
+
+    .wordmark-main {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .wordmark-ext {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      margin-left: 2px;
+      line-height: 1;
+    }
+
+    .nav-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 56px;
+    }
+
+    .nav-chip {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      height: 22px;
+      background: var(--bg-chip);
+      pointer-events: none;
+      transition: left 200ms cubic-bezier(0.4, 0, 0.2, 1), width 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 0;
+    }
+
+    .nav-list {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 26px;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      padding: 3px 7px;
+      margin: 0 -7px;
+      display: inline-flex;
+      align-items: center;
+      height: 56px;
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .search-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border: 1px solid var(--rule);
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .search-chip:hover,
+    .search-chip:focus-visible {
+      border-color: var(--ink-muted);
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .search-chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-black {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      border-radius: 0;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-black:hover {
+      background: #1a1a1a;
+    }
+
+    .btn-black svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 150ms ease;
+    }
+
+    .btn-black:hover svg {
+      transform: translateY(2px);
+    }
+
+    /* =========================================
+       HERO SECTION
+    ========================================= */
+    .hero-band {
+      width: 100%;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-col {
+      max-width: 1048px;
+      margin: 0 auto;
+      padding: 76px 44px 72px;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+    }
+
+    .hero-headline {
+      font-family: var(--font-sans);
+      font-size: 56px;
+      line-height: 57px;
+      font-weight: 500;
+      letter-spacing: -2.4px;
+      color: var(--ink-primary);
+    }
+
+    .hero-line-wrap {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+      margin-bottom: -4px;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      animation: revealLine 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-line--second {
+      animation-delay: 120ms;
+    }
+
+    @keyframes revealLine {
+      to { transform: translateY(0); }
+    }
+
+    .hero-faded {
+      color: var(--ink-faded);
+    }
+
+    .hero-intro {
+      margin-top: 22px;
+      max-width: 490px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-intro);
+      opacity: 0;
+      animation: fadeInSimple 400ms ease 300ms forwards;
+    }
+
+    @keyframes fadeInSimple {
+      to { opacity: 1; }
+    }
+
+    /* =========================================
+       FOUR COLOURED DOORS
+    ========================================= */
+    .doors-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .door {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      padding: 0 18px;
+      border: 1px solid var(--door-border);
+      overflow: hidden;
+      transition: transform 120ms ease;
+    }
+
+    .door:active {
+      transform: translateY(1px);
+    }
+
+    .door-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--door-bg);
+      transform-origin: left center;
+      z-index: 0;
+    }
+
+    .doors-grid--hero .door-fill {
+      transform: scaleX(0);
+      animation: doorOpen 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @keyframes doorOpen {
+      to { transform: scaleX(1); }
+    }
+
+    .door-label,
+    .door-arrow {
+      position: relative;
+      z-index: 1;
+    }
+
+    .doors-grid--hero .door-label,
+    .doors-grid--hero .door-arrow {
+      opacity: 0;
+      animation: fadeInSimple 260ms ease forwards;
+      animation-delay: calc(var(--delay, 0ms) + 120ms);
+    }
+
+    .door-label {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--door-fg);
+    }
+
+    .door-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--door-arrow);
+      transition: transform 160ms ease;
+    }
+
+    .door-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .door:hover .door-arrow {
+      transform: translateX(4px);
+    }
+
+    .door--orange {
+      --door-bg: var(--door-orange-bg);
+      --door-fg: var(--door-orange-fg);
+      --door-arrow: var(--door-orange-arrow);
+      --door-border: var(--door-orange-fg);
+    }
+
+    .door--green {
+      --door-bg: var(--door-green-bg);
+      --door-fg: var(--door-green-fg);
+      --door-arrow: var(--door-green-arrow);
+      --door-border: var(--door-green-arrow);
+    }
+
+    .door--violet {
+      --door-bg: var(--door-violet-bg);
+      --door-fg: var(--door-violet-fg);
+      --door-arrow: var(--door-violet-arrow);
+      --door-border: var(--door-violet-arrow);
+    }
+
+    .door--blue {
+      --door-bg: var(--door-blue-bg);
+      --door-fg: var(--door-blue-fg);
+      --door-arrow: var(--door-blue-arrow);
+      --door-border: var(--door-blue-arrow);
+    }
+
+    /* =========================================
+       ECOSYSTEM SECTION
+    ========================================= */
+    .section-measure {
+      max-width: 1124px;
+      margin: 0 auto;
+    }
+
+    .page-pad {
+      padding-left: 44px;
+      padding-right: 44px;
+    }
+
+    .ecosystem {
+      padding-top: 96px;
+      padding-bottom: 88px;
+    }
+
+    .section-heading {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: var(--ink-primary);
+    }
+
+    .section-lead {
+      margin-top: 22px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .eco-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .eco-card {
+      position: relative;
+      border-radius: 12px;
+      padding: 32px 30px;
+      min-height: 236px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      transition: border-color 180ms ease;
+    }
+
+    .eco-card:hover {
+      border-color: #cccccc;
+    }
+
+    .eco-card-border-svg {
+      position: absolute;
+      inset: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .eco-card-border-rect {
+      fill: none;
+      stroke: var(--rule);
+      stroke-width: 1;
+      rx: 12;
+      ry: 12;
+    }
+
+    .js-animate .eco-card {
+      border-color: transparent;
+    }
+
+    .js-animate .eco-card.is-visible {
+      border-color: var(--rule);
+      transition: border-color 150ms ease 500ms;
+    }
+
+    .js-animate .eco-card-inner {
+      opacity: 0;
+      transition: opacity 300ms ease;
+      transition-delay: var(--card-content-delay, 220ms);
+    }
+
+    .js-animate .eco-card.is-visible .eco-card-inner {
+      opacity: 1;
+    }
+
+    .eco-card-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      height: 100%;
+    }
+
+    .eco-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .eco-card-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .eco-mark {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eco-title {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 27px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: var(--ink-card);
+    }
+
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      padding: 5px 9px;
+      border-radius: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-tag--live {
+      color: var(--tag-live-fg);
+      background: var(--tag-live-bg);
+    }
+
+    .status-tag--build {
+      color: var(--tag-build-fg);
+      background: var(--tag-build-bg);
+    }
+
+    .status-tag--idea {
+      color: var(--tag-idea-fg);
+      background: var(--tag-idea-bg);
+    }
+
+    .eco-desc {
+      margin-top: 32px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 19.5px;
+      font-weight: 400;
+      color: var(--ink-desc);
+      max-width: 420px;
+    }
+
+    /* =========================================
+       HOMELAB SECTION
+    ========================================= */
+    .homelab-wrap {
+      padding-bottom: 64px;
+    }
+
+    .homelab-panel {
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 46px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      background: var(--bg-paper);
+    }
+
+    .homelab-lead {
+      margin-top: 16px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .homelab-subhead {
+      margin-top: 36px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .homelab-list {
+      margin-top: 14px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .homelab-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 19px;
+      font-weight: 400;
+      color: var(--ink-homelab);
+    }
+
+    .homelab-arrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 19px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .homelab-diagram-col {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .homelab-field {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 560 / 470;
+      background: var(--bg-field);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .homelab-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Homelab boot sequence */
+    .js-animate .hl-node {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-animate .homelab-panel.is-visible .hl-node--k3s {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0ms;
+    }
+
+    .js-animate .homelab-panel.is-visible .hl-node--postgres {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 120ms;
+    }
+
+    .js-animate .homelab-panel.is-visible .hl-node--clickhouse {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 240ms;
+    }
+
+    .js-animate .homelab-panel.is-visible .hl-node--agents {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 360ms;
+    }
+
+    .js-animate .homelab-panel.is-visible .hl-node--apps {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 860ms;
+    }
+
+    .js-animate .homelab-panel.is-visible .hl-node--cloud {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 1000ms;
+    }
+
+    .js-animate .hl-conn {
+      stroke-dashoffset: var(--dash-len, 240);
+      transition: stroke-dashoffset 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: 520ms;
+    }
+
+    .js-animate .hl-conn--cloud {
+      transition-delay: 1080ms;
+    }
+
+    .js-animate .homelab-panel.is-visible .hl-conn {
+      stroke-dashoffset: 0;
+    }
+
+    /* =========================================
+       NEWSLETTER & LATEST ARTICLES
+    ========================================= */
+    .newsletter-section {
+      padding-top: 112px;
+      padding-bottom: 84px;
+    }
+
+    .newsletter-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .newsletter-copy {
+      margin-top: 14px;
+      max-width: 360px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .newsletter-form-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .newsletter-form {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 316px;
+      height: 40px;
+      padding: 6px;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+    }
+
+    .js-animate .newsletter-form::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border: 1px solid var(--ink-primary);
+      pointer-events: none;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease 450ms;
+    }
+
+    .js-animate .newsletter-form.is-visible::after {
+      clip-path: inset(0 0 0 0);
+      opacity: 0;
+    }
+
+    .newsletter-input {
+      width: 260px;
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-article);
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--ink-placeholder);
+    }
+
+    .newsletter-submit {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+      transition: transform 150ms ease;
+    }
+
+    .newsletter-submit:hover {
+      transform: translate(1px, -1px);
+    }
+
+    .newsletter-submit svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .newsletter-feedback {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--tag-live-fg);
+      min-height: 16px;
+    }
+
+    /* Articles */
+    .articles-block {
+      margin-top: 56px;
+    }
+
+    .articles-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .articles-all {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .articles-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .js-animate .articles-grid {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .js-animate .articles-grid.is-visible {
+      opacity: 1;
+    }
+
+    .article-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .article-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-muted);
+    }
+
+    .article-cat {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-faded);
+    }
+
+    .cat-dot {
+      width: 5px;
+      height: 5px;
+      flex-shrink: 0;
+    }
+
+    .cat-dot--orange { background: var(--door-orange-bg); }
+    .cat-dot--violet { background: var(--door-violet-bg); }
+
+    .article-title {
+      margin-top: 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: var(--ink-article);
+      transition: color 150ms ease;
+    }
+
+    .article-card:hover .article-title {
+      color: var(--ink-primary);
+    }
+
+    .article-summary {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 19px;
+      font-weight: 400;
+      color: var(--ink-desc);
+    }
+
+    /* =========================================
+       ABOUT SECTION
+    ========================================= */
+    .full-rule {
+      width: 100%;
+      border-top: 1px solid var(--rule);
+    }
+
+    .about-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 56px 44px 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .about-heading {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: var(--ink-primary);
+    }
+
+    .about-text-left {
+      margin-top: 14px;
+      max-width: 310px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .about-cta {
+      margin-top: 26px;
+    }
+
+    .about-text-right {
+      margin-top: 14px;
+      max-width: 520px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 44px 36px;
+    }
+
+    .footer-doors {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .footer-doors .door:hover .door-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .footer-links-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .footer-statement {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 26px;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .footer-badge {
+      display: inline-block;
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 14px;
+      color: var(--ink-card);
+      border: 1px solid var(--ink-card);
+      padding: 4px 8px;
+    }
+
+    .footer-col-head {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .footer-col-list {
+      margin-top: 14px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-col-list a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+    }
+
+    .footer-col-list a:hover {
+      color: var(--ink-primary);
+    }
+
+    .social-bar {
+      margin-top: 48px;
+      width: 100%;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .social-bar a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-faded);
+      transition: color 150ms ease;
+    }
+
+    .social-bar a:hover {
+      color: var(--ink-primary);
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1100px) {
+      .hero-col {
+        max-width: calc(100% - 88px);
+      }
+
+      .homelab-panel {
+        padding: 36px 32px;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner {
+        padding: 12px 20px 0;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-wrap {
+        order: 3;
+        width: 100%;
+        height: 40px;
+        border-top: 1px solid var(--rule);
+        overflow-x: auto;
+      }
+
+      .nav-list {
+        gap: 14px;
+      }
+
+      .nav-link {
+        font-size: 11px;
+        height: 40px;
+      }
+
+      .search-chip {
+        display: none;
+      }
+
+      .hero-col {
+        max-width: 100%;
+        padding: 48px 20px 44px;
+        border-left: none;
+        border-right: none;
+      }
+
+      .hero-headline {
+        font-size: 38px;
+        line-height: 40px;
+        letter-spacing: -1.5px;
+      }
+
+      .doors-grid,
+      .footer-doors {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .door {
+        height: 52px;
+      }
+
+      .page-pad {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .ecosystem {
+        padding-top: 64px;
+        padding-bottom: 56px;
+      }
+
+      .eco-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .homelab-panel {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+        gap: 32px;
+      }
+
+      .homelab-field {
+        max-width: 100%;
+      }
+
+      .newsletter-section {
+        padding-top: 64px;
+        padding-bottom: 56px;
+      }
+
+      .newsletter-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .newsletter-form {
+        width: 100%;
+        max-width: 316px;
+      }
+
+      .newsletter-input {
+        width: calc(100% - 36px);
+      }
+
+      .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 18px;
+      }
+
+      .about-inner {
+        padding: 44px 20px;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-inner {
+        padding: 24px 20px 32px;
+      }
+
+      .footer-links-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 20px;
+      }
+
+      .footer-brand-col {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* =========================================
+       REDUCED MOTION
+    ========================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 150ms !important;
+      }
+
+      .hero-line,
+      .hero-intro,
+      .doors-grid--hero .door-fill,
+      .doors-grid--hero .door-label,
+      .doors-grid--hero .door-arrow,
+      .js-animate .eco-card-inner,
+      .js-animate .hl-node,
+      .js-animate .articles-grid {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .js-animate .eco-card {
+        border-color: var(--rule) !important;
+      }
+
+      .js-animate .hl-conn {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="wordmark" aria-label="gusflopes.dev — Início">
+        <span class="wordmark-main">gusflopes</span><span class="wordmark-ext">.dev</span>
+      </a>
+
+      <nav class="nav-wrap" aria-label="Navegação principal">
+        <div class="nav-chip" id="navChip" aria-hidden="true"></div>
+        <ul class="nav-list" id="navList">
+          <li><a href="#ultimos-artigos" class="nav-link is-active">Notícias</a></li>
+          <li><a href="#ultimos-artigos" class="nav-link">Análise</a></li>
+          <li><a href="#ecossistema" class="nav-link">Radar</a></li>
+          <li><a href="#ultimos-artigos" class="nav-link">Artigos</a></li>
+          <li><a href="#homelab" class="nav-link">Ferramentas</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="search-chip" id="searchBtn" aria-label="Buscar no site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <span>Buscar</span>
+        </button>
+
+        <a href="#newsletter" class="btn-black">
+          <span>Assinar Newsletter</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero-band" aria-label="Apresentação">
+      <div class="hero-col">
+        <h1 class="hero-headline">
+          <span class="hero-line-wrap"><span class="hero-line">Entre o Código</span></span>
+          <span class="hero-line-wrap"><span class="hero-line hero-line--second"><span class="hero-faded">e o</span> Negócio.</span></span>
+        </h1>
+
+        <p class="hero-intro">
+          Explorando o mundo da tecnologia — do desenvolvimento de software à gestão de negócios — com artigos, ideias e ferramentas que conectam lógica, dados e estratégia.
+        </p>
+
+        <div class="doors-grid doors-grid--hero" aria-label="Seções editoriais">
+          <a href="#ultimos-artigos" class="door door--orange" style="--delay: 260ms;">
+            <span class="door-fill" aria-hidden="true"></span>
+            <span class="door-label">Notícias</span>
+            <span class="door-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <a href="#ultimos-artigos" class="door door--green" style="--delay: 330ms;">
+            <span class="door-fill" aria-hidden="true"></span>
+            <span class="door-label">Análise</span>
+            <span class="door-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <a href="#ecossistema" class="door door--violet" style="--delay: 400ms;">
+            <span class="door-fill" aria-hidden="true"></span>
+            <span class="door-label">Radar</span>
+            <span class="door-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <a href="#ultimos-artigos" class="door door--blue" style="--delay: 470ms;">
+            <span class="door-fill" aria-hidden="true"></span>
+            <span class="door-label">Artigos</span>
+            <span class="door-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section id="ecossistema" class="ecosystem page-pad">
+      <div class="section-measure">
+        <h2 class="section-heading">O ecossistema</h2>
+        <p class="section-lead">Tecnologia e negócio, partes do mesmo sistema.</p>
+
+        <div class="eco-grid">
+          <!-- hub67.ai -->
+          <article class="eco-card" data-reveal="card" style="--card-delay: 0ms; --card-content-delay: 180ms;">
+            <div class="eco-card-inner">
+              <div class="eco-card-top">
+                <div class="eco-card-brand">
+                  <div class="eco-mark" aria-hidden="true">
+                    <svg width="46" height="42" viewBox="0 0 46 42" fill="none">
+                      <polygon points="23,4 42,14 23,24 4,14" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+                      <polygon points="23,10 31,14 23,18 15,14" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+                      <line x1="15" y1="14" x2="9" y2="14" stroke="#111111" stroke-width="1.2"/>
+                      <line x1="31" y1="14" x2="37" y2="14" stroke="#111111" stroke-width="1.2"/>
+                      <line x1="23" y1="18" x2="23" y2="23" stroke="#111111" stroke-width="1.2"/>
+                      <line x1="23" y1="10" x2="23" y2="5" stroke="#111111" stroke-width="1.2"/>
+                      <path d="M4 14v5l19 10 19-10v-5" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+                      <line x1="12" y1="24" x2="12" y2="30" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+                      <line x1="23" y1="29" x2="23" y2="35" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+                      <line x1="34" y1="24" x2="34" y2="30" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+                      <circle cx="23" cy="14" r="2.5" fill="#f59e0b"/>
+                    </svg>
+                  </div>
+                  <h3 class="eco-title">hub67.ai</h3>
+                </div>
+                <span class="status-tag status-tag--live">no ar</span>
+              </div>
+              <p class="eco-desc">A holding que contrata e cresce. Fala como gente, calcula como máquina.</p>
+            </div>
+          </article>
+
+          <!-- HubLaw -->
+          <article class="eco-card" data-reveal="card" style="--card-delay: 80ms; --card-content-delay: 260ms;">
+            <div class="eco-card-inner">
+              <div class="eco-card-top">
+                <div class="eco-card-brand">
+                  <div class="eco-mark" aria-hidden="true">
+                    <svg width="44" height="40" viewBox="0 0 44 40" fill="none">
+                      <polygon points="22,4 38,13 6,13" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+                      <line x1="8" y1="16" x2="36" y2="16" stroke="#111111" stroke-width="1.4"/>
+                      <line x1="13" y1="16" x2="13" y2="32" stroke="#111111" stroke-width="1.4"/>
+                      <line x1="22" y1="16" x2="22" y2="32" stroke="#111111" stroke-width="1.4"/>
+                      <line x1="31" y1="16" x2="31" y2="32" stroke="#111111" stroke-width="1.4"/>
+                      <line x1="6" y1="32" x2="38" y2="32" stroke="#111111" stroke-width="1.4"/>
+                      <line x1="4" y1="36" x2="40" y2="36" stroke="#111111" stroke-width="1.4"/>
+                      <circle cx="22" cy="9.5" r="2.2" fill="#1d4ed8"/>
+                    </svg>
+                  </div>
+                  <h3 class="eco-title">HubLaw</h3>
+                </div>
+                <span class="status-tag status-tag--build">em construção</span>
+              </div>
+              <p class="eco-desc">Legaltech de IA para escritórios de advocacia: do primeiro atendimento ao cálculo judicial.</p>
+            </div>
+          </article>
+
+          <!-- Shelfye -->
+          <article class="eco-card" data-reveal="card" style="--card-delay: 160ms; --card-content-delay: 340ms;">
+            <div class="eco-card-inner">
+              <div class="eco-card-top">
+                <div class="eco-card-brand">
+                  <div class="eco-mark" aria-hidden="true">
+                    <svg width="38" height="42" viewBox="0 0 38 42" fill="none">
+                      <polygon points="19,10 34,18 19,26 4,18" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+                      <polygon points="4,18 19,26 19,39 4,31" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+                      <polygon points="34,18 19,26 19,39 34,31" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+                      <rect x="14" y="2" width="10" height="10" fill="#8b5cf6"/>
+                    </svg>
+                  </div>
+                  <h3 class="eco-title">Shelfye</h3>
+                </div>
+                <span class="status-tag status-tag--idea">em ideia</span>
+              </div>
+              <p class="eco-desc">Ideia em incubação.</p>
+            </div>
+          </article>
+
+          <!-- Radar -->
+          <article class="eco-card" data-reveal="card" style="--card-delay: 240ms; --card-content-delay: 420ms;">
+            <div class="eco-card-inner">
+              <div class="eco-card-top">
+                <div class="eco-card-brand">
+                  <div class="eco-mark" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                      <circle cx="20" cy="20" r="16" stroke="#111111" stroke-width="1.3" stroke-dasharray="3 3"/>
+                      <circle cx="20" cy="20" r="10.5" stroke="#111111" stroke-width="1.3" stroke-dasharray="3 3"/>
+                      <circle cx="20" cy="20" r="5" stroke="#111111" stroke-width="1.3" stroke-dasharray="2 2"/>
+                      <line x1="20" y1="20" x2="31" y2="9" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+                      <polyline points="26,9 31,9 31,14" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="20" cy="20" r="2.2" fill="#111111"/>
+                    </svg>
+                  </div>
+                  <h3 class="eco-title">Radar</h3>
+                </div>
+              </div>
+              <p class="eco-desc">Tecnologias em observação: o que adotar, testar, avaliar ou evitar.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOMELAB -->
+    <section id="homelab" class="homelab-wrap page-pad">
+      <div class="section-measure">
+        <div class="homelab-panel" data-reveal="homelab">
+          <div class="homelab-copy">
+            <h2 class="section-heading">O homelab</h2>
+            <p class="homelab-lead">
+              Infraestrutura de empresa em casa: um cluster K3s em 3 Raspberry Pi 5 + um worker amd64 com GPU (GTX 1660 Ti), GitOps com ArgoCD, Tailscale, backups no Cloudflare R2.
+            </p>
+
+            <h3 class="homelab-subhead">O que roda ali:</h3>
+            <ul class="homelab-list">
+              <li><span class="homelab-arrow" aria-hidden="true">↳</span><span>Agentes de IA sempre ligados (incluindo o agente de marketing que escreve as Notícias deste site)</span></li>
+              <li><span class="homelab-arrow" aria-hidden="true">↳</span><span>Postgres, ClickHouse, observabilidade com OpenTelemetry e Langfuse</span></li>
+              <li><span class="homelab-arrow" aria-hidden="true">↳</span><span>A plataforma de dados da hub67 e da HubLaw</span></li>
+              <li><span class="homelab-arrow" aria-hidden="true">↳</span><span>Previews de apps por commit</span></li>
+              <li><span class="homelab-arrow" aria-hidden="true">↳</span><span>4 nós, ~20 aplicações, 1 único sistema de alertas</span></li>
+              <li><span class="homelab-arrow" aria-hidden="true">↳</span><span>Servidor de 512 GB</span></li>
+            </ul>
+          </div>
+
+          <div class="homelab-diagram-col">
+            <div class="homelab-field" role="img" aria-label="Diagrama da arquitetura do homelab: nuvem conectada ao cluster K3s, bancos Postgres e ClickHouse, núcleo IA Agents com quatro agentes e base de Aplicações.">
+              <svg class="homelab-svg" viewBox="0 0 560 470" fill="none">
+                <!-- Stacked background plates -->
+                <rect x="76" y="44" width="408" height="360" rx="14" fill="#f7f7f7" stroke="#eeeeee" stroke-width="1"/>
+                <rect x="96" y="64" width="368" height="320" rx="14" fill="#eeeeee" stroke="#dddddd" stroke-width="1"/>
+                <rect x="116" y="84" width="328" height="280" rx="14" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+
+                <!-- Dashed elbow connectors -->
+                <path class="hl-conn" style="--dash-len: 160;" d="M280 124 L280 154 L182 154 L182 178" stroke="#e2e2e2" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path class="hl-conn" style="--dash-len: 160;" d="M280 124 L280 154 L378 154 L378 178" stroke="#e2e2e2" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path class="hl-conn" style="--dash-len: 120;" d="M182 222 L182 252 L240 252" stroke="#e2e2e2" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path class="hl-conn" style="--dash-len: 120;" d="M378 222 L378 252 L320 252" stroke="#e2e2e2" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path class="hl-conn" style="--dash-len: 140;" d="M280 284 L280 356" stroke="#e2e2e2" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path class="hl-conn" style="--dash-len: 180;" d="M240 284 L240 326 L176 326 L176 356" stroke="#e2e2e2" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <path class="hl-conn" style="--dash-len: 180;" d="M320 284 L320 326 L384 326 L384 356" stroke="#e2e2e2" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+                <!-- Cloud dashed connector -->
+                <path class="hl-conn hl-conn--cloud" style="--dash-len: 210;" d="M30 144 L30 98 L224 98" stroke="#e2e2e2" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+                <!-- Top K3s chip -->
+                <g class="hl-node hl-node--k3s">
+                  <rect x="224" y="74" width="112" height="48" rx="6" fill="#000000" stroke="#000000" stroke-width="1"/>
+                  <text x="280" y="103" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">K3s</text>
+                </g>
+
+                <!-- Postgres chip -->
+                <g class="hl-node hl-node--postgres">
+                  <rect x="128" y="178" width="108" height="44" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+                  <text x="182" y="205" text-anchor="middle" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="12">Postgres</text>
+                </g>
+
+                <!-- ClickHouse chip -->
+                <g class="hl-node hl-node--clickhouse">
+                  <rect x="324" y="178" width="108" height="44" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+                  <text x="378" y="205" text-anchor="middle" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="12">ClickHouse</text>
+                </g>
+
+                <!-- IA Agents Core -->
+                <g class="hl-node hl-node--agents">
+                  <rect x="218" y="238" width="124" height="46" rx="6" fill="#000000" stroke="#000000" stroke-width="1"/>
+                  <text x="280" y="266" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">IA Agents</text>
+                  <!-- 4 agent dots -->
+                  <rect x="192" y="246" width="10" height="10" rx="2" fill="#ef4444"/>
+                  <rect x="192" y="266" width="10" height="10" rx="2" fill="#f59e0b"/>
+                  <rect x="358" y="246" width="10" height="10" rx="2" fill="#10b981"/>
+                  <rect x="358" y="266" width="10" height="10" rx="2" fill="#3b82f6"/>
+                </g>
+
+                <!-- Aplicações Base Bar -->
+                <g class="hl-node hl-node--apps">
+                  <rect x="128" y="356" width="304" height="46" rx="6" fill="#ececec" stroke="#000000" stroke-width="1"/>
+                  <text x="280" y="384" text-anchor="middle" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">Aplicações</text>
+                </g>
+
+                <!-- Cloud chip hanging off left edge -->
+                <g class="hl-node hl-node--cloud">
+                  <rect x="-18" y="144" width="96" height="48" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+                  <path d="M8 172h14a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 11 160a5 5 0 0 0-3 12z" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15 169v-5m-2.5 2.5L15 164l2.5 2.5" stroke="#2563eb" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="48" y="172" text-anchor="middle" fill="#111111" font-family="IBM Plex Mono, monospace" font-size="11">Cloud</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER + LATEST ARTICLES -->
+    <section id="newsletter" class="newsletter-section page-pad">
+      <div class="section-measure">
+        <div class="newsletter-head">
+          <div>
+            <h2 class="section-heading">Newsletter</h2>
+            <p class="newsletter-copy">
+              Toda semana: o que mudou em IA, por que importa para quem trabalha ou empreende, e uma coisa prática para testar. Sem hype.
+            </p>
+          </div>
+
+          <div class="newsletter-form-wrap">
+            <form class="newsletter-form" id="newsletterForm" data-reveal="newsletter" novalidate>
+              <label for="emailInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Seu e-mail</label>
+              <input type="email" id="emailInput" class="newsletter-input" placeholder="seu@email.com" required autocomplete="email">
+              <button type="submit" class="newsletter-submit" aria-label="Assinar newsletter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="8 7 17 7 17 16"></polyline>
+                </svg>
+              </button>
+            </form>
+            <p class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- LATEST ARTICLES -->
+        <div id="ultimos-artigos" class="articles-block">
+          <div class="articles-head">
+            <h2 class="section-heading">Últimos artigos</h2>
+            <a href="#ultimos-artigos" class="articles-all">Ver todos</a>
+          </div>
+
+          <div class="articles-grid" data-reveal="articles">
+            <article class="article-card">
+              <time class="article-date" datetime="2026-02-15">15 de fev. de 2026</time>
+              <span class="article-cat"><span class="cat-dot cat-dot--orange" aria-hidden="true"></span>Notícias</span>
+              <h3 class="article-title">
+                <a href="#">GPT-5.3 Codex, o “Deep Think” da OpenAI e a linha que separa coding agents de modelos Reasoning</a>
+              </h3>
+              <p class="article-summary">
+                A OpenAI lançou o GPT-5.3 Codex e apresentou o modo “Deep Think”, uma evolução que levanta uma discussão importante: onde termina a fronteira entre coding agents e modelos de raciocínio?
+              </p>
+            </article>
+
+            <article class="article-card">
+              <time class="article-date" datetime="2026-02-13">13 de fev. de 2026</time>
+              <span class="article-cat"><span class="cat-dot cat-dot--orange" aria-hidden="true"></span>Notícias</span>
+              <h3 class="article-title">
+                <a href="#">Claude Sonnet 4.6: o novo modelo da Anthropic que promete agentic coding mais rápido e barato</a>
+              </h3>
+              <p class="article-summary">
+                A Anthropic lançou o Claude Sonnet 4.6, seu novo modelo “workhorse” para coding e agents — mais rápido, mais barato e com melhor precisão.
+              </p>
+            </article>
+
+            <article class="article-card">
+              <time class="article-date" datetime="2026-02-12">12 de fev. de 2026</time>
+              <span class="article-cat"><span class="cat-dot cat-dot--violet" aria-hidden="true"></span>Radar</span>
+              <h3 class="article-title">
+                <a href="#">OpenAI e Anthropic lançam o seu novo modelo — e a corrida pela IA generativa acelera</a>
+              </h3>
+              <p class="article-summary">
+                A OpenAI e a Anthropic anunciaram o lançamento do seu novo modelo de IA generativa — uma evolução que promete transformar a forma como criamos, decidimos e interagimos com tecnologia.
+              </p>
+            </article>
+
+            <article class="article-card">
+              <time class="article-date" datetime="2026-02-11">11 de fev. de 2026</time>
+              <span class="article-cat"><span class="cat-dot cat-dot--orange" aria-hidden="true"></span>Notícias</span>
+              <h3 class="article-title">
+                <a href="#">Anthropic abre o Claude ai.google.com — e o Google responde com um “copiloto” no Code</a>
+              </h3>
+              <p class="article-summary">
+                A Anthropic liberou o Claude.ai para todo mundo — incluindo quem já usa o Google — e a resposta do Google veio rápido.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="sobre" class="full-rule">
+      <div class="about-inner">
+        <div>
+          <h2 class="about-heading">Sobre</h2>
+          <p class="about-text-left">
+            Advogado, contador e engenheiro de software — aplico Direito e Contabilidade para resolver problemas de negócio com tecnologia e IA.
+          </p>
+          <div class="about-cta">
+            <a href="#sobre" class="btn-black">
+              <span>Saiba mais</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="about-heading">Entre o Código e o Negócio.</h2>
+          <p class="about-text-right">
+            Explorando o mundo da tecnologia — do desenvolvimento de software à gestão de negócios — com artigos, ideias e ferramentas que conectam lógica, dados e estratégia.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="full-rule">
+    <div class="footer-inner">
+      <a href="#" class="wordmark" aria-label="gusflopes.dev — Início">
+        <span class="wordmark-main">gusflopes</span><span class="wordmark-ext">.dev</span>
+      </a>
+
+      <div class="footer-doors">
+        <a href="#ultimos-artigos" class="door door--orange">
+          <span class="door-fill" aria-hidden="true"></span>
+          <span class="door-label">Notícias</span>
+          <span class="door-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="8 7 17 7 17 16"></polyline>
+            </svg>
+          </span>
+        </a>
+
+        <a href="#ultimos-artigos" class="door door--green">
+          <span class="door-fill" aria-hidden="true"></span>
+          <span class="door-label">Análise</span>
+          <span class="door-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="8 7 17 7 17 16"></polyline>
+            </svg>
+          </span>
+        </a>
+
+        <a href="#ecossistema" class="door door--violet">
+          <span class="door-fill" aria-hidden="true"></span>
+          <span class="door-label">Radar</span>
+          <span class="door-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="8 7 17 7 17 16"></polyline>
+            </svg>
+          </span>
+        </a>
+
+        <a href="#ultimos-artigos" class="door door--blue">
+          <span class="door-fill" aria-hidden="true"></span>
+          <span class="door-label">Artigos</span>
+          <span class="door-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="8 7 17 7 17 16"></polyline>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-brand-col">
+          <p class="footer-statement">ENTRE O CÓDIGO<br>E O NEGÓCIO.</p>
+          <span class="footer-badge">© 2026 gusflopes.dev</span>
+        </div>
+
+        <div>
+          <h3 class="footer-col-head">Navegação</h3>
+          <ul class="footer-col-list">
+            <li><a href="#ultimos-artigos">Notícias</a></li>
+            <li><a href="#ultimos-artigos">Análise</a></li>
+            <li><a href="#ecossistema">Radar</a></li>
+            <li><a href="#ultimos-artigos">Artigos</a></li>
+            <li><a href="#homelab">Ferramentas</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-head">Conteúdo</h3>
+          <ul class="footer-col-list">
+            <li><a href="#ultimos-artigos">Últimos artigos</a></li>
+            <li><a href="#homelab">Ferramentas</a></li>
+            <li><a href="#ecossistema">Recomendados</a></li>
+            <li><a href="#ultimos-artigos">Arquivos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-head">Conectar</h3>
+          <ul class="footer-col-list">
+            <li><a href="#newsletter">Newsletter</a></li>
+            <li><a href="#sobre">Contato</a></li>
+            <li><a href="#ultimos-artigos">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="social-bar" aria-label="Redes sociais">
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://bsky.app" target="_blank" rel="noopener noreferrer">Bluesky</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Sliding navigation chip
+        var navList = document.getElementById('navList');
+        var navChip = document.getElementById('navChip');
+        if (navList && navChip) {
+          var links = navList.querySelectorAll('.nav-link');
+          var activeLink = navList.querySelector('.nav-link.is-active') || links[0];
+
+          function positionChip(el) {
+            if (!el) return;
+            navChip.style.left = el.offsetLeft + 'px';
+            navChip.style.width = el.offsetWidth + 'px';
+          }
+
+          positionChip(activeLink);
+          window.addEventListener('resize', function () {
+            positionChip(activeLink);
+          });
+
+          links.forEach(function (link) {
+            link.addEventListener('mouseenter', function () {
+              positionChip(link);
+            });
+            link.addEventListener('focus', function () {
+              positionChip(link);
+            });
+          });
+
+          navList.addEventListener('mouseleave', function () {
+            positionChip(activeLink);
+          });
+        }
+
+        // 2. Scroll reveals
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+          document.documentElement.classList.add('js-animate');
+
+          var revealEls = document.querySelectorAll('[data-reveal]');
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var el = entry.target;
+                var delay = el.style.getPropertyValue('--card-delay');
+                if (delay) {
+                  setTimeout(function () {
+                    el.classList.add('is-visible');
+                  }, parseInt(delay, 10) || 0);
+                } else {
+                  el.classList.add('is-visible');
+                }
+                observer.unobserve(el);
+              }
+            });
+          }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+          revealEls.forEach(function (el) {
+            observer.observe(el);
+          });
+        }
+
+        // 3. Newsletter form interaction
+        var form = document.getElementById('newsletterForm');
+        var emailInput = document.getElementById('emailInput');
+        var feedback = document.getElementById('newsletterFeedback');
+        if (form && emailInput && feedback) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var val = emailInput.value.trim();
+            if (!val || val.indexOf('@') === -1 || val.indexOf('.') === -1) {
+              feedback.style.color = '#b45309';
+              feedback.textContent = 'Informe um e-mail válido.';
+              emailInput.focus();
+              return;
+            }
+            feedback.style.color = '#00875a';
+            feedback.textContent = 'Inscrição confirmada. Até a próxima edição.';
+            emailInput.value = '';
+          });
+        }
+
+        // 4. Search chip shortcut
+        var searchBtn = document.getElementById('searchBtn');
+        if (searchBtn) {
+          searchBtn.addEventListener('click', function () {
+            var articles = document.getElementById('ultimos-artigos');
+            if (articles) {
+              articles.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+            }
+          });
+        }
+      } catch (err) {
+        document.documentElement.classList.remove('js-animate');
+      }
+    })();
+  </script>
+</body>
+</html>

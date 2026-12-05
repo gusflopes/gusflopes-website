@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gusflopes.dev — Tecnologia e negócio, partes do mesmo sistema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-dark: #100e10;
+      --bg-panel: #252525;
+      --bg-detail: #151315;
+
+      --ink-dark: #111111;
+      --ink-black: #000000;
+      --ink-light: #f6f6f6;
+      --ink-footer: #eeeeee;
+      --ink-white: #ffffff;
+
+      --muted-999: #999999;
+      --muted-888: #888888;
+      --muted-777: #777777;
+      --muted-555: #555555;
+
+      --rule-light: #dddddd;
+      --rule-dark: #242124;
+      --rule-input: #aaaaaa;
+
+      --accent: #ff632c;
+      --accent-light-1: #fca57e;
+      --accent-light-2: #fa9068;
+
+      --map-route: #5a585a;
+      --map-border: #555255;
+      --map-node-ring: #222222;
+
+      --lab-title: #f58444;
+      --lab-mark: #fb9160;
+      --lab-line: #b8b6b6;
+      --lab-core: #ff793f;
+      --lab-core-glyph: #241a18;
+      --lab-tile: #272527;
+      --lab-tile-border: #4a474a;
+      --lab-tile-label: #a9a6a9;
+      --lab-remote: #3677c4;
+      --lab-ring: #242224;
+      --lab-orbit: #333333;
+      --lab-dot: #ff6a2f;
+
+      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      color: var(--ink-light);
+      background-color: var(--bg-dark);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1082px;
+      margin: 0 auto;
+    }
+
+    /* ==================== HEADER ==================== */
+    .site-header {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--rule-light);
+      height: 65px;
+      display: flex;
+      align-items: center;
+      padding: 13px 24px;
+      color: var(--ink-dark);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1392px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: -0.8px;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      margin-right: 12px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 1px;
+      background: var(--ink-dark);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link-sobre {
+      gap: 4px;
+    }
+
+    .nav-chevron {
+      width: 10px;
+      height: 8px;
+      display: inline-block;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link-sobre:hover .nav-chevron {
+      transform: translateY(2px);
+    }
+
+    .btn-black {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink-black);
+      color: var(--ink-white);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: none;
+      white-space: nowrap;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-black:hover {
+      background: var(--rule-dark);
+    }
+
+    .btn-black:active {
+      transform: translateY(1px);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--rule-light);
+      white-space: nowrap;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--muted-999);
+      background: #fafafa;
+    }
+
+    .btn-outline-light:active {
+      transform: translateY(1px);
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      position: relative;
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      height: 684px;
+      padding-top: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 960px;
+    }
+
+    .hero-headline {
+      margin: 0;
+      font-size: 64px;
+      line-height: 69px;
+      font-weight: 400;
+      letter-spacing: -3px;
+      color: var(--ink-dark);
+    }
+
+    .headline-line-wrap {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .headline-line {
+      display: block;
+      transform: translateY(0);
+    }
+
+    .js-animate .headline-line {
+      transform: translateY(108%);
+      animation: revealLine 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .js-animate .headline-line-2 {
+      animation-delay: 120ms;
+    }
+
+    @keyframes revealLine {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .hero-subline {
+      margin: 25px auto 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .hero-ctas {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .js-animate .hero-subline,
+    .js-animate .hero-ctas {
+      opacity: 0;
+      animation: fadeIn 400ms ease 400ms forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Hero dot field */
+    .hero-dot-field {
+      position: absolute;
+      left: 33.33%;
+      bottom: 70px;
+      width: 630px;
+      height: 368px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-dot-field svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .dot-col {
+      transform-box: fill-box;
+      transform-origin: bottom;
+    }
+
+    .js-animate .dot-col {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: stepUp 300ms steps(3, end) forwards;
+    }
+
+    @keyframes stepUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Corner captions */
+    .hero-caption-left,
+    .hero-caption-right {
+      position: absolute;
+      bottom: 26px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--muted-999);
+      z-index: 2;
+    }
+
+    .hero-caption-left {
+      left: 24px;
+    }
+
+    .hero-caption-right {
+      right: 24px;
+      text-align: right;
+    }
+
+    .hero-caption-right strong {
+      display: block;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .js-animate .hero-caption-left,
+    .js-animate .hero-caption-right {
+      opacity: 0;
+      animation: fadeIn 400ms ease 600ms forwards;
+    }
+
+    /* ==================== DOORS SECTION ==================== */
+    .doors-section {
+      padding-top: 94px;
+      padding-bottom: 94px;
+      background: var(--bg-dark);
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 42px;
+      line-height: 45px;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      color: var(--ink-light);
+    }
+
+    .doors-grid {
+      margin-top: 58px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--rule-dark);
+      border-left: 1px solid var(--rule-dark);
+    }
+
+    .door-card {
+      position: relative;
+      display: block;
+      min-height: 168px;
+      padding: 26px 32px 44px;
+      border-right: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+      background: var(--bg-dark);
+      transition: border-color 160ms ease;
+    }
+
+    /* Right-hand cells have #dddddd right border; bottom cells have #dddddd bottom border */
+    .door-card:nth-child(2n) {
+      border-right: 1px solid var(--rule-light);
+    }
+
+    .door-card:nth-child(n+3) {
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .door-card:hover {
+      border-color: var(--muted-999);
+    }
+
+    .door-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: -0.6px;
+      color: var(--ink-light);
+    }
+
+    .door-desc {
+      margin: 16px 0 0;
+      font-size: 15px;
+      line-height: 22.5px;
+      font-weight: 400;
+      color: var(--ink-white);
+      max-width: 340px;
+    }
+
+    .door-arrow {
+      position: absolute;
+      right: 32px;
+      bottom: 24px;
+      width: 21px;
+      height: 14px;
+      color: var(--accent);
+      transition: transform 160ms ease;
+    }
+
+    .door-card:hover .door-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Scroll reveal for doors */
+    .doors-grid.will-reveal .door-card {
+      opacity: 0;
+      transition: opacity 400ms ease, border-color 160ms ease;
+    }
+
+    .doors-grid.will-reveal .door-arrow {
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 300ms ease, transform 300ms ease;
+    }
+
+    .doors-grid.is-visible .door-card {
+      opacity: 1;
+    }
+
+    .doors-grid.is-visible .door-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .doors-grid.is-visible .door-card:nth-child(1) .door-arrow { transition-delay: 120ms; }
+    .doors-grid.is-visible .door-card:nth-child(2) .door-arrow { transition-delay: 180ms; }
+    .doors-grid.is-visible .door-card:nth-child(3) .door-arrow { transition-delay: 240ms; }
+    .doors-grid.is-visible .door-card:nth-child(4) .door-arrow { transition-delay: 300ms; }
+
+    .doors-grid.is-visible .door-card:hover .door-arrow {
+      transition-delay: 0ms;
+      transform: translateX(4px);
+    }
+
+    /* ==================== GREENHOUSE PHOTO ==================== */
+    .photo-break {
+      width: 100%;
+      height: 770px;
+      overflow: hidden;
+      background: #1a1e1a;
+    }
+
+    .photo-break img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.04);
+      will-change: transform;
+    }
+
+    /* ==================== ECOSYSTEM MAP ==================== */
+    .ecosystem-section {
+      padding-top: 94px;
+      background: var(--bg-dark);
+    }
+
+    .map-stage {
+      position: relative;
+      margin-top: 54px;
+    }
+
+    .map-routes-svg {
+      position: absolute;
+      inset: -28px 0 0 0;
+      width: 100%;
+      height: calc(100% + 28px);
+      pointer-events: none;
+      z-index: 3;
+      overflow: visible;
+    }
+
+    .map-row-top {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-row-bottom {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-white);
+      border: 2px dotted var(--map-border);
+      border-radius: 20px;
+      padding: 24px 16px;
+      min-height: 230px;
+      color: var(--ink-dark);
+      transition: border-style 150ms ease, border-color 150ms ease;
+    }
+
+    .map-card:hover {
+      border-style: solid;
+      border-color: var(--map-route);
+    }
+
+    .map-card-category {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 19.5px;
+      letter-spacing: 0.5px;
+      color: var(--muted-888);
+      text-transform: uppercase;
+    }
+
+    .map-card-head {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .map-card-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--ink-dark);
+      flex-shrink: 0;
+    }
+
+    .map-card-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      color: var(--ink-dark);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--rule-light);
+      color: var(--muted-999);
+      background: var(--bg-white);
+    }
+
+    .status-badge--live {
+      color: var(--accent);
+      border-color: #ffd3c2;
+    }
+
+    .map-card-desc {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 19.5px;
+      color: var(--muted-888);
+    }
+
+    /* Map reveal */
+    .map-stage.will-reveal .map-card {
+      opacity: 0;
+      transition: opacity 300ms ease, border-color 150ms ease;
+    }
+
+    .map-stage.is-visible .map-row-top .map-card {
+      opacity: 1;
+    }
+
+    .map-stage.is-visible .map-row-bottom .map-card {
+      opacity: 1;
+      transition-delay: 160ms;
+    }
+
+    .map-stage.will-reveal .route-main {
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 1600;
+      transition: stroke-dashoffset 900ms linear 250ms;
+    }
+
+    .map-stage.is-visible .route-main {
+      stroke-dashoffset: 0;
+    }
+
+    .map-stage.will-reveal .route-connector {
+      opacity: 0;
+      transition: opacity 250ms ease;
+    }
+
+    .map-stage.is-visible .route-connector-1 { opacity: 1; transition-delay: 550ms; }
+    .map-stage.is-visible .route-connector-2 { opacity: 1; transition-delay: 800ms; }
+    .map-stage.is-visible .route-connector-3 { opacity: 1; transition-delay: 1050ms; }
+
+    /* ==================== HOMELAB PANEL ==================== */
+    .homelab-section {
+      padding-top: 95px;
+      padding-bottom: 96px;
+      background: var(--bg-dark);
+    }
+
+    .homelab-panel {
+      position: relative;
+      background: var(--bg-panel);
+      border-radius: 28px;
+      min-height: 710px;
+      padding: 38px 45px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .homelab-edge-bar {
+      position: absolute;
+      right: 0;
+      top: 60px;
+      width: 4px;
+      height: 80%;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--lab-title) 45%, rgba(255, 99, 44, 0) 100%);
+      pointer-events: none;
+    }
+
+    .homelab-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .homelab-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .homelab-mark {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .homelab-title {
+      margin: 0;
+      font-size: 42px;
+      line-height: 45px;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      color: var(--lab-title);
+    }
+
+    .homelab-diagram-wrap {
+      margin-top: 35px;
+      height: 510px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .homelab-diagram-svg {
+      width: 100%;
+      max-width: 600px;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .homelab-footer-meta {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .homelab-caption {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 12px;
+      color: var(--ink-white);
+      letter-spacing: 0.2px;
+    }
+
+    .homelab-stats {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 12px;
+      color: var(--lab-tile-label);
+      letter-spacing: 0.4px;
+    }
+
+    /* Homelab right detail cards */
+    .homelab-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-card {
+      background: var(--bg-detail);
+      border-radius: 16px;
+      padding: 24px 22px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      transition: background-color 160ms ease;
+    }
+
+    .detail-card:hover {
+      background: #1a171a;
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lab-dot);
+      flex-shrink: 0;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .detail-label {
+      margin: 28px 0 0;
+      font-size: 11px;
+      line-height: 16.5px;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted-888);
+    }
+
+    .detail-label--tight {
+      margin-top: 22px;
+    }
+
+    .detail-body {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--ink-white);
+    }
+
+    .detail-footnote {
+      margin-top: auto;
+      padding-top: 24px;
+      font-size: 11px;
+      line-height: 16.5px;
+      color: var(--muted-777);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Homelab boot animations */
+    .homelab-panel.will-reveal .lab-conn {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      transition: stroke-dashoffset 700ms ease-out;
+    }
+
+    .homelab-panel.is-visible .lab-conn {
+      stroke-dashoffset: 0;
+    }
+
+    .homelab-panel.will-reveal .lab-tile {
+      opacity: 0.2;
+      transition: opacity 260ms ease;
+    }
+
+    .homelab-panel.is-visible .lab-tile { opacity: 1; }
+    .homelab-panel.is-visible .lab-tile-1 { transition-delay: 200ms; }
+    .homelab-panel.is-visible .lab-tile-2 { transition-delay: 280ms; }
+    .homelab-panel.is-visible .lab-tile-3 { transition-delay: 360ms; }
+    .homelab-panel.is-visible .lab-tile-4 { transition-delay: 440ms; }
+    .homelab-panel.is-visible .lab-tile-5 { transition-delay: 520ms; }
+    .homelab-panel.is-visible .lab-tile-6 { transition-delay: 600ms; }
+    .homelab-panel.is-visible .lab-tile-7 { transition-delay: 680ms; }
+
+    .homelab-panel.will-reveal .status-dot {
+      opacity: 0.15;
+      transition: opacity 220ms ease 780ms;
+    }
+
+    .homelab-panel.is-visible .status-dot {
+      opacity: 1;
+    }
+
+    /* Live telemetry pulse along homelab connectors */
+    .lab-pulse {
+      opacity: 0;
+    }
+    .homelab-panel.is-visible .lab-pulse {
+      opacity: 1;
+    }
+
+    /* ==================== NEWSLETTER ==================== */
+    .newsletter-section {
+      padding: 62px 0;
+      text-align: center;
+      background: var(--bg-dark);
+    }
+
+    .newsletter-heading {
+      margin: 0;
+      font-size: 42px;
+      line-height: 44px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-light);
+    }
+
+    .newsletter-desc {
+      margin: 38px auto 0;
+      max-width: 520px;
+      font-size: 15px;
+      line-height: 22.5px;
+      font-weight: 400;
+      color: var(--ink-white);
+    }
+
+    .newsletter-form {
+      margin: 32px auto 0;
+      max-width: 400px;
+      height: 44px;
+      background: var(--bg-white);
+      border: 1px solid var(--rule-input);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      padding: 2px 2px 2px 15px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-dark);
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--muted-999);
+    }
+
+    .newsletter-form .btn-black {
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 8px;
+    }
+
+    .newsletter-feedback {
+      margin: 12px auto 0;
+      min-height: 20px;
+      font-size: 13px;
+      line-height: 19.5px;
+      color: var(--accent);
+    }
+
+    /* ==================== ABOUT ==================== */
+    .about-section {
+      padding-top: 32px;
+      padding-bottom: 52px;
+      background: var(--bg-dark);
+    }
+
+    .about-rule {
+      border: none;
+      border-top: 1px solid var(--rule-light);
+      margin: 0;
+    }
+
+    .about-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .about-label {
+      margin: 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .about-text {
+      margin: 20px 0 0;
+      max-width: 380px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .about-copy {
+      margin: 4px 0 0;
+      text-align: right;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-999);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      padding-top: 22px;
+      padding-bottom: 24px;
+      background: var(--bg-dark);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 13px;
+      line-height: 19.5px;
+      color: var(--ink-footer);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted-999);
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-light);
+    }
+
+    .footer-fine {
+      color: var(--muted-555);
+      white-space: nowrap;
+    }
+
+    .footer-fine a {
+      color: var(--muted-555);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-fine a:hover {
+      color: var(--muted-999);
+    }
+
+    .footer-dot-field {
+      margin-top: 34px;
+      width: 100%;
+      height: 422px;
+      overflow: hidden;
+    }
+
+    .footer-dot-field svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1100px) {
+      .container {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+
+      .header-nav {
+        gap: 20px;
+      }
+
+      .map-card {
+        padding: 20px 14px;
+      }
+
+      .map-card-desc {
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .homelab-panel {
+        grid-template-columns: 65% 1fr;
+        padding: 30px;
+      }
+
+      .detail-card {
+        padding: 20px;
+      }
+
+      .footer-row {
+        flex-wrap: wrap;
+      }
+
+      .footer-fine {
+        width: 100%;
+        text-align: right;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .header-nav {
+        display: none;
+      }
+
+      .hero {
+        height: 560px;
+      }
+
+      .hero-headline {
+        font-size: 40px;
+        line-height: 44px;
+        letter-spacing: -1.8px;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        width: 100%;
+        max-width: 260px;
+      }
+
+      .hero-ctas a {
+        width: 100%;
+      }
+
+      .hero-dot-field {
+        left: 7.5%;
+        width: 85%;
+        height: 220px;
+        bottom: 64px;
+      }
+
+      .section-heading,
+      .newsletter-heading,
+      .homelab-title {
+        font-size: 32px;
+        line-height: 36px;
+      }
+
+      .doors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .door-card:nth-child(n) {
+        border-right: 1px solid var(--rule-light);
+        border-bottom: 1px solid var(--rule-dark);
+      }
+
+      .door-card:last-child {
+        border-bottom: 1px solid var(--rule-light);
+      }
+
+      .photo-break {
+        height: 310px;
+      }
+
+      .map-routes-svg {
+        display: none;
+      }
+
+      .map-row-top,
+      .map-row-bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .homelab-panel {
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+        padding: 26px 20px;
+        min-height: auto;
+      }
+
+      .homelab-diagram-wrap {
+        height: 380px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-copy {
+        text-align: left;
+      }
+
+      .footer-left,
+      .footer-links {
+        gap: 18px;
+      }
+
+      .footer-fine {
+        text-align: left;
+        white-space: normal;
+      }
+
+      .footer-dot-field {
+        height: 230px;
+      }
+    }
+
+    /* ==================== REDUCED MOTION ==================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 120ms !important;
+        transition-delay: 0ms !important;
+      }
+      .js-animate .headline-line,
+      .js-animate .hero-subline,
+      .js-animate .hero-ctas,
+      .js-animate .hero-caption-left,
+      .js-animate .hero-caption-right,
+      .js-animate .dot-col,
+      .doors-grid.will-reveal .door-card,
+      .doors-grid.will-reveal .door-arrow,
+      .map-stage.will-reveal .map-card,
+      .map-stage.will-reveal .route-main,
+      .map-stage.will-reveal .route-connector,
+      .homelab-panel.will-reveal .lab-conn,
+      .homelab-panel.will-reveal .lab-tile,
+      .homelab-panel.will-reveal .status-dot {
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      .photo-break img {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="wordmark">gusflopes.dev</a>
+      <div class="header-right">
+        <nav class="header-nav" aria-label="Navegação principal">
+          <a href="#semanal" class="nav-link">Notícias</a>
+          <a href="#semanal" class="nav-link">Análise</a>
+          <a href="#semanal" class="nav-link">Radar</a>
+          <a href="#semanal" class="nav-link">Artigos</a>
+          <a href="#ecossistema" class="nav-link">Ferramentas</a>
+          <a href="#sobre" class="nav-link nav-link-sobre">
+            Sobre
+            <svg class="nav-chevron" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="2 2 6 6 10 2"></polyline>
+            </svg>
+          </a>
+        </nav>
+        <a href="#newsletter" class="btn-black">Assinar Newsletter</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO ==================== -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="hero-content">
+        <h1 class="hero-headline">
+          <span class="headline-line-wrap"><span class="headline-line headline-line-1">Tecnologia e negócio,</span></span>
+          <span class="headline-line-wrap"><span class="headline-line headline-line-2">partes do mesmo sistema.</span></span>
+        </h1>
+        <p class="hero-subline">Arquitetura, plataformas e IA aplicada por Gustavo Lopes.</p>
+        <div class="hero-ctas">
+          <a href="#semanal" class="btn-black">Ler último artigo</a>
+          <a href="#newsletter" class="btn-outline-light">Assinar newsletter</a>
+        </div>
+      </div>
+
+      <!-- #1 Hero stepped dot field -->
+      <div class="hero-dot-field" id="heroDotField" role="img" aria-label="Campo escalonado de pontos laranja representando um sistema em operação"></div>
+
+      <div class="hero-caption-left">gusflopes.dev © 2026</div>
+      <div class="hero-caption-right">
+        Última publicação:
+        <strong>15 de março de 2026</strong>
+      </div>
+    </section>
+
+    <!-- ==================== 3. O QUE SAI TODA SEMANA ==================== -->
+    <section class="doors-section" id="semanal">
+      <div class="container">
+        <h2 class="section-heading">O que sai toda semana</h2>
+
+        <div class="doors-grid" id="doorsGrid">
+          <a href="#newsletter" class="door-card">
+            <h3 class="door-title">Notícias</h3>
+            <p class="door-desc">Curadoria diária do que mudou em IA e por que isso importa para quem trabalha e empreende.</p>
+            <svg class="door-arrow" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="2" y1="7" x2="21" y2="7"></line>
+              <polyline points="15 2 21 7 15 12"></polyline>
+            </svg>
+          </a>
+
+          <a href="#newsletter" class="door-card">
+            <h3 class="door-title">Análise</h3>
+            <p class="door-desc">A cada semana, uma ideia ou ferramenta de IA explicada com profundidade técnica e clareza prática.</p>
+            <svg class="door-arrow" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="2" y1="7" x2="21" y2="7"></line>
+              <polyline points="15 2 21 7 15 12"></polyline>
+            </svg>
+          </a>
+
+          <a href="#newsletter" class="door-card">
+            <h3 class="door-title">Radar</h3>
+            <p class="door-desc">O que vale a pena adotar, testar, avaliar ou evitar, com contexto e critérios claros.</p>
+            <svg class="door-arrow" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="2" y1="7" x2="21" y2="7"></line>
+              <polyline points="15 2 21 7 15 12"></polyline>
+            </svg>
+          </a>
+
+          <a href="#newsletter" class="door-card">
+            <h3 class="door-title">Artigos</h3>
+            <p class="door-desc">Ensaios autorais em três trilhas: Engenharia, Negócios e Bastidores.</p>
+            <svg class="door-arrow" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="2" y1="7" x2="21" y2="7"></line>
+              <polyline points="15 2 21 7 15 12"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GREENHOUSE PHOTOGRAPH ==================== -->
+    <div class="photo-break" id="photoBreak">
+      <img
+        src="img0.jpg"
+        data-img="2"
+        alt="Vista panorâmica de uma estufa de vidro com fileiras de mudas verdes sob luz natural difusa"
+        width="1440"
+        height="770"
+      />
+    </div>
+
+    <!-- ==================== 4. O ECOSSISTEMA ==================== -->
+    <section class="ecosystem-section" id="ecossistema">
+      <div class="container">
+        <h2 class="section-heading">O ecossistema</h2>
+
+        <div class="map-stage" id="mapStage">
+          <!-- #3 Ecosystem route drawing -->
+          <svg class="map-routes-svg" viewBox="0 0 1082 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <!-- Continuous thin grey route -->
+            <path
+              class="route-main"
+              d="M 180 8 L 960 8 Q 1068 8 1068 120 L 1068 238 Q 1068 264 1030 264 L 210 264 Q 180 264 180 282"
+              stroke="#5a585a"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+            <polyline class="route-connector route-connector-3" points="175 276 180 284 185 276" stroke="#5a585a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Dotted vertical connectors with ringed nodes between top & bottom rows -->
+            <g class="route-connector route-connector-1">
+              <line x1="270" y1="246" x2="270" y2="278" stroke="#5a585a" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="270" cy="264" r="4.5" fill="#100e10" stroke="#222222" stroke-width="2" />
+            </g>
+            <g class="route-connector route-connector-2">
+              <line x1="541" y1="246" x2="541" y2="278" stroke="#5a585a" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="541" cy="264" r="4.5" fill="#100e10" stroke="#222222" stroke-width="2" />
+            </g>
+            <g class="route-connector route-connector-3">
+              <line x1="812" y1="246" x2="812" y2="278" stroke="#5a585a" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="812" cy="264" r="4.5" fill="#100e10" stroke="#222222" stroke-width="2" />
+            </g>
+          </svg>
+
+          <!-- Top Row: 2 equal cards -->
+          <div class="map-row-top">
+            <a href="https://hub67.ai" target="_blank" rel="noopener noreferrer" class="map-card">
+              <span class="map-card-category">HOLDING · HUB67.AI</span>
+              <div class="map-card-head">
+                <svg class="map-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5"></path>
+                  <path d="M5 9.5V20h14V9.5"></path>
+                  <path d="M9 20v-6h6v6"></path>
+                </svg>
+                <h3 class="map-card-title">Hub67</h3>
+                <span class="status-badge status-badge--live">Em operação</span>
+              </div>
+              <p class="map-card-desc">A holding que contrata e cresce. Tese: "Fala como gente, calcula como máquina". Projetos: ERP financeiro com IA via MCP e coleta de dados públicos (datalab).</p>
+            </a>
+
+            <a href="https://hublaw.ai" target="_blank" rel="noopener noreferrer" class="map-card">
+              <span class="map-card-category">LEGALTECH · HUBLAW.AI</span>
+              <div class="map-card-head">
+                <svg class="map-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                <h3 class="map-card-title">HubLaw</h3>
+                <span class="status-badge">Em construção</span>
+              </div>
+              <p class="map-card-desc">Legaltech de IA para escritórios de advocacia: coletor do DJEN (CNJ), cálculos judiciais via MCP e app que transcreve o primeiro atendimento.</p>
+            </a>
+          </div>
+
+          <!-- Bottom Row: 3 equal cards -->
+          <div class="map-row-bottom">
+            <a href="https://shelfye.ai" target="_blank" rel="noopener noreferrer" class="map-card">
+              <span class="map-card-category">INCUBAÇÃO · SHELFYE.AI</span>
+              <div class="map-card-head">
+                <svg class="map-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 3 3 8 12 13 21 8 12 3"></polygon>
+                  <polyline points="3 12 12 17 21 12"></polyline>
+                  <polyline points="3 16 12 21 21 16"></polyline>
+                </svg>
+                <h3 class="map-card-title">Shelfye</h3>
+                <span class="status-badge">Em ideia</span>
+              </div>
+              <p class="map-card-desc">Ideia em incubação — transformando hipóteses de negócio em software enxuto.</p>
+            </a>
+
+            <a href="#homelab" class="map-card">
+              <span class="map-card-category">LABORATÓRIO · P&amp;D</span>
+              <div class="map-card-head">
+                <svg class="map-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+                <h3 class="map-card-title">Pesquisa</h3>
+                <span class="status-badge">Aberto</span>
+              </div>
+              <p class="map-card-desc">Sessões de pesquisa abertas sobre agentes, ferramentas, arquitetura e design.</p>
+            </a>
+
+            <a href="#newsletter" class="map-card">
+              <span class="map-card-category">FERRAMENTA · MCP</span>
+              <div class="map-card-head">
+                <svg class="map-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 8h12l1 12H5L6 8z"></path>
+                  <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                </svg>
+                <h3 class="map-card-title">Produtos</h3>
+                <span class="status-badge status-badge--live">No ar</span>
+              </div>
+              <p class="map-card-desc">Simulador da Reforma Tributária — diagnóstico e simulação no motor oficial da Receita, também servido por MCP.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. O HOMELAB ==================== -->
+    <section class="homelab-section" id="homelab">
+      <div class="container">
+        <div class="homelab-panel" id="homelabPanel">
+          <div class="homelab-edge-bar" aria-hidden="true"></div>
+
+          <div class="homelab-left">
+            <div class="homelab-header">
+              <!-- Five dots in a cross -->
+              <svg class="homelab-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="4" r="2.3" fill="#f58444" />
+                <circle cx="12" cy="12" r="2.3" fill="#fb9160" />
+                <circle cx="12" cy="20" r="2.3" fill="#f58444" />
+                <circle cx="4" cy="12" r="2.3" fill="#f58444" />
+                <circle cx="20" cy="12" r="2.3" fill="#f58444" />
+              </svg>
+              <h2 class="homelab-title">Homelab</h2>
+            </div>
+
+            <!-- #4 Live Homelab Network Diagram -->
+            <div class="homelab-diagram-wrap">
+              <svg class="homelab-diagram-svg" viewBox="0 0 600 510" fill="none" role="img" aria-label="Diagrama da infraestrutura do homelab: 3 nós Raspberry Pi 5, 1 worker amd64 com GPU GTX 1660 Ti, núcleo K3s e backup remoto Cloudflare R2">
+                <!-- Dashed outer orbit -->
+                <circle cx="300" cy="218" r="184" stroke="#333333" stroke-width="1.2" stroke-dasharray="6 6" />
+
+                <!-- Dotted inner ring around cluster -->
+                <rect x="148" y="88" width="304" height="260" rx="26" stroke="#242224" stroke-width="2" stroke-dasharray="3 5" fill="#1e1c1e" fill-opacity="0.35" />
+
+                <!-- Layer labels -->
+                <text x="300" y="64" text-anchor="middle" fill="#777777" font-family="Roboto Mono, monospace" font-size="9" letter-spacing="1.2">HARDWARE → CLUSTER K3S → PLATAFORMA → AGENTES / DADOS</text>
+
+                <!-- Connector lines from center core (300, 218) to 6 tiles + remote -->
+                <path class="lab-conn" d="M 300 218 L 210 138" stroke="#b8b6b6" stroke-width="1" />
+                <path class="lab-conn" d="M 300 218 L 210 218" stroke="#b8b6b6" stroke-width="1" />
+                <path class="lab-conn" d="M 300 218 L 210 298" stroke="#b8b6b6" stroke-width="1" />
+                <path class="lab-conn" d="M 300 218 L 390 138" stroke="#b8b6b6" stroke-width="1" />
+                <path class="lab-conn" d="M 300 218 L 390 218" stroke="#b8b6b6" stroke-width="1" />
+                <path class="lab-conn" d="M 300 218 L 390 298" stroke="#b8b6b6" stroke-width="1" />
+                <path class="lab-conn" d="M 300 256 L 300 412" stroke="#b8b6b6" stroke-width="1" />
+
+                <!-- Animated telemetry pulses -->
+                <circle class="lab-pulse" r="2.5" fill="#ff793f">
+                  <animateMotion dur="2.6s" repeatCount="indefinite" path="M 300 218 L 210 138" />
+                </circle>
+                <circle class="lab-pulse" r="2.5" fill="#ff793f">
+                  <animateMotion dur="3.1s" repeatCount="indefinite" path="M 300 218 L 390 218" />
+                </circle>
+                <circle class="lab-pulse" r="2.5" fill="#3677c4">
+                  <animateMotion dur="2.8s" repeatCount="indefinite" path="M 300 256 L 300 412" />
+                </circle>
+
+                <!-- Left column: 3x RPI 5 tiles -->
+                <g class="lab-tile lab-tile-1">
+                  <rect x="166" y="106" width="88" height="64" rx="11" fill="#272527" stroke="#4a474a" stroke-width="2" />
+                  <circle cx="178" cy="118" r="2.5" fill="#ff6a2f" />
+                  <text x="210" y="136" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="9">RPI 5</text>
+                  <text x="210" y="150" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="8">8GB RAM</text>
+                </g>
+
+                <g class="lab-tile lab-tile-2">
+                  <rect x="166" y="186" width="88" height="64" rx="11" fill="#272527" stroke="#4a474a" stroke-width="2" />
+                  <circle cx="178" cy="198" r="2.5" fill="#ff6a2f" />
+                  <text x="210" y="216" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="9">RPI 5</text>
+                  <text x="210" y="230" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="8">8GB RAM</text>
+                </g>
+
+                <g class="lab-tile lab-tile-3">
+                  <rect x="166" y="266" width="88" height="64" rx="11" fill="#272527" stroke="#4a474a" stroke-width="2" />
+                  <circle cx="178" cy="278" r="2.5" fill="#ff6a2f" />
+                  <text x="210" y="296" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="9">RPI 5</text>
+                  <text x="210" y="310" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="8">8GB RAM</text>
+                </g>
+
+                <!-- Right column: AMD64 WORKER + Services -->
+                <g class="lab-tile lab-tile-4">
+                  <rect x="346" y="106" width="88" height="64" rx="11" fill="#272527" stroke="#4a474a" stroke-width="2" />
+                  <circle cx="358" cy="118" r="2.5" fill="#ff6a2f" />
+                  <text x="390" y="136" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="9">AMD64 WORKER</text>
+                  <text x="390" y="150" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="8">GTX 1660 TI</text>
+                </g>
+
+                <g class="lab-tile lab-tile-5">
+                  <rect x="346" y="186" width="88" height="64" rx="11" fill="#272527" stroke="#4a474a" stroke-width="2" />
+                  <circle cx="358" cy="198" r="2.5" fill="#ff6a2f" />
+                  <text x="390" y="216" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="9">AGENTES IA</text>
+                  <text x="390" y="230" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="8">LANGFUSE</text>
+                </g>
+
+                <g class="lab-tile lab-tile-6">
+                  <rect x="346" y="266" width="88" height="64" rx="11" fill="#272527" stroke="#4a474a" stroke-width="2" />
+                  <circle cx="358" cy="278" r="2.5" fill="#ff6a2f" />
+                  <text x="390" y="296" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="9">DADOS</text>
+                  <text x="390" y="310" text-anchor="middle" fill="#a9a6a9" font-family="Roboto Mono, monospace" font-size="8">PG · CH · OTEL</text>
+                </g>
+
+                <!-- Center Core Node -->
+                <g>
+                  <circle cx="300" cy="218" r="38" fill="#ff793f" />
+                  <!-- Server-rack glyph in #241a18 -->
+                  <rect x="284" y="203" width="32" height="9" rx="2" fill="#241a18" />
+                  <rect x="284" y="214" width="32" height="9" rx="2" fill="#241a18" />
+                  <rect x="284" y="225" width="32" height="9" rx="2" fill="#241a18" />
+                  <circle cx="290" cy="207.5" r="1.4" fill="#ff793f" />
+                  <circle cx="290" cy="218.5" r="1.4" fill="#ff793f" />
+                  <circle cx="290" cy="229.5" r="1.4" fill="#ff793f" />
+                </g>
+
+                <!-- Remote Cloud Tile -->
+                <g class="lab-tile lab-tile-7">
+                  <rect x="256" y="412" width="88" height="64" rx="11" fill="#3677c4" stroke="#538fd6" stroke-width="2" />
+                  <text x="300" y="441" text-anchor="middle" fill="#ffffff" font-family="Roboto Mono, monospace" font-size="9">REMOTE</text>
+                  <text x="300" y="455" text-anchor="middle" fill="#dbeaff" font-family="Roboto Mono, monospace" font-size="8">R2 · TAILSCALE</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="homelab-footer-meta">
+              <p class="homelab-caption">K3s em 3 Raspberry Pi 5 + worker amd64 com GPU (GTX 1660 Ti)</p>
+              <span class="homelab-stats">4 NÓS · ~20 APLICAÇÕES · 1 SISTEMA DE ALERTAS</span>
+            </div>
+          </div>
+
+          <div class="homelab-right">
+            <a href="#homelab" class="detail-card">
+              <div class="detail-head">
+                <span class="status-dot" aria-hidden="true"></span>
+                <h3 class="detail-title">Infraestrutura</h3>
+              </div>
+              <p class="detail-label">STACK</p>
+              <p class="detail-body">K3s · ArgoCD (GitOps) · Tailscale · Cloudflare R2 (backups)</p>
+
+              <p class="detail-label detail-label--tight">O QUE RODA AQUI</p>
+              <p class="detail-body">Agentes de IA sempre ligados (incluindo o agente que escreve as Notícias deste site) · Postgres · ClickHouse · OpenTelemetry · Langfuse · Plataforma de dados hub67 e HubLaw · Previews por commit</p>
+            </a>
+
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="detail-card">
+              <div class="detail-head">
+                <span class="status-dot" aria-hidden="true"></span>
+                <h3 class="detail-title">Showcase</h3>
+              </div>
+              <p class="detail-label">CONTEÚDO</p>
+              <p class="detail-body">Série no YouTube: Configurando meu Home Lab</p>
+              <span class="detail-footnote">
+                Acompanhe a série Configurando meu Home Lab →
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. NEWSLETTER ==================== -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="container">
+        <h2 class="newsletter-heading">Entre no radar</h2>
+        <p class="newsletter-desc">Toda semana: o que mudou em IA, por que importa para quem trabalha ou empreende, e uma coisa prática para testar. Sem hype.</p>
+
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input
+            type="email"
+            class="newsletter-input"
+            id="newsletterEmail"
+            placeholder="seu@email.com"
+            aria-label="Seu endereço de e-mail"
+            required
+          />
+          <button type="submit" class="btn-black">Inscrever-se</button>
+        </form>
+        <div class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SOBRE ==================== -->
+    <section class="about-section" id="sobre">
+      <div class="container">
+        <hr class="about-rule" />
+        <div class="about-grid">
+          <div>
+            <h2 class="about-label">Sobre</h2>
+            <p class="about-text">Advogado, contador e engenheiro de software — aplico Direito e Contabilidade para resolver problemas de negócio com tecnologia e IA.</p>
+          </div>
+          <p class="about-copy">gusflopes.dev © 2026</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-left">
+          <!-- #6 Brand mark: 28px #ff632c rounded square with 4x4 grid of #111111 dots -->
+          <a href="#" class="brand-mark" aria-label="gusflopes.dev">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="3.5" cy="3.5" r="1.2" fill="#111111" />
+              <circle cx="7.8" cy="3.5" r="1.2" fill="#111111" />
+              <circle cx="12.2" cy="3.5" r="1.2" fill="#111111" />
+              <circle cx="16.5" cy="3.5" r="1.2" fill="#111111" />
+
+              <circle cx="3.5" cy="7.8" r="1.2" fill="#111111" />
+              <circle cx="7.8" cy="7.8" r="1.2" fill="#111111" />
+              <circle cx="12.2" cy="7.8" r="1.2" fill="#111111" />
+              <circle cx="16.5" cy="7.8" r="1.2" fill="#111111" />
+
+              <circle cx="3.5" cy="12.2" r="1.2" fill="#111111" />
+              <circle cx="7.8" cy="12.2" r="1.2" fill="#111111" />
+              <circle cx="12.2" cy="12.2" r="1.2" fill="#111111" />
+              <circle cx="16.5" cy="12.2" r="1.2" fill="#111111" />
+
+              <circle cx="3.5" cy="16.5" r="1.2" fill="#111111" />
+              <circle cx="7.8" cy="16.5" r="1.2" fill="#111111" />
+              <circle cx="12.2" cy="16.5" r="1.2" fill="#111111" />
+              <circle cx="16.5" cy="16.5" r="1.2" fill="#111111" />
+            </svg>
+          </a>
+
+          <nav class="footer-links" aria-label="Redes sociais">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://bsky.app" target="_blank" rel="noopener noreferrer">Bluesky</a>
+          </nav>
+        </div>
+
+        <div class="footer-fine">
+          Feito e hospedado no meu homelab. <a href="#sobre">Privacidade</a>
+        </div>
+      </div>
+
+      <!-- #5 Footer dot field -->
+      <div class="footer-dot-field" id="footerDotField" role="img" aria-label="Campo de pontos laranja que se dissolve no fundo escuro"></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        document.documentElement.classList.add('js-animate');
+      }
+
+      /* 1. Build #1 Hero Stepped Dot Field (630 x 368, 8px circles) */
+      try {
+        const heroWrap = document.getElementById('heroDotField');
+        if (heroWrap) {
+          const cols = 30;
+          const rows = 18;
+          const spacing = 21;
+          const r = 4;
+          const ns = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('viewBox', `0 0 ${cols * spacing} ${rows * spacing}`);
+          svg.setAttribute('aria-hidden', 'true');
+
+          const palette = ['#ff632c', '#fa9068', '#fca57e'];
+
+          for (let c = 0; c < cols; c++) {
+            const g = document.createElementNS(ns, 'g');
+            g.setAttribute('class', 'dot-col');
+            if (!prefersReduced) {
+              g.style.animationDelay = `${200 + c * 24}ms`;
+            }
+
+            // Stepped rising histogram toward the left (three tiers)
+            let tierTop = 0;
+            if (c < 10) tierTop = 0;
+            else if (c < 20) tierTop = 3;
+            else tierTop = 6;
+
+            for (let row = tierTop; row < rows; row++) {
+              const xNorm = c / (cols - 1);
+              const yNorm = (row - tierTop) / Math.max(1, rows - tierTop);
+              const density = (1 - xNorm * 0.65) * (1 - yNorm * 0.55);
+
+              // Deterministic pseudo-random skip for airy fade to right & bottom
+              const hash = Math.sin(c * 12.9898 + row * 78.233) * 43758.5453;
+              const frac = hash - Math.floor(hash);
+              if (frac > density + 0.18) continue;
+
+              const circle = document.createElementNS(ns, 'circle');
+              circle.setAttribute('cx', String(c * spacing + r));
+              circle.setAttribute('cy', String(row * spacing + r));
+              circle.setAttribute('r', String(r));
+
+              const colorIdx = xNorm + yNorm * 0.6 < 0.45 ? 0 : (xNorm + yNorm * 0.6 < 0.85 ? 1 : 2);
+              circle.setAttribute('fill', palette[colorIdx]);
+              circle.setAttribute('fill-opacity', (0.25 + density * 0.75).toFixed(2));
+              g.appendChild(circle);
+            }
+            svg.appendChild(g);
+          }
+          heroWrap.appendChild(svg);
+        }
+      } catch (e) {}
+
+      /* 2. Build #5 Footer Dot Field (1082 x 422, 8px circles dissolving downward) */
+      try {
+        const footerWrap = document.getElementById('footerDotField');
+        if (footerWrap) {
+          const cols = 52;
+          const rows = 20;
+          const spacing = 21;
+          const r = 4;
+          const ns = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('viewBox', `0 0 ${cols * spacing} ${rows * spacing}`);
+          svg.setAttribute('preserveAspectRatio', 'xMidYMin slice');
+          svg.setAttribute('aria-hidden', 'true');
+
+          const palette = ['#ff632c', '#fa9068', '#fca57e'];
+
+          for (let row = 0; row < rows; row++) {
+            const yNorm = row / (rows - 1);
+            for (let c = 0; c < cols; c++) {
+              const hash = Math.sin(c * 31.415 + row * 91.771) * 43758.5453;
+              const frac = hash - Math.floor(hash);
+              const prob = Math.pow(1 - yNorm, 1.45);
+              if (frac > prob) continue;
+
+              const circle = document.createElementNS(ns, 'circle');
+              circle.setAttribute('cx', String(c * spacing + r));
+              circle.setAttribute('cy', String(row * spacing + r));
+              circle.setAttribute('r', String(r));
+
+              const colorIdx = yNorm < 0.28 ? 0 : (yNorm < 0.62 ? 1 : 2);
+              circle.setAttribute('fill', palette[colorIdx]);
+              circle.setAttribute('fill-opacity', Math.max(0.08, (1 - yNorm) * 0.95).toFixed(2));
+              svg.appendChild(circle);
+            }
+          }
+          footerWrap.appendChild(svg);
+        }
+      } catch (e) {}
+
+      /* 3. Scroll-triggered reveals */
+      try {
+        const revealTargets = [
+          document.getElementById('doorsGrid'),
+          document.getElementById('mapStage'),
+          document.getElementById('homelabPanel')
+        ].filter(Boolean);
+
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+          revealTargets.forEach((el) => el.classList.add('will-reveal'));
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.16 });
+          revealTargets.forEach((el) => io.observe(el));
+        } else {
+          revealTargets.forEach((el) => el.classList.add('is-visible'));
+        }
+      } catch (e) {}
+
+      /* 4. Greenhouse photo subtle scroll settle (1.04 -> 1.00) */
+      try {
+        const photoBreak = document.getElementById('photoBreak');
+        const photoImg = photoBreak ? photoBreak.querySelector('img') : null;
+        if (photoBreak && photoImg && !prefersReduced) {
+          let ticking = false;
+          const updatePhoto = () => {
+            const rect = photoBreak.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+            const scale = 1.04 - progress * 0.04;
+            photoImg.style.transform = `scale(${scale.toFixed(4)})`;
+            ticking = false;
+          };
+          window.addEventListener('scroll', () => {
+            if (!ticking) {
+              requestAnimationFrame(updatePhoto);
+              ticking = true;
+            }
+          }, { passive: true });
+          updatePhoto();
+        }
+      } catch (e) {}
+
+      /* 5. Newsletter form interaction */
+      try {
+        const form = document.getElementById('newsletterForm');
+        const emailInput = document.getElementById('newsletterEmail');
+        const feedback = document.getElementById('newsletterFeedback');
+        if (form && emailInput && feedback) {
+          form.addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const val = emailInput.value.trim();
+            if (!val || !val.includes('@') || !val.includes('.')) {
+              feedback.textContent = 'Informe um endereço de e-mail válido.';
+              emailInput.focus();
+              return;
+            }
+            feedback.textContent = 'Inscrição recebida. Verifique sua caixa de entrada na próxima edição.';
+            emailInput.value = '';
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
