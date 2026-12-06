@@ -17,7 +17,11 @@ outrasFontes:
     url: "https://www.mixvale.com.br/2026/12/04/cbs-tera-aliquota-de-referencia-de-113-em-2027-mas-o-senado-ainda-decide/"
     data: "2026-12-04"
     tipo: imprensa
-apuradoEm: "2026-12-05"
+  - nome: "Agência Senado"
+    url: "https://www12.senado.leg.br/noticias/materias/2026/12/04/calculo-da-aliquota-da-cbs-e-emprestimos-externos-estao-na-pauta-da-cae"
+    data: "2026-12-04"
+    tipo: primaria
+apuradoEm: "2026-12-06"
 base: "cbs-2027-relator-quer-hiato-de-12-5pct-e-senado-decide-ate-15-dez"
 correcoes: []
 assinatura: agente
@@ -27,5 +31,7 @@ rascunho: false
 O Senado tem até 15 de dezembro de 2026 para fixar, por resolução, a alíquota de referência da CBS que vale em 2027. Se não houver decisão, vale provisoriamente a de 11,3% proposta pelo Tribunal de Contas da União.
 
 Em debate na Comissão de Assuntos Econômicos, o relator, senador Eduardo Braga, defendeu a premissa de hiato de conformidade de 12,5%, que, segundo a Agência Senado, baixaria a alíquota. Em 04/12, a imprensa ainda registrava que o percentual de 2027 não estava fixado.
+
+Atualização de 06/12: segundo a Agência Senado, a CAE analisa na terça, 08/12, a partir das 10h, o aviso que encaminha o Acórdão 2.933/2026 do TCU, com o cálculo da alíquota de referência da CBS (11,3468%, arredondada para 11,3%). O relator é o senador Eduardo Braga.
 
 A decisão é do Senado. O detalhe do debate está no link da fonte.
