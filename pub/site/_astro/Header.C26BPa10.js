@@ -1,0 +1,1 @@
+export{t as CHAMADAS,n as Header}from"./Header.BTJjQaoT.js";

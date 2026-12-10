@@ -599,3 +599,23 @@ main#conteudo > article > header {
 .leitura {
   --faixa-on: none !important;
 }
+
+/*
+ * Celular: tela em pé não comporta o quadro deitado como papel de parede (sobrava um recorte ampliado
+ * de manchas) nem o vão lateral (virava moldura fina). As seções vão de borda a borda e cada abertura
+ * mostra o quadro enquadrado nela mesma: na abertura da home ele aparece quase inteiro. Também resolve
+ * o iOS, que ignora fundo fixo.
+ */
+@media (max-width: 767px) {
+  :root {
+    --vao: 0px;
+  }
+  body::before {
+    background-position: 72% center;
+  }
+  .janela,
+  img[src^='/telas/'] {
+    background-attachment: scroll;
+    background-position: center 58%;
+  }
+}
