@@ -28,7 +28,7 @@ export function LatestContent({ video }: { video?: FeaturedVideo }) {
       <div className="max-w-7xl mx-auto px-4 md:px-6 pt-14 pb-16 md:pt-20 md:pb-24">
         {/* Cabeçalho da seção na mesma escala de "O que eu escrevo, e para quem"; o vídeo é o item. */}
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-14 mb-8 md:mb-10">
-          <h2 id="video-title" className="capitulo lg:col-span-7 font-serif text-[2.1rem] md:text-5xl leading-[1.08] tracking-[-0.01em] text-tinta">
+          <h2 id="video-title" className="capitulo lg:col-span-7 font-serif text-[2.1rem] md:text-5xl leading-[1.08] tracking-[-0.01em] text-noite">
             Vídeo em Destaque
           </h2>
         </div>
@@ -45,8 +45,8 @@ export function LatestContent({ video }: { video?: FeaturedVideo }) {
           </a>
 
           <div className="lg:col-span-5 border-t-4 border-laranja pt-6">
-            <h3 className="font-serif text-[1.6rem] md:text-[2rem] leading-[1.15] text-tinta mb-5">
-              <a {...linkVideo} className="hover:text-laranja-fundo transition-colors">
+            <h3 className="font-serif text-[1.6rem] md:text-[2rem] leading-[1.15] text-noite mb-5">
+              <a {...linkVideo} className="hover:text-laranja-texto transition-colors">
                 {video.title}
               </a>
             </h3>

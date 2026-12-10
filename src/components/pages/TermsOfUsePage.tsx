@@ -8,7 +8,7 @@ export function TermsOfUsePage() {
           <h1 className="font-serif text-[2.4rem] md:text-6xl leading-[1.04] text-white mb-4">
             Termos de Uso
           </h1>
-          <p className="font-sans text-sm text-bruma">
+          <p className="font-sans text-sm text-ceu">
             Última atualização: Dezembro/2025
           </p>
           </div>

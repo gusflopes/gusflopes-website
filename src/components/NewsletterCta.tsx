@@ -25,7 +25,7 @@ export function NewsletterCta({ content, eixo, pilha = false }: { content: strin
         </div>
       </div>
       <div className={`p-6 md:p-8 ${pilha ? 'border-t-[3px]' : 'border-t-[3px] md:border-t-0 md:border-l-[3px]'} border-laranja`}>
-        <p className="font-serif text-lg md:text-xl text-tinta leading-snug mb-6 max-w-[48ch]">{newsletter.pitch}</p>
+        <p className="font-serif text-lg md:text-xl text-noite leading-snug mb-6 max-w-[48ch]">{newsletter.pitch}</p>
         <InscricaoForm source={content} eixo={eixo} />
       </div>
     </div>

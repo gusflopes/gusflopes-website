@@ -45,8 +45,8 @@ export function AnalisePage(p: AnalisePageProps) {
             </a>
             <h1 className="font-serif text-[2rem] leading-[1.1] md:text-[3.1rem] md:leading-[1.06] tracking-[-0.012em] text-white mb-5">{p.title}</h1>
             <p className="font-serif text-lg md:text-xl leading-relaxed text-nevoa mb-6">{p.excerpt}</p>
-            <p className="font-sans text-sm text-bruma flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              {p.rascunho && <span className="rotulo text-pessego">Rascunho</span>}
+            <p className="font-sans text-sm text-ceu flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              {p.rascunho && <span className="rotulo text-laranja-claro">Rascunho</span>}
               {p.rascunho && <span aria-hidden="true">·</span>}
               <span className="font-bold text-laranja-claro">Análise da semana</span>
               <span aria-hidden="true">·</span>
@@ -54,7 +54,7 @@ export function AnalisePage(p: AnalisePageProps) {
               <span aria-hidden="true">·</span>
               <span>{p.duration} leitura</span>
             </p>
-            <p className="font-sans text-sm text-bruma mt-2">
+            <p className="font-sans text-sm text-ceu mt-2">
               {ass.autor}
               {ass.nota && <> · {ass.nota}</>}
             </p>
@@ -65,7 +65,7 @@ export function AnalisePage(p: AnalisePageProps) {
           <figure className="fio bg-noite">
             <div className="max-w-[43rem] mx-auto md:px-6">
               <img src={p.image.src} alt={p.image.alt} loading="eager" className="w-full h-auto block" />
-              {p.image.credito && <figcaption className="px-4 md:px-0 py-2 font-sans text-xs text-bruma">📷 {p.image.credito}</figcaption>}
+              {p.image.credito && <figcaption className="px-4 md:px-0 py-2 font-sans text-xs text-ceu">📷 {p.image.credito}</figcaption>}
             </div>
           </figure>
         ) : (
@@ -88,7 +88,7 @@ export function AnalisePage(p: AnalisePageProps) {
             {p.temas.some((t) => t.tema === 'fiscal-br') && (
               <aside aria-label="Simulador da Reforma Tributária" className="correcoes">
                 <p className="mb-2">Quer ver o efeito da reforma na sua empresa? O simulador usa o motor oficial da Receita.</p>
-                <a href={comUtm(projetos.reforma.url, projetos.reforma.campanha, `analise-${p.id}`)} className="acao text-laranja-fundo">
+                <a href={comUtm(projetos.reforma.url, projetos.reforma.campanha, `analise-${p.id}`)} className="acao text-laranja-texto">
                   Abrir o {projetos.reforma.nome} <ArrowRight size={14} aria-hidden="true" />
                 </a>
               </aside>
@@ -125,13 +125,13 @@ export function AnalisePage(p: AnalisePageProps) {
             </p>
             {p.noticiasDaSemana && (
               <p>
-                <a href={p.noticiasDaSemana} className="acao text-laranja-fundo">
+                <a href={p.noticiasDaSemana} className="acao text-laranja-texto">
                   Todas as notícias da semana <ArrowRight size={14} aria-hidden="true" />
                 </a>
               </p>
             )}
             <p>
-              <a href={p.sobre} className="acao text-laranja-fundo">
+              <a href={p.sobre} className="acao text-laranja-texto">
                 Quem é Gustavo Lopes <ArrowRight size={14} aria-hidden="true" />
               </a>
             </p>

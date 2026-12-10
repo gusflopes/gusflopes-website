@@ -31,7 +31,7 @@ export function NewsletterPage({ edicoes }: { edicoes: EdicaoResumo[] }) {
         </div>
 
         <section aria-labelledby="edicoes-title" className="lg:col-span-7">
-          <h2 id="edicoes-title" className="font-serif text-2xl md:text-3xl text-tinta mb-6">Edições</h2>
+          <h2 id="edicoes-title" className="font-serif text-2xl md:text-3xl text-noite mb-6">Edições</h2>
           {edicoes.length === 0 ? (
             <p className="text-tinta-2">A primeira edição sai em breve.</p>
           ) : (
@@ -40,12 +40,12 @@ export function NewsletterPage({ edicoes }: { edicoes: EdicaoResumo[] }) {
                 <li key={e.id} className="border-b border-laranja">
                   <a href={`/newsletter/${e.id}`} className="cartao group grid sm:grid-cols-[180px_minmax(0,1fr)] gap-5 py-7">
                     {e.image && !usaTela(e.image) && (
-                      <div className="aspect-[16/9] overflow-hidden bg-noite-2">
+                      <div className="aspect-[16/9] overflow-hidden bg-azul">
                         <ImageWithFallback src={e.image} alt="" loading="lazy" className="w-full h-full object-cover" />
                       </div>
                     )}
                     <div>
-                      <h3 className="font-serif text-2xl md:text-[1.75rem] leading-snug text-tinta group-hover:text-laranja-fundo transition-colors mb-2">
+                      <h3 className="font-serif text-2xl md:text-[1.75rem] leading-snug text-noite group-hover:text-laranja-texto transition-colors mb-2">
                         {e.title}
                       </h3>
                       <p className="font-sans text-tinta-2 leading-relaxed mb-3">{e.excerpt}</p>

@@ -8,14 +8,14 @@ export function PrivacyPolicyPage() {
           <h1 className="font-serif text-[2.4rem] md:text-6xl leading-[1.04] text-white mb-4">
             Política de Privacidade
           </h1>
-          <p className="font-sans text-sm text-bruma">
+          <p className="font-sans text-sm text-ceu">
             Última atualização: Outubro/2026
           </p>
           </div>
         </header>
 
         <div className="papel px-4 md:px-6 pt-12 md:pt-16 pb-20"><div className="leitura mx-auto">
-          <p className="text-xl text-tinta italic">
+          <p className="text-xl text-noite italic">
             Esta política descreve, de forma direta, o que o gusflopes.dev faz (e o que não faz) com dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD).
           </p>
 

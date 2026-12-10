@@ -61,7 +61,7 @@ export function CuradoriaPage({ items }: CuradoriaPageProps) {
         deck="Arquivo da curadoria comentada que ficava no Radar até novembro de 2026. As notícias do dia a dia agora ficam em Notícias."
         nota={
           <p className="font-sans text-sm font-semibold">
-            <a href="/noticias/" className="text-laranja-claro hover:text-pessego transition-colors">Ir para Notícias →</a>
+            <a href="/noticias/" className="text-laranja-claro hover:text-laranja-claro transition-colors">Ir para Notícias →</a>
           </p>
         }
       />
@@ -81,7 +81,7 @@ export function CuradoriaPage({ items }: CuradoriaPageProps) {
                   setSelectedCategory('Todos');
                 }}
                 className={`relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.9375rem] font-semibold transition-colors after:absolute after:left-0 after:-bottom-px after:h-[3px] after:bg-laranja after:w-full after:origin-left after:transition-transform after:duration-300 ${
-                  selectedEixo === e.id ? 'text-tinta after:scale-x-100' : 'text-tinta-2 hover:text-tinta after:scale-x-0'
+                  selectedEixo === e.id ? 'text-noite after:scale-x-100' : 'text-tinta-2 hover:text-noite after:scale-x-0'
                 }`}
               >
                 {e.label}
@@ -91,12 +91,12 @@ export function CuradoriaPage({ items }: CuradoriaPageProps) {
         )}
 
         <div className="mt-8 mb-12 md:mb-16 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-          <label className="flex items-center gap-3 border-b border-ardosia focus-within:border-laranja md:w-72 shrink-0 transition-colors">
+          <label className="flex items-center gap-3 border-b border-petroleo focus-within:border-laranja md:w-72 shrink-0 transition-colors">
             <Search size={16} className="text-tinta-2" aria-hidden="true" />
             <input
               placeholder="Buscar na curadoria..."
               aria-label="Buscar na curadoria"
-              className="bg-transparent border-none w-full py-2.5 text-[0.9375rem] text-tinta placeholder:text-tinta-2 font-sans"
+              className="bg-transparent border-none w-full py-2.5 text-[0.9375rem] text-noite placeholder:text-tinta-2 font-sans"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -111,7 +111,7 @@ export function CuradoriaPage({ items }: CuradoriaPageProps) {
                 className={`shrink-0 px-3.5 h-11 md:h-8 md:px-3 border font-sans text-[0.8125rem] font-semibold transition-colors whitespace-nowrap ${
                   selectedCategory === cat
                     ? 'bg-laranja border-laranja text-noite'
-                    : 'border-regua text-tinta-2 hover:border-petroleo hover:text-tinta'
+                    : 'border-regua text-tinta-2 hover:border-petroleo hover:text-noite'
                 }`}
               >
                 {cat}
@@ -143,7 +143,7 @@ export function CuradoriaPage({ items }: CuradoriaPageProps) {
                     className={`cartao group grid gap-x-10 gap-y-2 py-7 md:grid-cols-12 ${item.lombadas ? 'pl-9 md:pl-[5.5rem]' : 'pl-5 lg:pl-8'}`}
                   >
                     <span className="md:col-span-7 md:col-start-3 md:row-start-1 min-w-0 flex flex-col gap-2">
-                      <span className="font-serif text-[1.35rem] md:text-[1.5rem] leading-snug text-tinta group-hover:text-laranja-fundo transition-colors [overflow-wrap:anywhere]">
+                      <span className="font-serif text-[1.35rem] md:text-[1.5rem] leading-snug text-noite group-hover:text-laranja-texto transition-colors [overflow-wrap:anywhere]">
                         {item.type === 'video' && (
                           <Play size={16} fill="currentColor" className="inline-block align-[-0.05em] mr-2 text-laranja" aria-hidden="true" />
                         )}
@@ -151,7 +151,7 @@ export function CuradoriaPage({ items }: CuradoriaPageProps) {
                       </span>
                       <span className="font-sans text-tinta-2 leading-relaxed line-clamp-2 max-w-[68ch]">{item.excerpt}</span>
                     </span>
-                    <span className="md:col-span-2 md:col-start-1 md:row-start-1 md:pt-2 font-sans text-sm font-semibold text-tinta tabular-nums flex md:flex-col items-start gap-2"><span className="marca mt-1.5" aria-hidden="true" /><span>
+                    <span className="md:col-span-2 md:col-start-1 md:row-start-1 md:pt-2 font-sans text-sm font-semibold text-noite tabular-nums flex md:flex-col items-start gap-2"><span className="marca mt-1.5" aria-hidden="true" /><span>
                       {item.date} · {item.duration}
                     </span></span>
                     <span className="md:col-span-3 md:row-start-1 flex flex-col gap-1 md:items-end md:text-right md:pt-2 font-sans text-sm">
@@ -161,7 +161,7 @@ export function CuradoriaPage({ items }: CuradoriaPageProps) {
                           : item.category}
                       </span>
                       {externo && <span className="text-tinta-2">{item.source}</span>}
-                      <span className="acao text-laranja-fundo text-sm mt-2">
+                      <span className="acao text-laranja-texto text-sm mt-2">
                         {externo
                           ? item.type === 'video' ? 'Assistir Agora' : 'Ler na Fonte'
                           : item.type === 'video' ? 'Assistir Vídeo' : 'Ler Artigo'}
@@ -178,7 +178,7 @@ export function CuradoriaPage({ items }: CuradoriaPageProps) {
             <p className="text-tinta-2 font-sans">Nenhum item encontrado para sua busca.</p>
             <button
               type="button"
-              className="acao text-laranja-fundo mt-3"
+              className="acao text-laranja-texto mt-3"
               onClick={() => {
                 setSearchTerm('');
                 setSelectedCategory('Todos');

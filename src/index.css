@@ -5,9 +5,8 @@
 
 /*
  * Pincelada — tokens do sistema visual (rodada 4: cor como sistema; paleta v2 em 10/12/2026).
- * Laranja é a cor de marca e de ação; azul-escuro é estrutura;
- * os claros quentes da Shelfye (papel #FFF8F2, creme #FDEED9) entram no ritmo; petróleo é a única cor de apoio
- * (rótulo, metadado, campo de seção e marcas decorativas sobre claro).
+ * Laranja é a cor principal, em detalhes distribuídos pela página inteira; azul-escuro é estrutura;
+ * os claros quentes da Shelfye (papel #FFF8F2, creme #FDEED9) entram no ritmo; céu, petróleo e ocre são o apoio.
  * Fontes self-hosted (src/layouts/Default.astro).
  */
 @theme {
@@ -16,73 +15,33 @@
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
   /*
-   * Paleta v2 (design/paleta, 10/12/2026): três escalas de 10 passos e uma cor de apoio. Os nomes
-   * antigos continuam valendo como apelidos de um passo da escala; cor nova sai da escala, não avulsa.
+   * Paleta v2 (design/paleta, 10/12/2026): 18 cores, todas em uso. Laranja e azul-escuro são as oficiais;
+   * céu, petróleo e ocre vêm do quadro e são os tons de apoio, com croma de 0,09 a 0,11 (antes 0,03 a 0,06).
    * Análise e justificativa: design-review/analise.html e design-review/system-design-v2.html.
    */
-  /* Laranja: a cor de marca e a única cor de ação. */
-  --color-laranja-50: #fff7ed;
-  --color-laranja-100: #ffedd5;
-  --color-laranja-200: #fed7aa;
-  --color-laranja-300: #fdba74;
-  --color-laranja-400: #fb923c;
-  --color-laranja-500: #f97316;
-  --color-laranja-600: #ea580c;
-  --color-laranja-700: #c2410c;
-  --color-laranja-800: #9a3412;
-  --color-laranja-900: #7c2d12;
-  /* Azul: neutro frio, do texto claro sobre noite (50–300) ao chão do site (900). Matiz 254–261. */
-  --color-azul-50: #f3f7fc;
-  --color-azul-100: #e5ecf6;
-  --color-azul-200: #c9d6e6;
-  --color-azul-300: #9fb0c6;
-  --color-azul-400: #7f94b1;
-  --color-azul-500: #5f7698;
-  --color-azul-600: #3d4e68;
-  --color-azul-700: #22385c;
-  --color-azul-800: #13284d;
-  --color-azul-900: #0b1a33;
-  /* Areia: neutro quente, do papel (50) ao marrom (800). Matiz 48–78. */
-  --color-areia-50: #fff8f2;
-  --color-areia-100: #f9f2ec;
-  --color-areia-200: #eee7e1;
-  --color-areia-300: #e6d9c8;
-  --color-areia-400: #cbbba5;
-  --color-areia-500: #aa9c87;
-  --color-areia-600: #907a5f;
-  --color-areia-700: #67553c;
-  --color-areia-800: #50372a;
-  --color-areia-900: #291d0b;
-
-  /* Superfícies */
-  --color-noite: var(--color-azul-900); /* chão do site */
-  --color-noite-2: var(--color-azul-800); /* superfície elevada sobre noite */
-  --color-papel: var(--color-areia-50); /* coluna de leitura e claro padrão */
-  --color-papel-tom: var(--color-areia-100); /* cartão aninhado sobre papel */
-  --color-papel-2: var(--color-areia-200); /* fundo rebaixado (código inline) */
-  --color-campo: #fdeed9; /* creme: campo de destaque (fora das escalas: valor da marca Shelfye) */
-  /* Texto */
-  --color-tinta: var(--color-azul-900); /* título sobre claro: 16,5:1 no papel, 15,2:1 no campo */
-  --color-corpo: #1a2740; /* corpo de leitura sobre papel: 14,2:1 (meio passo entre azul-800 e 900, decidido no lugar) */
-  --color-tinta-2: var(--color-azul-600); /* secundário sobre claro: 8,0:1 no papel, 7,4:1 no campo */
-  --color-nevoa: var(--color-azul-200); /* texto sobre noite: 11,8:1 */
-  --color-bruma: var(--color-azul-300); /* metadado sobre noite: 7,9:1 */
-  --color-areia: var(--color-areia-500); /* metadado quente sobre noite: 6,5:1 */
-  /* Fios e bordas */
-  --color-linha: var(--color-azul-700); /* fio decorativo sobre noite (1,5:1: não delimita controle) */
-  --color-regua: var(--color-areia-300); /* fio decorativo sobre papel e creme (1,3:1: não delimita controle) */
-  --color-ardosia: var(--color-azul-500); /* régua forte sobre claro: 4,4:1 */
-  --color-controle: var(--color-areia-600); /* borda de input e chip: 3,9:1 no papel, 3,6:1 no campo, 4,2:1 na noite */
-  /* Apoio: a única cor fora das escalas, vinda do quadro. Rótulo, metadado e campo de seção. */
-  --color-petroleo: #315b6f; /* texto sobre papel 7,0:1; branco sobre ele 7,4:1 */
-  /* Ação (laranja): fundo de botão, link e foco. Não é cor de título nem de enfeite. */
-  --color-laranja: var(--color-laranja-500); /* fundo de botão; texto azul-900 sobre ele 6,2:1 */
-  --color-laranja-claro: var(--color-laranja-400); /* hover do botão; link e foco sobre noite: 7,7:1 */
-  --color-pessego: var(--color-laranja-300);
-  --color-laranja-fundo: var(--color-laranja-800); /* link e foco sobre claro: 6,9:1 papel, 6,4:1 campo, 6,0:1 papel-2 (era 700: 4,9/4,5/4,2) */
+  /* Azul: estrutura e texto */
+  --color-noite: #0b1a33; /* chão do site; título sobre claro (16,5:1 no papel) */
+  --color-azul: #173463; /* superfície elevada e fio sobre noite */
+  --color-tinta-2: #284d83; /* texto secundário sobre claro: 8,1:1 no papel, 7,4:1 no campo */
+  --color-ceu: #83b6e8; /* metadado sobre noite: 8,1:1 */
+  --color-nevoa: #c4daf2; /* texto sobre noite: 12,1:1 */
+  /* Apoio, do quadro */
+  --color-petroleo: #006683; /* rótulo e metadado sobre claro (6,2:1 no papel); campo de seção (branco sobre ele 6,5:1) */
+  --color-ocre: #daa75d; /* rótulo quente sobre noite: 8,0:1 */
+  --color-ocre-escuro: #935a11; /* borda de controle: 5,4:1 no papel, 5,0:1 no campo, 3,1:1 na noite */
+  /* Claros (Shelfye) */
+  --color-papel: #fff8f2; /* coluna de leitura e claro padrão */
+  --color-papel-2: #eee7e1; /* fundo rebaixado (código inline) */
+  --color-campo: #fdeed9; /* creme: campo de destaque */
+  --color-regua: #e6d9c8; /* fio decorativo sobre papel e creme (não delimita controle) */
+  /* Laranja: a cor da marca, em ação e em detalhes pela página inteira */
+  --color-laranja: #f97316; /* botão, fios, marcas; texto noite sobre ele 6,2:1 */
+  --color-laranja-claro: #fb923c; /* hover do botão; link, destaque e foco sobre noite: 7,7:1 */
+  --color-laranja-forte: #ea580c; /* botão pressionado; texto noite sobre ele 4,9:1 */
+  --color-laranja-texto: #b53900; /* link e foco sobre claro: 5,6:1 papel, 5,2:1 campo, 4,8:1 papel-2 */
   /* Estado */
-  --color-erro: #a3123a; /* mensagem de erro sobre claro; sempre com texto, nunca só a cor */
-  --color-erro-claro: #ffa3b1; /* mensagem de erro sobre noite */
+  --color-erro: #a3123a; /* mensagem de erro sobre claro: 7,4:1; sempre com texto */
+  --color-erro-claro: #ffa3b1; /* mensagem de erro sobre noite: 9,2:1 */
 
   --ease-pincel: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -97,8 +56,6 @@
     font-family: var(--font-sans);
     background-color: var(--color-noite);
     color: var(--color-nevoa);
-    /* Marca decorativa (quadrado, filete de capítulo): neutro quente sobre escuro, petróleo sobre claro. */
-    --marca: var(--color-areia);
     text-rendering: optimizeLegibility;
   }
 
@@ -135,24 +92,12 @@
     outline-offset: 3px;
   }
 
-  .papel,
-  .bg-papel,
-  .bg-campo,
-  .leitura {
-    --marca: var(--color-petroleo);
-  }
-  .bg-noite,
-  .bg-noite-2,
-  .bg-petroleo {
-    --marca: var(--color-areia);
-  }
-
   .papel :focus-visible {
-    outline-color: var(--color-laranja-fundo);
+    outline-color: var(--color-laranja-texto);
   }
 
   input::placeholder {
-    color: var(--color-bruma);
+    color: var(--color-ceu);
     opacity: 1;
   }
 
@@ -182,7 +127,7 @@
     display: inline-block;
     width: 8px;
     height: 8px;
-    background: var(--marca);
+    background: var(--color-laranja);
     flex-shrink: 0;
   }
 
@@ -193,7 +138,7 @@
     width: 3.5rem;
     height: 4px;
     margin-top: 1.25rem;
-    background: var(--marca);
+    background: var(--color-laranja);
   }
 
   /* Fio laranja: a costura entre pintura e texto. */
@@ -222,7 +167,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    background-color: var(--color-noite-2);
+    background-color: var(--color-azul);
   }
 
   /*
@@ -299,12 +244,12 @@
     background: var(--color-laranja-claro);
   }
   .botao:active {
-    background: var(--color-laranja-600);
+    background: var(--color-laranja-forte);
   }
   .botao:disabled,
   .botao[aria-disabled='true'] {
-    background: var(--color-areia-400);
-    color: var(--color-areia-700);
+    background: var(--color-regua);
+    color: var(--color-tinta-2);
     cursor: not-allowed;
   }
 
@@ -338,7 +283,7 @@
     font-family: var(--font-serif);
     font-size: 1.0625rem;
     line-height: 1.72;
-    color: var(--color-corpo);
+    color: var(--color-noite);
     max-width: 40rem;
     font-variant-ligatures: common-ligatures;
     hanging-punctuation: first;
@@ -356,7 +301,7 @@
   .leitura :where(h2) {
     font-size: 1.6em;
     line-height: 1.2;
-    color: var(--color-tinta);
+    color: var(--color-noite);
     margin-top: 2.2em;
     margin-bottom: 0;
   }
@@ -368,33 +313,30 @@
     width: 3.5rem;
     height: 4px;
     margin-top: 0.45em;
-    background: var(--marca);
+    background: var(--color-laranja);
   }
   .leitura :where(h3) {
     font-size: 1.25em;
     line-height: 1.3;
-    color: var(--color-tinta);
+    color: var(--color-noite);
     margin-top: 1.9em;
   }
   .leitura :where(h4) {
     font-weight: 700;
-    color: var(--color-tinta);
+    color: var(--color-noite);
     margin-top: 1.6em;
   }
   .leitura :where(h2, h3, h4) + * {
     margin-top: 0.6em;
   }
   .leitura :where(a) {
-    color: var(--color-laranja-fundo);
+    color: var(--color-laranja-texto);
     text-decoration: underline;
     text-decoration-thickness: 1px;
   }
   .leitura :where(a):hover {
     text-decoration-thickness: 2px;
-    color: var(--color-laranja-900);
-  }
-  .leitura :where(a):active {
-    color: var(--color-tinta);
+    color: var(--color-noite);
   }
 
   /* Notícias e análise da semana (estratégia v2). */
@@ -414,7 +356,7 @@
     width: 8px;
     height: 8px;
     margin-right: 0.3rem;
-    background: var(--marca);
+    background: var(--color-laranja);
   }
   /* "Por que importa": uma linha por público, o público como rótulo em petróleo. */
   .leitura .por-que-importa > div + div {
@@ -453,7 +395,7 @@
     margin-top: 0.5em;
   }
   .leitura :where(strong) {
-    color: var(--color-tinta);
+    color: var(--color-noite);
     font-weight: 650;
   }
   .leitura :where(ul, ol) {
@@ -469,7 +411,7 @@
     margin-top: 0.4em;
   }
   .leitura :where(li)::marker {
-    color: var(--marca);
+    color: var(--color-laranja);
   }
   .leitura :where(hr) {
     border: 0;
@@ -481,7 +423,7 @@
     padding: 1.1em 0 0 1.25em;
     font-style: italic;
     font-size: 1.08em;
-    color: var(--color-noite-2);
+    color: var(--color-azul);
   }
   .leitura :where(blockquote)::before {
     content: '';
@@ -490,7 +432,7 @@
     left: 1.25em;
     width: 2.5rem;
     height: 3px;
-    background: var(--marca);
+    background: var(--color-laranja);
   }
   .leitura :where(blockquote p) + :where(p) {
     margin-top: 0.8em;
@@ -503,7 +445,7 @@
     font-family: var(--font-mono);
     font-size: 0.84em;
     background: var(--color-papel-2);
-    color: var(--color-tinta);
+    color: var(--color-noite);
     padding: 0.1em 0.35em;
     border-radius: 2px;
   }
@@ -543,8 +485,8 @@
   .leitura :where(th) {
     text-align: left;
     font-weight: 700;
-    color: var(--color-tinta);
-    border-bottom: 2px solid var(--color-tinta);
+    color: var(--color-noite);
+    border-bottom: 2px solid var(--color-noite);
     padding: 0.5em 0.9em 0.5em 0;
     vertical-align: bottom;
   }
@@ -560,8 +502,8 @@
   }
 
   .papel ::selection {
-    background-color: var(--color-pessego);
-    color: var(--color-tinta);
+    background-color: var(--color-laranja-claro);
+    color: var(--color-noite);
   }
 }
 

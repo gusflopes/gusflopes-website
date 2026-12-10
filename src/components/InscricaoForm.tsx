@@ -132,7 +132,7 @@ export function InscricaoForm({ source, eixo, tom = 'claro' }: InscricaoFormProp
 
   if (estado.tipo === 'enviado') {
     return (
-      <p role="status" className={`font-sans text-[0.9375rem] leading-relaxed ${escuro ? 'text-white' : 'text-tinta'}`}>
+      <p role="status" className={`font-sans text-[0.9375rem] leading-relaxed ${escuro ? 'text-white' : 'text-noite'}`}>
         Falta um passo: confirme no e-mail que enviamos para <strong className="break-all">{estado.email}</strong>.
       </p>
     );
@@ -150,8 +150,8 @@ export function InscricaoForm({ source, eixo, tom = 'claro' }: InscricaoFormProp
           autoComplete="email"
           inputMode="email"
           placeholder="seu@email.com"
-          className={`min-h-12 flex-1 min-w-0 px-4 font-sans text-base border border-controle ${
-            escuro ? 'bg-transparent text-white' : 'bg-papel text-tinta'
+          className={`min-h-12 flex-1 min-w-0 px-4 font-sans text-base border border-ocre-escuro ${
+            escuro ? 'bg-transparent text-white' : 'bg-papel text-noite'
           }`}
         />
         <button type="submit" className={`botao ${escuro ? 'w-full' : 'shrink-0'}`} disabled={estado.tipo === 'enviando'}>
@@ -169,7 +169,7 @@ export function InscricaoForm({ source, eixo, tom = 'claro' }: InscricaoFormProp
         {/* Mudou o texto? Suba CONSENT_VERSION em worker/src/subscribe.ts. */}
         Você recebe a newsletter, os textos novos do site e avisos de cursos e projetos. Mandamos um e-mail para confirmar; dá para sair quando
         quiser, com um clique.{' '}
-        <a href="/privacy" className={`underline ${escuro ? 'hover:text-white' : 'hover:text-laranja-fundo'}`}>Política de Privacidade</a>.
+        <a href="/privacy" className={`underline ${escuro ? 'hover:text-white' : 'hover:text-laranja-texto'}`}>Política de Privacidade</a>.
       </p>
     </form>
   );

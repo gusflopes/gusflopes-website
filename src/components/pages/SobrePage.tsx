@@ -21,7 +21,7 @@ export function SobrePage({ excerpt, rascunho, children }: SobrePageProps) {
         tela={telaFaixa('sobre')}
         titulo="Sobre"
         deck={excerpt}
-        nota={rascunho ? <p className="rotulo text-pessego">Rascunho</p> : undefined}
+        nota={rascunho ? <p className="rotulo text-laranja-claro">Rascunho</p> : undefined}
       />
       <div className="papel px-4 md:px-6 pt-10 md:pt-14 pb-20 md:pb-28">
         <div className="leitura mx-auto">

@@ -258,8 +258,8 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
           <section aria-labelledby="etapa-diagnostico" className="mb-20">
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <p className="rotulo text-laranja-fundo">Etapa 1 · Diagnóstico</p>
-                <h2 id="etapa-diagnostico" className="capitulo mt-3 font-serif text-[1.9rem] md:text-[2.4rem] leading-tight text-tinta">
+                <p className="rotulo text-laranja-texto">Etapa 1 · Diagnóstico</p>
+                <h2 id="etapa-diagnostico" className="capitulo mt-3 font-serif text-[1.9rem] md:text-[2.4rem] leading-tight text-noite">
                   Qual é o perfil da sua empresa?
                 </h2>
                 <div className="mt-6 grid gap-4 font-sans text-tinta-2 leading-relaxed">
@@ -280,22 +280,22 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
             </div>
 
             <details className="mt-14 border-t border-regua pt-6 group">
-              <summary className="cursor-pointer font-serif text-[1.3rem] text-tinta marker:text-laranja">
+              <summary className="cursor-pointer font-serif text-[1.3rem] text-noite marker:text-laranja">
                 Os quatro perfis e de onde vem o diagnóstico
               </summary>
               <div className="mt-6 grid gap-4 font-sans text-tinta-2 leading-relaxed max-w-[72ch]">
                 <p>Três leituras conhecidas chegam ao mesmo lugar:</p>
                 <ul className="grid gap-3 list-disc pl-5">
                   <li>
-                    <strong className="text-tinta">DDD (Domain-Driven Design):</strong> a tecnologia é o domínio central, onde a
+                    <strong className="text-noite">DDD (Domain-Driven Design):</strong> a tecnologia é o domínio central, onde a
                     empresa se diferencia, ou um subdomínio de suporte ou genérico, necessário mas não é onde ela ganha?
                   </li>
                   <li>
-                    <strong className="text-tinta">Wardley Map:</strong> no caminho entre a necessidade do cliente e o que a
+                    <strong className="text-noite">Wardley Map:</strong> no caminho entre a necessidade do cliente e o que a
                     empresa entrega, o software é construído sob medida ou comprado como produto e commodity?
                   </li>
                   <li>
-                    <strong className="text-tinta">DevOps e Team Topologies:</strong> quem constrói e quem opera? Times de
+                    <strong className="text-noite">DevOps e Team Topologies:</strong> quem constrói e quem opera? Times de
                     produto que respondem pelo que escrevem, uma TI que abre chamado ou o fornecedor.
                   </li>
                 </ul>
@@ -314,8 +314,8 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
                   const p = VISOES[v];
                   return (
                     <div key={v} className="border-t-2 border-t-laranja pt-4">
-                      <h3 className="font-serif text-[1.4rem] text-tinta">{p.label}</h3>
-                      <p className="mt-1 font-sans text-tinta leading-relaxed">{p.tese}</p>
+                      <h3 className="font-serif text-[1.4rem] text-noite">{p.label}</h3>
+                      <p className="mt-1 font-sans text-noite leading-relaxed">{p.tese}</p>
                       <p className="mt-1 font-sans text-sm text-tinta-2">{p.exemplos}</p>
                       <dl className="mt-4 grid gap-2 font-sans text-sm leading-relaxed">
                         {(
@@ -340,14 +340,14 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
           </section>
 
           <section aria-labelledby="etapa-radar-titulo" id="etapa-radar" className="scroll-mt-24">
-          <p className="rotulo text-laranja-fundo">Etapa 2 · Radar</p>
+          <p className="rotulo text-laranja-texto">Etapa 2 · Radar</p>
           <h2 id="etapa-radar-titulo" className="sr-only">O radar para o seu perfil</h2>
           {!edicao ? (
             <div className="py-16 border-t border-regua font-sans text-tinta-2 grid gap-3">
               <p>Ainda não há edição publicada do Radar.</p>
               <p>
                 A curadoria comentada que ficava nesta página até novembro de 2026 está no{' '}
-                <a href="/noticias/curadoria/" className="text-laranja-fundo underline underline-offset-2 hover:no-underline">
+                <a href="/noticias/curadoria/" className="text-laranja-texto underline underline-offset-2 hover:no-underline">
                   arquivo da curadoria
                 </a>
                 .
@@ -357,8 +357,8 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
             <>
               <header className="grid gap-4 lg:grid-cols-12 lg:gap-12 mb-10 mt-3">
                 <div className="lg:col-span-7">
-                  <h2 className="capitulo font-serif text-[1.9rem] md:text-[2.4rem] leading-tight text-tinta">
-                    {edicao.rascunho && <span className="rotulo text-laranja-fundo mr-3 align-middle">Rascunho</span>}
+                  <h2 className="capitulo font-serif text-[1.9rem] md:text-[2.4rem] leading-tight text-noite">
+                    {edicao.rascunho && <span className="rotulo text-laranja-texto mr-3 align-middle">Rascunho</span>}
                     {edicao.title}
                   </h2>
                   <p className="mt-5 font-sans text-sm text-tinta-2">
@@ -380,7 +380,7 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
                     aria-pressed={visao === v}
                     onClick={() => escolher(v)}
                     className={`relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.9375rem] font-semibold transition-colors after:absolute after:left-0 after:-bottom-px after:h-[3px] after:bg-laranja after:w-full after:origin-left after:transition-transform after:duration-300 ${
-                      visao === v ? 'text-tinta after:scale-x-100' : 'text-tinta-2 hover:text-tinta after:scale-x-0'
+                      visao === v ? 'text-noite after:scale-x-100' : 'text-tinta-2 hover:text-noite after:scale-x-0'
                     }`}
                   >
                     {VISOES[v].label}
@@ -401,7 +401,7 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
                 <dl className="lg:col-span-5 border-t-2 border-t-laranja self-start">
                   {ANEL_IDS.map((anel) => (
                     <div key={anel} className="border-b border-regua py-4">
-                      <dt className="font-serif text-xl text-tinta">{ANEIS[anel]}</dt>
+                      <dt className="font-serif text-xl text-noite">{ANEIS[anel]}</dt>
                       <dd className="mt-1 font-sans text-sm text-tinta-2 leading-relaxed">{CRITERIO_ANEL[visao][anel]}</dd>
                     </div>
                   ))}
@@ -413,7 +413,7 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
                   const doQuadrante = blips.filter((b) => b.quadrante === q);
                   return (
                     <section key={q} aria-labelledby={`quadrante-${q}`}>
-                      <h3 id={`quadrante-${q}`} className="capitulo font-serif text-2xl md:text-[1.75rem] text-tinta mb-4">
+                      <h3 id={`quadrante-${q}`} className="capitulo font-serif text-2xl md:text-[1.75rem] text-noite mb-4">
                         {QUADRANTES[q]}
                       </h3>
                       {doQuadrante.length === 0 ? (
@@ -424,8 +424,8 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
                             const mudou = textoMudanca(b.mudanca);
                             return (
                               <li key={b.id} id={b.id} className="border-b border-regua py-5 scroll-mt-24">
-                                <p className="font-serif text-[1.3rem] leading-snug text-tinta flex items-baseline gap-3">
-                                  <span className="font-sans text-sm font-bold text-tinta tabular-nums bg-laranja min-w-7 h-7 px-1.5 inline-flex items-center justify-center shrink-0 self-center">
+                                <p className="font-serif text-[1.3rem] leading-snug text-noite flex items-baseline gap-3">
+                                  <span className="font-sans text-sm font-bold text-noite tabular-nums bg-laranja min-w-7 h-7 px-1.5 inline-flex items-center justify-center shrink-0 self-center">
                                     {b.n}
                                   </span>
                                   {b.nome}
@@ -437,11 +437,11 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
                                 <p className="mt-3 font-sans text-tinta-2 leading-relaxed max-w-[68ch]">{b.visoes[visao]?.texto}</p>
                                 {b.evidencias.length > 0 && (
                                   <div className="mt-3 font-sans text-sm text-tinta-2">
-                                    <p className="font-semibold text-tinta">Evidência nas notícias:</p>
+                                    <p className="font-semibold text-noite">Evidência nas notícias:</p>
                                     <ul className="mt-1 grid gap-1">
                                       {b.evidencias.map((e) => (
                                         <li key={e.href}>
-                                          <a href={e.href} className="text-laranja-fundo underline underline-offset-2 hover:no-underline">
+                                          <a href={e.href} className="text-laranja-texto underline underline-offset-2 hover:no-underline">
                                             {e.title}
                                           </a>
                                         </li>
@@ -464,11 +464,11 @@ export function TechRadarPage({ edicao, outras, children }: TechRadarPageProps) 
 
           {outras.length > 0 && (
             <section aria-labelledby="edicoes-anteriores" className="mt-20 border-t border-regua pt-10">
-              <h2 id="edicoes-anteriores" className="capitulo font-serif text-2xl text-tinta mb-6">Outras edições</h2>
+              <h2 id="edicoes-anteriores" className="capitulo font-serif text-2xl text-noite mb-6">Outras edições</h2>
               <ul>
                 {outras.map((o) => (
                   <li key={o.id} className="border-b border-regua">
-                    <a href={o.href} className="flex justify-between gap-4 py-3 font-sans text-[0.9375rem] text-tinta hover:text-laranja-fundo transition-colors">
+                    <a href={o.href} className="flex justify-between gap-4 py-3 font-sans text-[0.9375rem] text-noite hover:text-laranja-texto transition-colors">
                       <span>{o.title}</span>
                       <span className="text-tinta-2 tabular-nums">{o.dateFormatted}</span>
                     </a>

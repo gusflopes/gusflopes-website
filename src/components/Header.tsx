@@ -36,7 +36,7 @@ export function Header({ pathname: rawPathname, secoes = [] }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-noite border-b border-linha">
+    <header className="sticky top-0 z-50 bg-noite border-b border-azul">
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-[72px] flex items-center justify-between gap-6">
         <a href="/" onClick={(e) => handleClick(e, '/')} className="shrink-0">
           <ImageWithFallback src={logo} alt="Gusflopes.dev" width={311} height={168} className="h-10 md:h-11 w-auto" />
@@ -86,7 +86,7 @@ export function Header({ pathname: rawPathname, secoes = [] }: HeaderProps) {
       </div>
 
       {isMenuOpen && (
-        <div id="menu-movel" className="lg:hidden absolute top-full left-0 right-0 bg-noite border-b border-linha fio">
+        <div id="menu-movel" className="lg:hidden absolute top-full left-0 right-0 bg-noite border-b border-azul fio">
           <nav aria-label="Principal" className="flex flex-col px-4 py-4">
             {navItems.map((item) => (
               <a
@@ -94,7 +94,7 @@ export function Header({ pathname: rawPathname, secoes = [] }: HeaderProps) {
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 href={item.href}
                 onClick={(e) => handleClick(e, item.href)}
-                className={`font-serif text-xl py-3 border-b border-linha/70 ${
+                className={`font-serif text-xl py-3 border-b border-azul/70 ${
                   isActive(item.href) ? 'text-laranja-claro' : 'text-white'
                 }`}
               >

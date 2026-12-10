@@ -57,7 +57,7 @@ export function FerramentasPage() {
             {FERRAMENTAS.map((f) => (
               <li key={f.id} id={f.id} className="border-b border-regua py-10 md:py-12 grid gap-6 lg:grid-cols-12 lg:gap-12 scroll-mt-24">
                 <div className="lg:col-span-5">
-                  <h2 className="font-serif text-[1.9rem] md:text-[2.3rem] leading-tight text-tinta">{f.nome}</h2>
+                  <h2 className="font-serif text-[1.9rem] md:text-[2.3rem] leading-tight text-noite">{f.nome}</h2>
                   <p className="mt-4 font-sans text-sm font-semibold text-petroleo flex items-center gap-2.5">
                     <span className="marca" aria-hidden="true" />
                     {f.rotulo}
@@ -69,7 +69,7 @@ export function FerramentasPage() {
                   ))}
                   {f.endereco && (
                     <p className="text-sm">
-                      Endereço: <code className="font-mono text-tinta bg-papel-2 px-1.5 py-0.5 [overflow-wrap:anywhere]">{f.endereco}</code>
+                      Endereço: <code className="font-mono text-noite bg-papel-2 px-1.5 py-0.5 [overflow-wrap:anywhere]">{f.endereco}</code>
                     </p>
                   )}
                   <p className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-4">
