@@ -128,6 +128,12 @@ components:
     textColor: "{colors.tinta}"
     padding: "32px"
 ---
+> **Nota (branch `design/paleta`, 10/12/2026):** nesta branch o Pincelada foi substituído pela direção "cidade".
+> O quadro original (`public/quadro/`) fica fixo atrás da página; seções escuras são vidro sobre ele e seções de
+> leitura são folhas claras. A interface usa neutros e o laranja, sem tons amostrados do quadro, e as telas geradas
+> por `scripts/tela/` não aparecem mais. Tokens em `src/index.css`; contexto em `design-review/direcao-cidade.html`.
+> O restante deste arquivo ainda descreve o Pincelada e será reescrito se a direção for confirmada.
+
 
 # gusflopes.dev — Pincelada
 

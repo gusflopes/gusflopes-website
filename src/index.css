@@ -4,7 +4,7 @@
 @plugin "@tailwindcss/typography";
 
 /*
- * Pincelada — tokens do sistema visual (rodada 4: cor como sistema; paleta v2 em 10/12/2026).
+ * Cidade — tokens do sistema visual (direção de 10/12/2026; substitui o Pincelada).
  * Laranja é a cor principal, em detalhes distribuídos pela página inteira; azul-escuro é estrutura;
  * os claros quentes da Shelfye (papel #FFF8F2, creme #FDEED9) entram no ritmo; céu, petróleo e ocre são o apoio.
  * Fontes self-hosted (src/layouts/Default.astro).
@@ -15,33 +15,34 @@
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
   /*
-   * Paleta v2 (design/paleta, 10/12/2026): 18 cores, todas em uso. Laranja e azul-escuro são as oficiais;
-   * céu, petróleo e ocre vêm do quadro e são os tons de apoio, com croma de 0,09 a 0,11 (antes 0,03 a 0,06).
-   * Análise e justificativa: design-review/analise.html e design-review/system-design-v2.html.
+   * Direção "cidade" (design/paleta, 10/12/2026): o quadro original aparece inteiro, fixo atrás da
+   * página, e dá a cor. A interface não amostra a pintura: são neutros (um escuro, um claro, os textos)
+   * e o laranja. Seções escuras são vidro sobre o quadro; seções de leitura são folhas claras.
    */
-  /* Azul: estrutura e texto */
-  --color-noite: #0b1a33; /* chão do site; título sobre claro (16,5:1 no papel) */
-  --color-azul: #173463; /* superfície elevada e fio sobre noite */
-  --color-tinta-2: #284d83; /* texto secundário sobre claro: 8,1:1 no papel, 7,4:1 no campo */
-  --color-ceu: #83b6e8; /* metadado sobre noite: 8,1:1 */
-  --color-nevoa: #c4daf2; /* texto sobre noite: 12,1:1 */
-  /* Apoio, do quadro */
-  --color-petroleo: #006683; /* rótulo e metadado sobre claro (6,2:1 no papel); campo de seção (branco sobre ele 6,5:1) */
-  --color-ocre: #daa75d; /* rótulo quente sobre noite: 8,0:1 */
-  --color-ocre-escuro: #935a11; /* borda de controle: 5,4:1 no papel, 5,0:1 no campo, 3,1:1 na noite */
-  /* Claros (Shelfye) */
-  --color-papel: #fff8f2; /* coluna de leitura e claro padrão */
-  --color-papel-2: #eee7e1; /* fundo rebaixado (código inline) */
-  --color-campo: #fdeed9; /* creme: campo de destaque */
-  --color-regua: #e6d9c8; /* fio decorativo sobre papel e creme (não delimita controle) */
-  /* Laranja: a cor da marca, em ação e em detalhes pela página inteira */
-  --color-laranja: #f97316; /* botão, fios, marcas; texto noite sobre ele 6,2:1 */
-  --color-laranja-claro: #fb923c; /* hover do botão; link, destaque e foco sobre noite: 7,7:1 */
-  --color-laranja-forte: #ea580c; /* botão pressionado; texto noite sobre ele 4,9:1 */
-  --color-laranja-texto: #b53900; /* link e foco sobre claro: 5,6:1 papel, 5,2:1 campo, 4,8:1 papel-2 */
+  --color-white: #f6f3ea; /* branco quente dos títulos sobre vidro */
+  /* Escuro */
+  --color-noite: #1c1f28; /* vidro escuro (86% sobre o quadro) e título sobre claro (13,8:1) */
+  --color-azul: #353a48; /* fio e superfície elevada sobre o escuro */
+  --color-petroleo: #3b3f4b; /* rótulo sobre claro (8,8:1) e bloco escuro sólido */
+  /* Texto sobre o escuro */
+  --color-nevoa: #dbd6c8; /* texto: 11,3:1 sólido; 6,4:1 no pior caso do vidro */
+  --color-ocre: #c2b7a5; /* rótulo */
+  --color-ceu: #bdb5a5; /* metadado */
+  /* Claro */
+  --color-papel: #efebe1; /* folha de leitura */
+  --color-campo: #e7e1d3; /* folha de destaque */
+  --color-papel-2: #e3ddcf; /* fundo rebaixado (código inline) */
+  --color-regua: #d2cbb9; /* fio decorativo sobre claro */
+  --color-tinta-2: #54514b; /* texto secundário sobre claro: 6,6:1 */
+  --color-ocre-escuro: #77726a; /* borda de controle: 4,0:1 no claro, 3,5:1 no escuro */
+  /* Laranja: a única cor da interface */
+  --color-laranja: #f97316; /* botão, fios, marcas; texto escuro sobre ele 5,9:1 */
+  --color-laranja-claro: #fb923c; /* hover; link, destaque e foco sobre o escuro */
+  --color-laranja-forte: #ea580c; /* botão pressionado */
+  --color-laranja-texto: #a33300; /* link e foco sobre claro: 5,8:1 papel, 5,3:1 campo, 5,1:1 papel-2 */
   /* Estado */
-  --color-erro: #a3123a; /* mensagem de erro sobre claro: 7,4:1; sempre com texto */
-  --color-erro-claro: #ffa3b1; /* mensagem de erro sobre noite: 9,2:1 */
+  --color-erro: #a3123a;
+  --color-erro-claro: #ffa3b1;
 
   --ease-pincel: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -54,7 +55,7 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-noite);
+    background-color: #101217;
     color: var(--color-nevoa);
     text-rendering: optimizeLegibility;
   }
@@ -515,4 +516,86 @@
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/*
+ * Cidade: o quadro como papel de parede e as seções como janelas. Fora de @layer de propósito:
+ * estas regras passam por cima dos utilitários de fundo (bg-noite, bg-papel) sem tocar nos componentes.
+ */
+:root {
+  --quadro: url('/quadro/cidade-1920.jpg');
+  --vao: clamp(8px, 1.1vw, 16px);
+}
+@media (max-width: 767px) {
+  :root {
+    --quadro: url('/quadro/cidade-1200.jpg');
+  }
+}
+/* O quadro inteiro, fixo atrás de tudo (pseudo-elemento: background-attachment fixo falha no iOS). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #101217 var(--quadro) center / cover no-repeat;
+}
+/* Janela para o quadro: onde havia uma tela gerada, vê-se o mesmo quadro, alinhado à página. */
+.janela,
+img[src^='/telas/'] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #101217 var(--quadro) center / cover no-repeat fixed;
+}
+img[src^='/telas/'] {
+  object-fit: none;
+  object-position: -9999px -9999px;
+}
+/* Vidro escuro sobre o quadro. */
+.bg-noite {
+  background-color: rgb(28 31 40 / 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+/* Um vidro dentro de outro não soma opacidade nem desfoque. */
+.bg-noite .bg-noite {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bg-noite {
+    background-color: var(--color-noite);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* A página é uma pilha de janelas com vão entre elas: o quadro aparece nas frestas. */
+main#conteudo {
+  background: transparent;
+  padding: var(--vao);
+  display: flow-root;
+}
+main#conteudo > * + * {
+  margin-top: var(--vao);
+}
+/* Texto longo: a folha de leitura fica centrada e o quadro aparece dos dois lados. */
+main#conteudo > article > .papel,
+main#conteudo > article > section.papel {
+  background: var(--color-papel);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+main#conteudo > article > header {
+  margin-bottom: var(--vao);
+}
+/* A margem do texto deixa de ser tira pintada: vira o fio laranja sozinho. */
+.margem {
+  background: transparent;
+  background-image: none !important;
+}
+/* Sem faixa pintada sobre os H2. */
+.leitura {
+  --faixa-on: none !important;
 }
