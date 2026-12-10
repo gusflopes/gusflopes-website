@@ -150,8 +150,8 @@ export function InscricaoForm({ source, eixo, tom = 'claro' }: InscricaoFormProp
           autoComplete="email"
           inputMode="email"
           placeholder="seu@email.com"
-          className={`min-h-12 flex-1 min-w-0 px-4 font-sans text-base border focus:outline-none focus:border-laranja ${
-            escuro ? 'bg-transparent border-linha text-white' : 'bg-papel border-regua text-tinta'
+          className={`min-h-12 flex-1 min-w-0 px-4 font-sans text-base border border-controle ${
+            escuro ? 'bg-transparent text-white' : 'bg-papel text-tinta'
           }`}
         />
         <button type="submit" className={`botao ${escuro ? 'w-full' : 'shrink-0'}`} disabled={estado.tipo === 'enviando'}>
@@ -161,7 +161,7 @@ export function InscricaoForm({ source, eixo, tom = 'claro' }: InscricaoFormProp
       {/* Turnstile "interaction-only": só aparece se a Cloudflare precisar de uma confirmação manual. */}
       <div ref={caixaTurnstile} className="[&:not(:empty)]:mt-3" />
       {estado.tipo === 'erro' && (
-        <p role="alert" className={`mt-3 font-sans text-sm font-semibold ${escuro ? 'text-laranja-claro' : 'text-laranja-fundo'}`}>
+        <p role="alert" className={`mt-3 font-sans text-sm font-semibold ${escuro ? 'text-erro-claro' : 'text-erro'}`}>
           {estado.mensagem}
         </p>
       )}
