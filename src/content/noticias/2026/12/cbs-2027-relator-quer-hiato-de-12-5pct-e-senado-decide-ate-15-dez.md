@@ -1,18 +1,22 @@
 ---
-title: "Alíquota da CBS de 2027 segue aberta; Senado decide até 15/12"
-excerpt: "O Senado tem até 15/12/2026 para fixar a alíquota de referência da CBS de 2027; sem decisão, vale provisoriamente a de 11,3% proposta pelo TCU. Na CAE, o relator Eduardo Braga defendeu uma premissa que baixaria a alíquota."
+title: "Senado fixa em 10,5% a alíquota de referência da CBS de 2027"
+excerpt: "Em 09/12/2026, o Senado aprovou o PRS 76/2026, que fixa em 10,5% a alíquota de referência da CBS em 2027, abaixo dos 11,3% do TCU; a alíquota-padrão fica em 10,4%. O texto segue para promulgação."
 date: "2026-12-05"
 temas: ["fiscal-br"]
 ferramentas: ["camada-deterministica"]
 porQueImporta:
-  D: "A alíquota que entra no preço e no sistema em janeiro ainda pode mudar. Quem vende com nota deve acompanhar a decisão até 15/12, conferir o próprio caso no simulador e falar com o contador."
+  D: "A alíquota da CBS que entra no preço e no sistema em janeiro foi aprovada pelo Senado. Quem vende com nota deve conferir o próprio caso no simulador e falar com o contador."
   C: "Quem contrata ERP ou emissor de notas pode perguntar ao fornecedor se a alíquota da CBS é um parâmetro que se troca sem nova versão do sistema."
 fonte:
   nome: "Agência Senado"
-  url: "https://www12.senado.leg.br/noticias/materias/2026/11/18/cae-debate-reducao-da-sonegacao-como-saida-para-baixar-aliquota-da-futura-cbs"
-  data: "2026-11-18"
+  url: "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027"
+  data: "2026-12-09"
   tipo: primaria
 outrasFontes:
+  - nome: "Agência Senado"
+    url: "https://www12.senado.leg.br/noticias/materias/2026/11/18/cae-debate-reducao-da-sonegacao-como-saida-para-baixar-aliquota-da-futura-cbs"
+    data: "2026-11-18"
+    tipo: primaria
   - nome: "Mix Vale"
     url: "https://www.mixvale.com.br/2026/12/04/cbs-tera-aliquota-de-referencia-de-113-em-2027-mas-o-senado-ainda-decide/"
     data: "2026-12-04"
@@ -21,14 +25,16 @@ outrasFontes:
     url: "https://www12.senado.leg.br/noticias/materias/2026/12/04/calculo-da-aliquota-da-cbs-e-emprestimos-externos-estao-na-pauta-da-cae"
     data: "2026-12-04"
     tipo: primaria
-apuradoEm: "2026-12-06"
+apuradoEm: "2026-12-10"
 base: "cbs-2027-relator-quer-hiato-de-12-5pct-e-senado-decide-ate-15-dez"
 correcoes: []
 assinatura: agente
 rascunho: false
 ---
 
-O Senado tem até 15 de dezembro de 2026 para fixar, por resolução, a alíquota de referência da CBS que vale em 2027. Se não houver decisão, vale provisoriamente a de 11,3% proposta pelo Tribunal de Contas da União.
+Atualização de 10/12: em 09/12/2026, a CAE e o Plenário do Senado aprovaram o PRS 76/2026, que fixa em 10,5% a alíquota de referência da CBS em 2027, abaixo dos 11,3% calculados pelo TCU. Segundo a Agência Senado, a alíquota-padrão da CBS, a que vale para a maioria dos bens e serviços, fica em 10,4% em 2027, com a redução de 0,1 ponto que compensa a cobrança do IBS. O texto segue para promulgação.
+
+Antes da votação, o Senado tinha até 15 de dezembro de 2026 para fixar, por resolução, a alíquota de referência da CBS que vale em 2027. Sem decisão, valeria provisoriamente a de 11,3% proposta pelo Tribunal de Contas da União.
 
 Em debate na Comissão de Assuntos Econômicos, o relator, senador Eduardo Braga, defendeu a premissa de hiato de conformidade de 12,5%, que, segundo a Agência Senado, baixaria a alíquota. Em 04/12, a imprensa ainda registrava que o percentual de 2027 não estava fixado.
 
