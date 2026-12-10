@@ -42,7 +42,7 @@ export function Footer({ rodape = 'padrao', secoes = [], sobre = '/#about' }: Fo
               />
             </div>
             <p className="font-serif text-nevoa text-base leading-relaxed max-w-xs">
-              Tecnologia e negócio, partes do mesmo sistema. Arquitetura, plataformas e IA aplicada para sistemas que evoluem.
+              Tecnologia e negócio, partes do mesmo sistema. Agentes de IA e arquitetura de software que funcionam além da demonstração.
             </p>
           </div>
 
