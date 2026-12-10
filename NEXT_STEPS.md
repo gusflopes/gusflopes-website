@@ -8,6 +8,16 @@ Estado das grandes fases:
 
 ---
 
+## Direção "cidade" (branch `design/paleta`, 10/12/2026): próximos passos
+
+Estado: direção aplicada e aprovada pelo Gustavo como caminho ("ficou boa"); a decisão de levar para o `main` fica para depois. Contexto e capturas em `design-review/direcao-cidade.html`.
+
+1. **Fechar a direção visual** nesta branch: decidir o escuro (neutro `#1c1f28` atual × índigo `#12243a`, mais perto do azul da marca), variar o recorte do quadro por seção no celular, trocar o quadro por uma versão de maior resolução, remover `scripts/tela/` do build (22 MB sem uso) e refazer as imagens OG.
+2. **Design system, quando a direção estiver batida:** reescrever `DESIGN.md` (e a parte de cor do `PRODUCT.md`) a partir do código final e publicar um design system no Claude Design, com um painel visual de uma página (paleta, tipografia, componentes, o quadro) no estilo do que o Gemini gerou. Só depois do item 1: documentar antes obriga a refazer.
+3. **Revisão de conteúdo e posicionamento, em branch à parte** criada a partir desta (`design/paleta`): abertura da home e seção "sobre" com base no LinkedIn atualizado (agentes além da demo, verificação e custo; Direito e Contabilidade como argumento; o laboratório; "IA conversa, software calcula"). Copy é zona protegida: commits isolados e aval do Gustavo. Não citar o empregador pelo nome.
+
+---
+
 ## Resolvido nesta iteração (verificado no código)
 
 ### Conteúdo dos artigos agora é markdown real das coleções
