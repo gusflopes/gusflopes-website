@@ -29,7 +29,7 @@ export function Hero({ recente }: { recente?: TextoRecente }) {
               Tecnologia e negócio, <br className="hidden sm:block" />
               <span className="text-laranja-claro lg:whitespace-nowrap">partes do mesmo sistema</span>
             </h1>
-            <p className="font-sans text-sm md:text-base font-semibold tracking-[0.02em] text-ocre"><span lang="en">Systems Thinking · Flow · AI Engineering</span></p>
+            <p className="font-sans text-sm md:text-base font-semibold tracking-[0.02em] text-ocre"><span lang="en">AI Engineering · Agents &amp; MCP · Systems Thinking</span></p>
           </div>
 
           <div className="lg:col-span-5 flex flex-col gap-5 lg:pt-2">
@@ -37,9 +37,9 @@ export function Hero({ recente }: { recente?: TextoRecente }) {
                 fica onde converte: no fim de cada texto e no rodapé. */}
             <div className="flex flex-col gap-2">
               <p className="font-sans text-lg md:text-xl leading-snug text-white">
-                Tecnologia e IA aplicadas onde resolvem o problema do negócio, e deixadas de fora onde só complicam.
+                Sistemas de agentes de IA que funcionam além da demonstração: contexto bem modelado, verificação e custo sob controle.
               </p>
-              <p className="font-sans text-base text-nevoa">Líder de tecnologia, com formação em Direito e Contabilidade.</p>
+              <p className="font-sans text-base text-nevoa">Engenheiro e arquiteto de software, líder técnico. Antes, advogado tributarista e contador.</p>
             </div>
             {recente && (
               <div className="flex flex-col gap-3 pt-1">
