@@ -28,7 +28,7 @@ export function Services() {
   // o que ele resolve e a ação alinhada à direita. O título vive numa célula chapada de petróleo
   // (a cor-irmã do laranja no quadro); o fio laranja de cada linha se estende no hover/foco.
   return (
-    <section id="consulting" aria-labelledby="consulting-title" className="bg-papel text-tinta papel px-4 md:px-6 py-16 md:py-24 relative">
+    <section id="consulting" aria-labelledby="consulting-title" className="bg-papel text-noite papel px-4 md:px-6 py-16 md:py-24 relative">
       <div id="courses" className="absolute top-0"></div>
       <div className="max-w-7xl mx-auto grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4 self-start bg-petroleo px-6 py-8 md:px-8 md:py-10 lg:sticky lg:top-24">
@@ -43,11 +43,11 @@ export function Services() {
             <li key={service.title} className="cartao border-b border-regua">
               <span className="fio-vivo -mt-px" />
               <div className="grid gap-x-10 gap-y-3 py-7 md:py-9 pl-5 md:pl-8 md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
-                <h3 className="font-serif text-2xl md:text-[1.75rem] leading-tight text-tinta">{service.title}</h3>
+                <h3 className="font-serif text-2xl md:text-[1.75rem] leading-tight text-noite">{service.title}</h3>
                 <div className="flex flex-col gap-4">
                   <p className="font-sans text-tinta-2 leading-relaxed">{service.description}</p>
                   {/* uma só ação chapada na região (a primeira); as outras são links com seta */}
-                  <a href={service.link} className={i === 0 ? 'botao self-start min-h-11 px-5 text-[0.9375rem]' : 'acao self-start text-laranja-fundo'}>
+                  <a href={service.link} className={i === 0 ? 'botao self-start min-h-11 px-5 text-[0.9375rem]' : 'acao self-start text-laranja-texto'}>
                     {service.action} <ArrowRight size={16} aria-hidden="true" />
                   </a>
                 </div>

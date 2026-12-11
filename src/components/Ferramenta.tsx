@@ -24,7 +24,7 @@ export function Ferramenta() {
           <h2 id="ferramenta-title" className="font-serif text-3xl md:text-[2.4rem] leading-[1.1] text-white mb-3">
             {reforma.nome}
           </h2>
-          <p className="font-sans text-sm font-semibold text-bruma mb-6">Ferramenta gratuita · Experimento aberto</p>
+          <p className="font-sans text-sm font-semibold text-ceu mb-6">Ferramenta gratuita · Experimento aberto</p>
           <p className="font-sans text-lg text-white/90 leading-relaxed mb-4 max-w-[60ch]">
             Como a reforma do IBS e da CBS afeta a sua empresa? Responda perguntas rápidas e veja para
             que lado o seu caso tende. Depois, simule com números do motor oficial da Receita, dentro
@@ -36,7 +36,7 @@ export function Ferramenta() {
           </p>
         </div>
 
-        <div className="mt-10 pt-8 border-t border-linha flex flex-wrap items-center gap-x-8 gap-y-5">
+        <div className="mt-10 pt-8 border-t border-azul flex flex-wrap items-center gap-x-8 gap-y-5">
           <a href={comUtm(reforma.url, reforma.campanha, 'home-ferramenta')} className="botao min-h-14 px-7 text-lg whitespace-nowrap">
             Fazer o diagnóstico <ArrowRight size={18} aria-hidden="true" />
           </a>

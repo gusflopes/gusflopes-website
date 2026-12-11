@@ -42,13 +42,13 @@ export function Footer({ rodape = 'padrao', secoes = [], sobre = '/#about' }: Fo
               />
             </div>
             <p className="font-serif text-nevoa text-base leading-relaxed max-w-xs">
-              Tecnologia e negócio, partes do mesmo sistema. Arquitetura, plataformas e IA aplicada para sistemas que evoluem.
+              Tecnologia e negócio, partes do mesmo sistema. Agentes de IA e arquitetura de software que funcionam além da demonstração.
             </p>
           </div>
 
           {/* Links */}
           <div>
-            <h2 className="rotulo text-areia mb-4 flex items-center gap-2.5"><span className="marca" aria-hidden="true" />Navegação</h2>
+            <h2 className="rotulo text-ocre mb-4 flex items-center gap-2.5"><span className="marca" aria-hidden="true" />Navegação</h2>
             <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-6 gap-y-2.5 text-[0.9375rem]">
               {secoes.map((s) => (
                 <li key={s.href}>
@@ -69,10 +69,10 @@ export function Footer({ rodape = 'padrao', secoes = [], sobre = '/#about' }: Fo
 
           {/* Contact */}
           <div>
-            <h2 className="rotulo text-areia mb-4 flex items-center gap-2.5"><span className="marca" aria-hidden="true" />Contato</h2>
+            <h2 className="rotulo text-ocre mb-4 flex items-center gap-2.5"><span className="marca" aria-hidden="true" />Contato</h2>
             <ul className="space-y-2.5 text-[0.9375rem]">
               <li><a href={`mailto:${site.email}`} className="text-nevoa hover:text-white underline decoration-transparent hover:decoration-laranja transition-colors">{site.email}</a></li>
-              <li className="text-bruma">Brasil | Global</li>
+              <li className="text-ceu">Brasil | Global</li>
             </ul>
             <SocialLinks className="mt-4" linkClassName="text-nevoa hover:text-laranja-claro" />
             <a href={CHAMADAS.trabalhe.href} className="botao mt-6 min-h-11 px-5 text-[0.9375rem]">
@@ -82,7 +82,7 @@ export function Footer({ rodape = 'padrao', secoes = [], sobre = '/#about' }: Fo
 
           {/* Newsletter */}
           <div>
-            <h2 className="rotulo text-areia mb-4 flex items-center gap-2.5"><span className="marca" aria-hidden="true" />{newsletter.name}</h2>
+            <h2 className="rotulo text-ocre mb-4 flex items-center gap-2.5"><span className="marca" aria-hidden="true" />{newsletter.name}</h2>
             <p className="text-nevoa text-sm leading-relaxed mb-4">{newsletter.pitch}</p>
             <NewsletterForm />
             <p className="mt-4 text-sm">
@@ -91,11 +91,11 @@ export function Footer({ rodape = 'padrao', secoes = [], sobre = '/#about' }: Fo
           </div>
         </div>
 
-        <div className="border-t border-linha pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <p className="text-bruma text-xs">
+        <div className="border-t border-azul pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <p className="text-ceu text-xs">
             © {new Date().getFullYear()} Gusflopes.dev. Todos os direitos reservados.
           </p>
-          <div className="flex gap-6 text-xs text-bruma">
+          <div className="flex gap-6 text-xs text-ceu">
             <a href="/privacy" className="inline-flex items-center min-h-11 hover:text-white">Política de Privacidade</a>
             <a href="/terms" className="inline-flex items-center min-h-11 hover:text-white">Termos de Uso</a>
           </div>

@@ -45,12 +45,12 @@ export function NewsletterEdicaoPage({
             </a>
             <h1 className="font-serif text-[2rem] leading-[1.1] md:text-[3.1rem] md:leading-[1.06] tracking-[-0.012em] text-white mb-5">{title}</h1>
             <p className="font-serif text-lg md:text-xl leading-relaxed text-nevoa mb-6">{excerpt}</p>
-            <p className="font-sans text-sm text-bruma flex flex-wrap gap-x-4 gap-y-2 items-center">
+            <p className="font-sans text-sm text-ceu flex flex-wrap gap-x-4 gap-y-2 items-center">
               <span>
                 Edição #{edicao} · {dateFormatted} · {duration} leitura
               </span>
               {substackUrl && (
-                <a href={substackUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-laranja-claro hover:text-pessego">
+                <a href={substackUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-laranja-claro hover:text-laranja-claro">
                   Ler no Substack →
                 </a>
               )}

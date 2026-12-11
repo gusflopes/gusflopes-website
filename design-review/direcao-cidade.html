@@ -1,0 +1,91 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>site-paleta — direção "cidade": o quadro original como base</title>
+<style>
+:root{--bg:#1c1f28;--bg-d:#16181f;--bg-dd:#101217;--bg-l:#282b35;--fg:#dbd6c8;--fg-dim:#85837e;--fg-l:#c2b7a5;--fg-b:#efebe1;--accent:#e8893f;--sel:#354965;--laranja:#f97316;--pessego:#fdba74;--azul:#609db9;--verde:#9db8a4;--areia:#d5af86;--verm:#d65a45;--lilas:#a99bc4;--ciano:#87adbb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-dd);color:var(--fg);font:16px/1.6 system-ui,sans-serif}a{color:inherit}
+.doc{max-width:1040px;margin:0 auto;padding:40px 20px}.doc h1{font-size:2rem;line-height:1.2;margin:0 0 10px;color:var(--fg-b);text-wrap:balance}.doc h2{font-size:1.3rem;margin:0 0 8px;color:var(--fg-b)}.doc p,.doc li{max-width:72ch}.mut{color:var(--fg-dim)}code{font:.85em ui-monospace,monospace;color:var(--fg-l)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;padding:0 20px 8px;max-width:1500px;margin:0 auto}.gal figure{margin:0}.gal img{width:100%;display:block;border:1px solid #353a48}.gal figcaption{font-size:.8rem;color:var(--fg-dim);padding:4px 0 10px}
+.cena{position:relative;background:url(direcao/quadro.jpg) center/cover;padding:clamp(20px,5vw,64px);min-height:620px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.jan{background:rgba(28,31,40,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:3px solid;border-image:linear-gradient(45deg,var(--laranja),var(--pessego)) 1;font:13px/1.55 "JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--fg);padding:18px 20px;width:min(560px,100%);white-space:pre-wrap}
+.jan.in{border:3px solid rgba(40,41,51,.4);filter:brightness(.88);width:min(380px,100%)}
+.etq{position:absolute;left:12px;bottom:10px;font-size:.75rem;background:rgba(16,18,23,.8);padding:2px 8px;color:var(--fg-l)}
+.a{color:var(--accent)}.b{color:var(--azul)}.g{color:var(--verde)}.y{color:var(--areia)}.r{color:var(--verm)}.l{color:var(--lilas)}.c{color:var(--ciano)}.d{color:var(--fg-dim)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:12px 0}.sw div{height:64px;display:flex;align-items:flex-end;padding:6px;font:.72rem ui-monospace,monospace}
+/* esboço da home */
+.home{position:relative;background:url(direcao/quadro.jpg) center/cover}
+.nav{display:flex;align-items:center;gap:28px;padding:14px clamp(16px,4vw,56px);background:rgba(22,24,31,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.94rem;color:var(--fg)}
+.nav b{font-size:1.1rem;color:var(--fg-b);margin-right:auto}.nav .cta{background:var(--laranja);color:#101217;font-weight:700;padding:8px 16px}
+.hero{padding:clamp(40px,9vw,120px) clamp(16px,4vw,56px) clamp(32px,6vw,72px);display:grid;gap:24px}
+.vidro{background:rgba(28,31,40,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:3px solid var(--laranja);padding:clamp(20px,3.5vw,44px);max-width:760px}
+.vidro h3{font:600 clamp(2rem,4.4vw,3.4rem)/1.06 Literata,Georgia,serif;margin:0 0 16px;color:var(--fg-b);letter-spacing:-.015em;text-wrap:balance}.vidro h3 span{color:var(--pessego)}
+.vidro p{margin:0 0 6px;font-size:1.08rem;color:var(--fg);max-width:52ch}.vidro small{color:var(--fg-l)}
+.bt{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:20px;background:var(--laranja);color:#101217;font-weight:700}
+.faixa{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0 clamp(16px,4vw,56px) clamp(28px,5vw,56px)}
+.cart{background:rgba(22,24,31,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:20px;border-top:3px solid var(--c)}.cart h4{font:600 1.35rem/1.2 Literata,Georgia,serif;margin:0 0 6px;color:var(--fg-b)}.cart p{margin:0;font-size:.9rem;color:var(--fg-l)}
+.leit{background:#efebe1;color:#1c1f28;padding:clamp(28px,5vw,64px) clamp(16px,4vw,56px)}.leit div{max-width:640px;margin:0 auto;font:1.1rem/1.72 Literata,Georgia,serif}.leit h4{font:600 1.7rem/1.2 Literata,Georgia,serif;margin:0 0 12px}.leit a{color:#a8501a}.leit .m{font:700 .75rem/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5a5852}
+</style></head><body>
+<div class="doc"><p class="mut"><a href="index.html">site-paleta</a> · 10/12/2026 · direção aplicada na branch <code>design/paleta</code></p>
+<h1>Direção "cidade": o quadro original e o tema do seu Omarchy como base</h1>
+<p>Você disse que o Pincelada foi longe demais e que o seu workspace, com o quadro ao fundo, fica mais bonito que o site. Esta página junta o que dá para ver hoje: uma reconstrução do terminal sobre o quadro com as cores reais do seu tema, a medição que explica a diferença, e um esboço da home nessa linguagem.</p>
+<p class="mut">O print real não veio: a tela do desktop está bloqueada e o omarchy-ops não desbloqueia no seu lugar. As janelas abaixo são uma reconstrução em HTML a partir do <code>colors.toml</code> do tema "Gusflopes Cidade" e da configuração do Hyprland que ele mandou. O fundo é o <code>docs/referencia-visual/quadro-original.png</code> do repositório, não o wallpaper 5120×1440 do desktop.</p></div>
+
+<div class="doc" style="padding-bottom:0"><p style="border:1px solid #353a48;padding:10px 14px"><b>Atualização de 11/12:</b> o Gustavo fechou as três decisões (escuro índigo <code>#12243A</code>, vidro a 88%, um recorte do quadro por seção no celular). As capturas abaixo já são da versão final. O sistema fechado está em <a href="design-system-cidade.html">design system v2</a>; o texto mais abaixo conta como se chegou aqui e ainda cita o escuro neutro do primeiro esboço.</p></div>
+<div class="doc" style="padding-bottom:12px"><h2>Aplicado no site</h2><p>Você deu o sinal verde e eu apliquei a direção na branch. O quadro original fica fixo atrás da página inteira. Seções escuras viraram vidro sobre ele, seções de leitura viraram folhas claras, e há um vão entre as janelas por onde a pintura aparece. Onde havia uma tela gerada por script, agora há uma abertura para o mesmo quadro, alinhada com o fundo. Navegue em <a href="site/">site/</a> (11 páginas) ou veja as capturas a 1440×900.</p></div><div class="gal"><figure><a href="capturas/cidade-home-1.jpg"><img src="capturas/cidade-home-1.jpg" alt="Home: o quadro inteiro e a abertura em vidro" loading="lazy"></a><figcaption>Home: o quadro inteiro e a abertura em vidro</figcaption></figure><figure><a href="capturas/cidade-home-2.jpg"><img src="capturas/cidade-home-2.jpg" alt="Home: folha clara, janela para o quadro à esquerda" loading="lazy"></a><figcaption>Home: folha clara, janela para o quadro à esquerda</figcaption></figure><figure><a href="capturas/cidade-home-3.jpg"><img src="capturas/cidade-home-3.jpg" alt="Home: vídeo em destaque" loading="lazy"></a><figcaption>Home: vídeo em destaque</figcaption></figure><figure><a href="capturas/cidade-home-4.jpg"><img src="capturas/cidade-home-4.jpg" alt="Home: o quadro entre duas folhas" loading="lazy"></a><figcaption>Home: o quadro entre duas folhas</figcaption></figure><figure><a href="capturas/cidade-home-5.jpg"><img src="capturas/cidade-home-5.jpg" alt="Home: simulador em vidro sobre o quadro" loading="lazy"></a><figcaption>Home: simulador em vidro sobre o quadro</figcaption></figure><figure><a href="capturas/cidade-home-6.jpg"><img src="capturas/cidade-home-6.jpg" alt="Home: como posso ajudar" loading="lazy"></a><figcaption>Home: como posso ajudar</figcaption></figure><figure><a href="capturas/cidade-home-7.jpg"><img src="capturas/cidade-home-7.jpg" alt="Rodapé em vidro" loading="lazy"></a><figcaption>Rodapé em vidro</figcaption></figure><figure><a href="capturas/cidade-artigo-1.jpg"><img src="capturas/cidade-artigo-1.jpg" alt="Artigo: abertura" loading="lazy"></a><figcaption>Artigo: abertura</figcaption></figure><figure><a href="capturas/cidade-artigo-2.jpg"><img src="capturas/cidade-artigo-2.jpg" alt="Artigo: folha de leitura centrada, quadro dos dois lados" loading="lazy"></a><figcaption>Artigo: folha de leitura centrada, quadro dos dois lados</figcaption></figure><figure><a href="capturas/cidade-noticia.jpg"><img src="capturas/cidade-noticia.jpg" alt="Notícia" loading="lazy"></a><figcaption>Notícia</figcaption></figure><figure><a href="capturas/cidade-noticias.jpg"><img src="capturas/cidade-noticias.jpg" alt="Índice de notícias" loading="lazy"></a><figcaption>Índice de notícias</figcaption></figure><figure><a href="capturas/cidade-insights.jpg"><img src="capturas/cidade-insights.jpg" alt="Índice de artigos" loading="lazy"></a><figcaption>Índice de artigos</figcaption></figure><figure><a href="capturas/cidade-insights-2.jpg"><img src="capturas/cidade-insights-2.jpg" alt="Artigos: destaque" loading="lazy"></a><figcaption>Artigos: destaque</figcaption></figure><figure><a href="capturas/cidade-newsletter.jpg"><img src="capturas/cidade-newsletter.jpg" alt="Newsletter" loading="lazy"></a><figcaption>Newsletter</figcaption></figure></div>
+<div class="doc" style="padding-bottom:12px"><h2>No celular</h2><p>A primeira versão não funcionava em tela em pé: o quadro deitado virava um recorte ampliado de manchas e o vão lateral virava uma moldura fina. Agora as seções vão de borda a borda e cada abertura enquadra o quadro nela mesma; na abertura da home ele aparece quase inteiro. Capturas a 390×844.</p><p><a href="capturas/cidade-celular-home.jpg"><img src="capturas/cidade-celular-home.jpg" alt="Home no celular, cinco posições de rolagem" style="width:100%;border:1px solid #353a48"></a></p><p><a href="capturas/cidade-celular-artigo.jpg"><img src="capturas/cidade-celular-artigo.jpg" alt="Artigo no celular" style="width:100%;border:1px solid #353a48"></a></p></div>
+<div class="doc" style="padding-bottom:0"><h2>A referência: o seu terminal sobre o quadro</h2></div>
+<div class="cena"><div class="jan"><span class="g">gusflopes</span> <span class="d">em</span> <span class="b">~/work/gusflopes-website</span> <span class="d">na</span> <span class="l"> main</span>
+<span class="a">❯</span> pnpm build
+<span class="d">04:15:25</span> <span class="c">[build]</span> 398 page(s) built in <span class="y">1.82s</span>
+<span class="d">04:15:25</span> <span class="c">[build]</span> <span class="g">Complete!</span>
+
+<span class="a">❯</span> git log --oneline -3
+<span class="y">2cd8ef7</span> content(noticias): 2026-12-09 — 20
+<span class="y">0d90c5b</span> content(noticias): 2026-12-08 — 11
+<span class="y">6bc2515</span> content(noticias): 2026-12-07 — 7
+
+<span class="a">❯</span> <span style="background:var(--fg);color:var(--bg)"> </span></div>
+<div class="jan in"><span class="d"># tema: Gusflopes Cidade</span>
+<span class="b">fundo</span>     #1C1F28  <span class="d">alpha 0.74</span>
+<span class="b">texto</span>     #DBD6C8
+<span class="b">destaque</span>  <span class="a">#E8893F</span>
+<span class="b">borda</span>     <span style="color:var(--laranja)">#F97316</span> → <span style="color:var(--pessego)">#FDBA74</span>
+<span class="r">■</span> <span class="g">■</span> <span class="y">■</span> <span class="b">■</span> <span class="l">■</span> <span class="c">■</span></div>
+<span class="etq">Reconstrução, não é captura de tela</span></div>
+
+<div class="doc">
+<h2>Por que o workspace parece melhor que o site</h2>
+<ul>
+<li><b>O quadro aparece inteiro e é ele que dá a cor.</b> No desktop a pintura ocupa a tela e as janelas são vidro (74% de opacidade, com blur) sobre ela. No site a pintura original não aparece em lugar nenhum: o hero e os cartões usam telas geradas por script (<code>scripts/tela/</code>), e o resto são blocos chapados de azul e papel.</li>
+<li><b>As telas geradas têm metade da cor do original.</b> Medido em resolução cheia: 18,7% dos pixels do quadro têm croma acima de 0,06; na tela gerada do hero são 8,3%. Acima de 0,10: 2,8% contra 1,3%. O azul do quadro (<code>#42758b</code>, <code>#285068</code>) quase some na versão gerada, que é dominada por cinza (<code>#7d807c</code>, <code>#434648</code>).</li>
+<li><b>O tema do terminal usa neutros quentes sobre um escuro quase neutro</b> (<code>#1C1F28</code> com texto <code>#DBD6C8</code>), e não azul-marinho chapado. O azul vem da pintura atrás do vidro.</li>
+<li><b>A interface não tenta repetir as cores da pintura.</b> No desktop ela tem três coisas: um escuro, um texto claro e o laranja. Toda a variedade está na imagem, vista inteira.</li>
+</ul>
+<h2 style="margin-top:32px">O que se perdeu no caminho</h2>
+<p>Sua leitura: o erro foi tentar extrair uma paleta de todas as cores do quadro, quando o diferencial dele é ser bonito visto inteiro. O histórico confirma. O site amostrou a pintura (petróleo, ardósia, areia, marrom, ferrugem), transformou cada amostra em token e depois em pinceladas geradas por script. Cada cor isolada é um cinza azulado ou um bege; é a combinação delas na pintura que funciona. O meu v2 repetiu o erro por outro lado: trocou os tons amostrados por versões mais saturadas, em vez de parar de amostrar.</p>
+<p><b>A regra que proponho:</b> a pintura dá a cor, a interface dá o silêncio. A paleta da interface fica com cinco valores e nenhum deles tenta ser o quadro.</p>
+<div class="sw"><div style="background:#1c1f28">#1C1F28 escuro</div><div style="background:#dbd6c8;color:#1c1f28">#DBD6C8 texto no escuro</div><div style="background:#efebe1;color:#1c1f28">#EFEBE1 claro de leitura</div><div style="background:#f97316;color:#1c1f28">#F97316 laranja</div><div style="background:#85837e;color:#1c1f28">#85837E texto apagado</div></div>
+
+<h2 style="margin-top:40px">O primeiro esboço (antes de aplicar)</h2>
+<p class="mut">Mesmos textos da home de hoje, sem copy nova. Quadro original de fundo, painéis de vidro, texto quente, laranja <code>#F97316</code> no botão e nos fios. É um esboço estático para julgar a direção, não uma página do site.</p></div>
+
+<div class="home"><div class="nav"><b>gusflopes.dev</b><span>Notícias</span><span>Análise</span><span>Artigos</span><span>Ferramentas</span><span class="cta">Trabalhe comigo</span></div>
+<div class="hero"><div class="vidro"><h3>Tecnologia e negócio, <span>partes do mesmo sistema</span></h3><p>Tecnologia e IA aplicadas onde resolvem o problema do negócio, e deixadas de fora onde só complicam.</p><small>Líder de tecnologia, com formação em Direito e Contabilidade.</small><br><span class="bt">Ler o texto mais recente →</span></div></div>
+<div class="faixa"><div class="cart" style="--c:#f97316"><h4>Engenharia &amp; IA</h4><p>Para quem constrói: engenheiros, tech leads e arquitetos.</p></div><div class="cart" style="--c:#f97316"><h4>Negócios</h4><p>Para quem decide: empresários, gestores e escritórios.</p></div><div class="cart" style="--c:#f97316"><h4>Bastidores</h4><p>Para quem quer ver funcionando: projetos reais, do problema ao deploy.</p></div></div>
+<div class="leit"><div><span class="m">Engenharia &amp; IA</span><h4>O que é o AGENTS.md</h4>O <a href="#">AGENTS.md</a> se apresenta como “um formato simples e aberto para orientar coding agents” e se define como “um README para agentes”. A coluna de leitura continua clara, agora no creme do tema (<code style="color:#5a5852">#EFEBE1</code>) em vez do papel quase branco.</div></div></div>
+
+<div class="doc"><h2>O que mudou no código</h2>
+<ul>
+<li><b>Quadro:</b> <code>public/quadro/cidade-1920.jpg</code> e <code>cidade-1200.jpg</code>, exportados de <code>docs/referencia-visual/quadro-original.png</code> (1920×1080). Em telas grandes ele estica um pouco; o wallpaper 5120×1440 do desktop resolveria.</li>
+<li><b><code>src/index.css</code>:</b> tokens da interface (neutros e laranja), o quadro fixo, o vidro das seções escuras, o vão entre janelas e a folha de leitura centrada.</li>
+<li><b><code>TelaPicture</code> e <code>FundoPicture</code>:</b> deixam de carregar telas geradas e viram aberturas para o quadro.</li>
+<li>Nenhum texto mudou. A estrutura das páginas é a mesma.</li>
+</ul>
+<h2 style="margin-top:28px">O que ainda falta ou merece a sua opinião</h2>
+<ul>
+<li><b>O script das telas (<code>scripts/tela/</code>) continua rodando no build</b> e gerando 22 MB de imagens que não aparecem mais (só as de compartilhamento em redes ainda são usadas). Remover é o passo seguinte se a direção ficar.</li>
+<li><b>Imagens de compartilhamento (OG)</b> ainda são as geradas. Aqui entram bem o Nano Banana ou o ChatGPT, com o quadro como referência.</li>
+<li><b>Celular:</b> o mesmo quadro se repete em várias aberturas da home (abertura, portas, vídeo, sobre). Recortes diferentes por seção, ou imagens novas, resolveriam. Não testei em aparelho, só em janela de 390 px.</li>
+<li><b>Contraste sobre o vidro:</b> calculado para o pior caso (quadro branco atrás): texto 6,4:1, metadado 4,8:1. Não medi pixel a pixel sobre a pintura.</li>
+<li><b>Desempenho:</b> desfoque de fundo em seções grandes pesa em máquinas fracas; não medi.</li>
+<li><b><code>DESIGN.md</code> e <code>PRODUCT.md</code></b> ainda descrevem o Pincelada e a paleta de apoio do quadro. Deixei uma nota no <code>DESIGN.md</code>; reescrever os dois depende de você confirmar a direção.</li>
+</ul></div>
+</body></html>

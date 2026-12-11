@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>gusflopes.dev — decisões da direção "cidade"</title>
+<style>
+:root{--bg:#16181f;--fg:#dbd6c8;--dim:#a29c8e;--lin:#353a48;--or:#f97316}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+.doc{max-width:72ch;margin:0 auto;padding:28px 20px 8px}h1{font:600 1.9rem/1.15 Georgia,serif;margin:0 0 10px;text-wrap:balance}h2{font:600 1.4rem/1.2 Georgia,serif;margin:44px 0 8px;padding-top:18px;border-top:2px solid var(--or)}h3{font:600 1rem/1.3 system-ui;margin:22px 0 6px;color:var(--dim)}
+p{margin:0 0 12px}a{color:#fb923c}.rec{border:1px solid var(--lin);padding:12px 14px;margin:14px 0}
+.g{display:grid;gap:12px;padding:6px 20px 4px;max-width:1700px;margin:0 auto}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g1{grid-template-columns:1fr;max-width:1240px}
+figure{margin:0}figcaption{font-size:.9rem;padding:0 0 5px}img{width:100%;display:block;border:1px solid var(--lin)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}td,th{border-bottom:1px solid var(--lin);padding:5px 12px 5px 0;text-align:left}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+</style></head><body>
+<div class="doc"><h1>Três decisões para fechar a direção "cidade"</h1>
+<p>Capturas do site real da branch <code>design/paleta</code>, com a mesma página em cada variante. Clique numa imagem para abrir em tamanho cheio. Responda com a letra de cada decisão (por exemplo: 1B, 2A, 3B). <a href="/site-paleta/">Voltar ao índice da revisão</a>.</p></div>
+
+<div class="doc"><h2>1. O escuro: neutro ou índigo</h2>
+<p><b>A, neutro</b> (<code>#1C1F28</code>, o que está na branch): veio do tema do seu terminal. O quadro é a única fonte de azul da página.</p>
+<p><b>B, índigo</b> (<code>#12243A</code>, da paleta do Gemini): puxa para o azul do quadro e fica perto do azul-escuro oficial da marca (<code>#0B1A33</code>). O laranja ganha mais contraste de cor contra ele.</p>
+<div class="rec"><b>Minha recomendação: B.</b> Com o índigo, vidro e pintura parecem a mesma peça; com o neutro, o vidro parece uma camada cinza por cima. O risco do B é a página inteira ficar azul demais; olhe o rodapé e o bloco "Como posso ajudar".</div></div>
+<h3 class="doc" style="padding-bottom:0">Abertura da home</h3><div class="g g2"><figure><figcaption><b>A, neutro</b></figcaption><a href="home-neutro.jpg"><img src="home-neutro.jpg" alt="A, neutro: abertura" loading="lazy"></a></figure><figure><figcaption><b>B, índigo</b></figcaption><a href="home-indigo.jpg"><img src="home-indigo.jpg" alt="B, índigo: abertura" loading="lazy"></a></figure></div>
+<h3 class="doc" style="padding-bottom:0">Simulador</h3><div class="g g2"><figure><figcaption><b>A, neutro</b></figcaption><a href="ferr-neutro.jpg"><img src="ferr-neutro.jpg" alt="A, neutro: simulador" loading="lazy"></a></figure><figure><figcaption><b>B, índigo</b></figcaption><a href="ferr-indigo.jpg"><img src="ferr-indigo.jpg" alt="B, índigo: simulador" loading="lazy"></a></figure></div>
+<h3 class="doc" style="padding-bottom:0">Bloco escuro sobre folha clara</h3><div class="g g2"><figure><figcaption><b>A, neutro</b></figcaption><a href="serv-neutro.jpg"><img src="serv-neutro.jpg" alt="A, neutro: serviços" loading="lazy"></a></figure><figure><figcaption><b>B, índigo</b></figcaption><a href="serv-indigo.jpg"><img src="serv-indigo.jpg" alt="B, índigo: serviços" loading="lazy"></a></figure></div>
+<h3 class="doc" style="padding-bottom:0">Rodapé</h3><div class="g g2"><figure><figcaption><b>A, neutro</b></figcaption><a href="rodape-neutro.jpg"><img src="rodape-neutro.jpg" alt="A, neutro: rodapé" loading="lazy"></a></figure><figure><figcaption><b>B, índigo</b></figcaption><a href="rodape-indigo.jpg"><img src="rodape-indigo.jpg" alt="B, índigo: rodapé" loading="lazy"></a></figure></div>
+<h3 class="doc" style="padding-bottom:0">Abertura de artigo</h3><div class="g g2"><figure><figcaption><b>A, neutro</b></figcaption><a href="artigo-neutro.jpg"><img src="artigo-neutro.jpg" alt="A, neutro: artigo" loading="lazy"></a></figure><figure><figcaption><b>B, índigo</b></figcaption><a href="artigo-indigo.jpg"><img src="artigo-indigo.jpg" alt="B, índigo: artigo" loading="lazy"></a></figure></div>
+
+<div class="doc"><h2>2. O vidro: quanto do quadro passa</h2>
+<p><b>A, 86% de opacidade</b> (o que está na branch): o quadro vira uma mancha de cor atrás do texto.</p>
+<p><b>B, 72%</b>: perto dos 74% do seu terminal. A pintura aparece mais, e o texto perde contraste onde o quadro é claro.</p>
+<div class="wrap"><table><tr><th>Pior caso (quadro branco atrás)</th><th>Texto</th><th>Metadado</th><th>Link laranja</th></tr>
+<tr><td>A, 86%</td><td>7,3:1</td><td>5,2:1</td><td>4,7:1</td></tr>
+<tr><td>B, 72%</td><td>4,5:1</td><td>3,2:1</td><td>2,9:1</td></tr></table></div>
+<p style="margin-top:10px">O mínimo para texto é 4,5:1. É um cálculo de pior caso: o quadro quase não tem branco puro, então o valor real é maior, mas não medi pixel a pixel.</p>
+<div class="rec"><b>Minha recomendação: A.</b> A 72% o metadado e o link laranja ficam abaixo do mínimo no pior caso, e o ganho visual é pequeno porque o desfoque já apaga o desenho. Onde o quadro precisa aparecer, ele aparece inteiro nas aberturas.</div></div>
+<div class="g g2"><figure><figcaption><b>A, 86%</b></figcaption><a href="home-neutro.jpg"><img src="home-neutro.jpg" alt="A, 86%: abertura" loading="lazy"></a></figure><figure><figcaption><b>B, 72%</b></figcaption><a href="home-vidro72.jpg"><img src="home-vidro72.jpg" alt="B, 72%: abertura" loading="lazy"></a></figure></div>
+<div class="g g2"><figure><figcaption><b>A, 86%</b></figcaption><a href="ferr-neutro.jpg"><img src="ferr-neutro.jpg" alt="A, 86%: simulador" loading="lazy"></a></figure><figure><figcaption><b>B, 72%</b></figcaption><a href="ferr-vidro72.jpg"><img src="ferr-vidro72.jpg" alt="B, 72%: simulador" loading="lazy"></a></figure></div>
+<div class="g g2"><figure><figcaption><b>A, 86%</b></figcaption><a href="rodape-neutro.jpg"><img src="rodape-neutro.jpg" alt="A, 86%: rodapé" loading="lazy"></a></figure><figure><figcaption><b>B, 72%</b></figcaption><a href="rodape-vidro72.jpg"><img src="rodape-vidro72.jpg" alt="B, 72%: rodapé" loading="lazy"></a></figure></div>
+
+<div class="doc"><h2>3. No celular: o mesmo quadro ou um recorte por seção</h2>
+<p>Cada faixa mostra cinco posições da home a 390×844: abertura, portas, vídeo, simulador e rodapé.</p>
+<p><b>A, o quadro inteiro em toda abertura</b> (o que está na branch): a mesma imagem se repete três vezes na rolagem.</p>
+<p><b>B, um recorte por seção:</b> a abertura mostra o quadro inteiro; as outras mostram um detalhe (as casas, os reflexos na água).</p>
+<div class="rec"><b>Minha recomendação: B.</b> O quadro inteiro aparece uma vez, no topo, e os detalhes dão variedade sem picar a pintura em textura. O limite: o arquivo tem 1920×1080 e os detalhes ampliados perdem nitidez; com o original em resolução maior isso some. A terceira faixa junta as recomendações 1B e 3B.</div></div>
+<div class="g g1"><figure><figcaption><b>A, quadro inteiro em toda abertura</b></figcaption><a href="cel-neutro.jpg"><img src="cel-neutro.jpg" alt="A, quadro inteiro em toda abertura: celular" loading="lazy"></a></figure></div>
+<div class="g g1"><figure><figcaption><b>B, um recorte por seção</b></figcaption><a href="cel-recortes.jpg"><img src="cel-recortes.jpg" alt="B, um recorte por seção: celular" loading="lazy"></a></figure></div>
+<div class="g g1"><figure><figcaption><b>B com o índigo da decisão 1</b></figcaption><a href="cel-indigo.jpg"><img src="cel-indigo.jpg" alt="B com o índigo da decisão 1: celular" loading="lazy"></a></figure></div>
+
+<div class="doc"><h2>Depois destas três</h2>
+<p>Com as respostas eu aplico na branch, removo o script das telas do build, refaço as imagens de compartilhamento e monto o design system v2 (o <code>DESIGN.md</code> e um painel visual), lado a lado com o antigo para você comparar antes de substituir. Depois abro a PR.</p>
+<p>O que estas capturas não mostram: estados de hover e foco, o menu aberto no celular e o comportamento em aparelho real.</p></div>
+</body></html>

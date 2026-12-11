@@ -111,10 +111,10 @@ export function InsightsPage({
         nota={
           eixo ? (
             <>
-              <p className="font-sans text-sm font-semibold text-areia">{EIXOS[eixo].publico}</p>
+              <p className="font-sans text-sm font-semibold text-ocre">{EIXOS[eixo].publico}</p>
               <p className="font-sans text-sm text-nevoa">
                 Os textos agora ficam em{' '}
-                <a href={eixo === 'bastidores' ? '/insights/?tag=bastidores' : '/insights/'} className="font-semibold text-laranja-claro hover:text-pessego transition-colors">
+                <a href={eixo === 'bastidores' ? '/insights/?tag=bastidores' : '/insights/'} className="font-semibold text-laranja-claro hover:text-laranja-claro transition-colors">
                   Artigos
                 </a>
                 , com filtro por público.
@@ -138,7 +138,7 @@ export function InsightsPage({
                 aria-pressed={publico === e.id}
                 onClick={() => selectPublico(e.id)}
                 className={`relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.9375rem] font-semibold transition-colors after:absolute after:left-0 after:-bottom-px after:h-[3px] after:bg-laranja after:w-full after:origin-left after:transition-transform after:duration-300 ${
-                  publico === e.id ? 'text-tinta after:scale-x-100' : 'text-tinta-2 hover:text-tinta after:scale-x-0'
+                  publico === e.id ? 'text-noite after:scale-x-100' : 'text-tinta-2 hover:text-noite after:scale-x-0'
                 }`}
               >
                 {e.label}
@@ -151,11 +151,11 @@ export function InsightsPage({
 
         {articles.length > 0 && (
           <div className="mt-8 mb-12 md:mb-16 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-            <label className="flex items-center gap-3 border-b border-ardosia focus-within:border-laranja md:w-72 shrink-0 transition-colors">
+            <label className="flex items-center gap-3 border-b border-petroleo focus-within:border-laranja md:w-72 shrink-0 transition-colors">
               <Search size={16} className="text-tinta-2" aria-hidden="true" />
               <input
                 aria-label="Buscar artigos"
-                className="bg-transparent border-none w-full py-2.5 text-[0.9375rem] text-tinta placeholder:text-tinta-2 font-sans"
+                className="bg-transparent border-none w-full py-2.5 text-[0.9375rem] text-noite placeholder:text-tinta-2 font-sans"
                 placeholder="Filtrar ideias..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -183,7 +183,7 @@ export function InsightsPage({
                   className={`shrink-0 px-3.5 h-11 md:h-8 md:px-3 border font-sans text-[0.8125rem] font-semibold transition-colors whitespace-nowrap ${
                     selectedCategory === cat
                       ? 'bg-laranja border-laranja text-noite'
-                      : 'border-regua text-tinta-2 hover:border-petroleo hover:text-tinta'
+                      : 'border-regua text-tinta-2 hover:border-petroleo hover:text-noite'
                   }`}
                 >
                   {cat}
@@ -205,8 +205,8 @@ export function InsightsPage({
               <TelaPicture tela={primeiro.retrato ?? primeiro.tela} sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" />
             </a>
             <div className="md:col-span-8 flex flex-col justify-end gap-5 pt-7 md:pt-0 md:pl-10 lg:pl-14 md:pb-2">
-              <h2 className="font-serif text-3xl md:text-[2.6rem] lg:text-[3rem] leading-[1.06] tracking-[-0.01em] text-tinta max-w-[22ch]">
-                <a href={primeiro.href} className="hover:text-laranja-fundo transition-colors">
+              <h2 className="font-serif text-3xl md:text-[2.6rem] lg:text-[3rem] leading-[1.06] tracking-[-0.01em] text-noite max-w-[22ch]">
+                <a href={primeiro.href} className="hover:text-laranja-texto transition-colors">
                   {primeiro.title}
                 </a>
               </h2>
@@ -218,7 +218,7 @@ export function InsightsPage({
                   <span aria-hidden="true"> · </span>
                   {primeiro.date} · {primeiro.duration}
                 </p>
-                <a href={primeiro.href} className="acao text-laranja-fundo">
+                <a href={primeiro.href} className="acao text-laranja-texto">
                   Ler Artigo <ArrowRight size={16} aria-hidden="true" />
                 </a>
               </div>
@@ -244,7 +244,7 @@ export function InsightsPage({
                 })()}
                 <a href={article.href} className={`cartao group grid gap-x-10 gap-y-2 py-7 md:grid-cols-12 ${article.lombadas ? 'pl-9 md:pl-[5.5rem]' : 'pl-5 lg:pl-8'}`}>
                   <span className="md:col-span-8 min-w-0 flex flex-col gap-2">
-                    <span className="font-serif text-[1.4rem] md:text-[1.6rem] leading-snug text-tinta group-hover:text-laranja-fundo transition-colors [overflow-wrap:anywhere]">
+                    <span className="font-serif text-[1.4rem] md:text-[1.6rem] leading-snug text-noite group-hover:text-laranja-texto transition-colors [overflow-wrap:anywhere]">
                       {article.title}
                     </span>
                     <span className="font-sans text-tinta-2 leading-relaxed line-clamp-2 max-w-[68ch]">{article.excerpt}</span>
@@ -254,7 +254,7 @@ export function InsightsPage({
                     <span className="text-tinta-2">
                       {article.date} · {article.duration}
                     </span>
-                    <span className="acao text-laranja-fundo mt-2">
+                    <span className="acao text-laranja-texto mt-2">
                       Ler Artigo <ArrowRight size={16} aria-hidden="true" />
                     </span>
                   </span>
@@ -267,14 +267,14 @@ export function InsightsPage({
         {/* Empty State */}
         {filteredArticles.length === 0 && (
           <div className="py-24 md:py-32 max-w-xl">
-            <p className="font-serif text-2xl md:text-3xl italic text-tinta">O silêncio faz parte da música.</p>
+            <p className="font-serif text-2xl md:text-3xl italic text-noite">O silêncio faz parte da música.</p>
             <p className="font-sans text-tinta-2 mt-3">
               {articles.length === 0 ? 'Os primeiros textos estão a caminho.' : 'Nenhum artigo encontrado.'}
             </p>
             {articles.length > 0 && (
               <button
                 type="button"
-                className="acao text-laranja-fundo mt-4 min-h-11"
+                className="acao text-laranja-texto mt-4 min-h-11"
                 onClick={() => {
                   setSearchTerm('');
                   setSelectedCategory('Todos');

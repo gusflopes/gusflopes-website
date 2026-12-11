@@ -78,8 +78,8 @@ export function ArtigoPage({ title, excerpt, category, eixo, dateFormatted, dura
                   {title}
                 </h1>
                 <p className="font-serif text-lg md:text-xl leading-relaxed text-nevoa mb-6">{excerpt}</p>
-                <p className="font-sans text-sm text-bruma flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <a href={EIXOS[eixo].href} className="font-bold text-laranja-claro hover:text-pessego transition-colors">
+                <p className="font-sans text-sm text-ceu flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <a href={EIXOS[eixo].href} className="font-bold text-laranja-claro hover:text-laranja-claro transition-colors">
                     {EIXOS[eixo].shortLabel}
                   </a>
                   <span aria-hidden="true">·</span>
@@ -123,7 +123,7 @@ export function ArtigoPage({ title, excerpt, category, eixo, dateFormatted, dura
         {proximo && (
           <section aria-labelledby="proximo-titulo" className="papel px-4 md:px-6 pb-14 md:pb-16">
             <div className="max-w-[40rem] mx-auto border-t-2 border-laranja pt-8">
-              <h2 id="proximo-titulo" className="font-serif text-xl md:text-2xl text-tinta mb-6">Próximo texto</h2>
+              <h2 id="proximo-titulo" className="font-serif text-xl md:text-2xl text-noite mb-6">Próximo texto</h2>
               <a href={proximo.href} className="cartao group relative block pl-9 md:pl-[4.75rem] py-1">
                 {proximo.lombadas?.[0] && (
                   <picture aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-5 md:w-14 overflow-hidden bg-petroleo">
@@ -132,7 +132,7 @@ export function ArtigoPage({ title, excerpt, category, eixo, dateFormatted, dura
                     <img src={proximo.lombadas[0].src} alt="" width={proximo.lombadas[0].width} height={proximo.lombadas[0].height} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </picture>
                 )}
-                <span className="block font-serif text-[1.4rem] md:text-[1.6rem] leading-snug text-tinta group-hover:text-laranja-fundo transition-colors [overflow-wrap:anywhere]">
+                <span className="block font-serif text-[1.4rem] md:text-[1.6rem] leading-snug text-noite group-hover:text-laranja-texto transition-colors [overflow-wrap:anywhere]">
                   {proximo.title}
                 </span>
                 <span className="block mt-2 font-sans text-tinta-2 leading-relaxed line-clamp-2">{proximo.excerpt}</span>
@@ -140,7 +140,7 @@ export function ArtigoPage({ title, excerpt, category, eixo, dateFormatted, dura
                   <span className="font-bold text-petroleo inline-flex items-center gap-2"><span className="marca" aria-hidden="true" />{EIXOS[proximo.eixo].shortLabel} · {proximo.category}</span>
                   <span className="text-tinta-2">{proximo.date} · {proximo.duration}</span>
                 </span>
-                <span className="acao text-laranja-fundo text-sm mt-3">
+                <span className="acao text-laranja-texto text-sm mt-3">
                   Ler Artigo <ArrowRight size={14} aria-hidden="true" />
                 </span>
               </a>
@@ -160,10 +160,10 @@ export function ArtigoPage({ title, excerpt, category, eixo, dateFormatted, dura
               className="w-[88px] h-[88px] rounded-full object-cover shrink-0"
             />
             <div>
-              <h2 className="font-serif text-2xl md:text-[1.75rem] text-tinta">{author.name}</h2>
+              <h2 className="font-serif text-2xl md:text-[1.75rem] text-noite">{author.name}</h2>
               <p className="rotulo text-tinta-2 mt-1.5 mb-3">Sobre o Autor</p>
               <p className="font-sans text-[0.9375rem] text-tinta-2 leading-relaxed max-w-lg mb-3">{author.bio}</p>
-              <SocialLinks linkClassName="text-tinta-2 hover:text-laranja-fundo" />
+              <SocialLinks linkClassName="text-tinta-2 hover:text-laranja-texto" />
             </div>
           </div>
           <div className="max-w-[40rem] mx-auto mt-12">

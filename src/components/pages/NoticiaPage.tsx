@@ -60,8 +60,8 @@ export function NoticiaPage(p: NoticiaPageProps) {
               {p.title}
             </h1>
             <p className="font-serif text-lg md:text-xl leading-relaxed text-nevoa mb-6">{p.excerpt}</p>
-            <p className="font-sans text-sm text-bruma flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              {p.rascunho && <span className="rotulo text-pessego">Rascunho</span>}
+            <p className="font-sans text-sm text-ceu flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              {p.rascunho && <span className="rotulo text-laranja-claro">Rascunho</span>}
               {p.rascunho && <span aria-hidden="true">·</span>}
               <span className="font-bold text-laranja-claro">Notícia</span>
               <span aria-hidden="true">·</span>
@@ -69,7 +69,7 @@ export function NoticiaPage(p: NoticiaPageProps) {
               <span aria-hidden="true">·</span>
               <span>{p.dateFormatted}</span>
             </p>
-            <p className="font-sans text-sm text-bruma mt-2">
+            <p className="font-sans text-sm text-ceu mt-2">
               {ass.autor}
               {ass.nota && <> · {ass.nota}</>}
             </p>
@@ -80,7 +80,7 @@ export function NoticiaPage(p: NoticiaPageProps) {
           <figure className="fio bg-noite">
             <div className="max-w-[43rem] mx-auto md:px-6">
               <img src={p.image.src} alt={p.image.alt} loading="eager" className="w-full h-auto block" />
-              {p.image.credito && <figcaption className="px-4 md:px-0 py-2 font-sans text-xs text-bruma">📷 {p.image.credito}</figcaption>}
+              {p.image.credito && <figcaption className="px-4 md:px-0 py-2 font-sans text-xs text-ceu">📷 {p.image.credito}</figcaption>}
             </div>
           </figure>
         ) : (
@@ -115,7 +115,7 @@ export function NoticiaPage(p: NoticiaPageProps) {
             {fiscal && (
               <aside aria-label="Simulador da Reforma Tributária" className="correcoes">
                 <p className="mb-2">Quer ver o efeito na sua empresa? O simulador usa o motor oficial da Receita.</p>
-                <a href={comUtm(projetos.reforma.url, projetos.reforma.campanha, `noticia-${p.slug}`)} className="acao text-laranja-fundo">
+                <a href={comUtm(projetos.reforma.url, projetos.reforma.campanha, `noticia-${p.slug}`)} className="acao text-laranja-texto">
                   Abrir o {projetos.reforma.nome} <ArrowRight size={14} aria-hidden="true" />
                 </a>
               </aside>
@@ -144,7 +144,7 @@ export function NoticiaPage(p: NoticiaPageProps) {
                   <span key={f.id}>
                     {i > 0 && ', '}
                     {f.href ? (
-                      <a href={f.href} className="text-laranja-fundo underline underline-offset-2 hover:no-underline">
+                      <a href={f.href} className="text-laranja-texto underline underline-offset-2 hover:no-underline">
                         {f.nome}
                       </a>
                     ) : (
@@ -169,7 +169,7 @@ export function NoticiaPage(p: NoticiaPageProps) {
                 {p.outrasFontes.map((f, i) => (
                   <span key={f.url}>
                     {i > 0 && ', '}
-                    <a href={f.url} target="_blank" rel="noopener" className="text-laranja-fundo underline underline-offset-2 hover:no-underline">
+                    <a href={f.url} target="_blank" rel="noopener" className="text-laranja-texto underline underline-offset-2 hover:no-underline">
                       {f.nome}
                     </a>{' '}
                     ({f.diaMes})
@@ -178,15 +178,15 @@ export function NoticiaPage(p: NoticiaPageProps) {
               </p>
             )}
             <p className="flex flex-wrap gap-x-6 gap-y-2 pt-2">
-              <a href={p.semana.href} className="acao text-laranja-fundo">
+              <a href={p.semana.href} className="acao text-laranja-texto">
                 Notícias da semana de {p.semana.rotulo} <ArrowRight size={14} aria-hidden="true" />
               </a>
               {p.analise && (
-                <a href={p.analise.href} className="acao text-laranja-fundo">
+                <a href={p.analise.href} className="acao text-laranja-texto">
                   Citada na análise da semana <ArrowRight size={14} aria-hidden="true" />
                 </a>
               )}
-              <a href={p.fonte.url} target="_blank" rel="noopener" className="acao text-laranja-fundo">
+              <a href={p.fonte.url} target="_blank" rel="noopener" className="acao text-laranja-texto">
                 Ler na fonte <ExternalLink size={14} aria-hidden="true" />
               </a>
             </p>

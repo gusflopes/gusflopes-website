@@ -1,0 +1,11 @@
+(function(){
+function parse(c){const m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(/[,\s\/]+/).filter(Boolean).map(Number);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};}
+function lum(c){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);}
+function over(f,b){return{r:f.r*f.a+b.r*(1-f.a),g:f.g*f.a+b.g*(1-f.a),b:f.b*f.a+b.b*(1-f.a),a:1};}
+function hex(c){return'#'+[c.r,c.g,c.b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');}
+function bgOf(el){const layers=[];let img=false;for(let e=el;e;e=e.parentElement){const s=getComputedStyle(e);if(s.backgroundImage&&s.backgroundImage!=='none')img=true;const c=parse(s.backgroundColor);if(c&&c.a>0){layers.push(c);if(c.a>=1)break;}}
+let b={r:255,g:255,b:255,a:1};for(let i=layers.length-1;i>=0;i--)b=over(layers[i],b);return{b,img};}
+function run(){const out={};const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(!t)continue;const el=n.parentElement;if(!el||['SCRIPT','STYLE','NOSCRIPT','PRE'].includes(el.tagName)||el.closest('#wcag-probe,pre'))continue;const s=getComputedStyle(el);if(s.visibility==='hidden'||s.display==='none')continue;const r=el.getBoundingClientRect();if(r.width===0||r.height===0)continue;let f=parse(s.color);if(!f)continue;const{b,img}=bgOf(el);f=over(f,b);const l1=lum(f),l2=lum(b);const cr=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);const px=parseFloat(s.fontSize),wt=parseInt(s.fontWeight)||400;const large=px>=24||(px>=18.66&&wt>=700);const k=hex(f)+'|'+hex(b)+'|'+(large?'L':'N')+'|'+(img?'img':'');const o=out[k]||(out[k]={fg:hex(f),bg:hex(b),large,img,cr:Math.round(cr*100)/100,n:0,minPx:px,samples:[]});o.n++;o.minPx=Math.min(o.minPx,px);if(o.samples.length<3)o.samples.push({t:t.slice(0,50),cls:(el.className&&el.className.toString().slice(0,90))||el.tagName,tag:el.tagName,px,wt});}
+const p=document.createElement('script');p.type='application/json';p.id='wcag-probe';p.textContent=JSON.stringify(Object.values(out)).replace(/</g,'\\u003c');document.body.appendChild(p);}
+if(document.readyState==='complete')setTimeout(run,1500);else addEventListener('load',()=>setTimeout(run,1500));
+})();

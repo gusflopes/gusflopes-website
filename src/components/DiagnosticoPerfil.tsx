@@ -106,7 +106,7 @@ export function DiagnosticoPerfil({ onPerfil }: { onPerfil: (v: VisaoId) => void
             <fieldset>
               <legend className="font-sans">
                 <span className="block text-xs font-bold uppercase tracking-wider text-petroleo">{q.lente}</span>
-                <span className="mt-1 block font-serif text-[1.2rem] leading-snug text-tinta">
+                <span className="mt-1 block font-serif text-[1.2rem] leading-snug text-noite">
                   {i + 1}. {q.texto}
                 </span>
               </legend>
@@ -117,7 +117,7 @@ export function DiagnosticoPerfil({ onPerfil }: { onPerfil: (v: VisaoId) => void
                     <label
                       key={k}
                       className={`flex cursor-pointer items-start gap-3 border px-4 py-3 font-sans text-[0.9375rem] leading-relaxed transition-colors ${
-                        marcado ? 'border-laranja bg-white text-tinta' : 'border-regua text-tinta-2 hover:border-tinta-2 hover:text-tinta'
+                        marcado ? 'border-laranja bg-white text-noite' : 'border-regua text-tinta-2 hover:border-tinta-2 hover:text-noite'
                       }`}
                     >
                       <input
@@ -141,20 +141,20 @@ export function DiagnosticoPerfil({ onPerfil }: { onPerfil: (v: VisaoId) => void
         {r ? (
           <div className="border-t-2 border-t-laranja bg-white px-5 py-6 md:px-8">
             <p className="text-xs font-bold uppercase tracking-wider text-petroleo font-sans">Perfil da sua empresa</p>
-            <p className="mt-2 font-serif text-[1.75rem] leading-tight text-tinta">{VISOES[r.perfil].label}</p>
+            <p className="mt-2 font-serif text-[1.75rem] leading-tight text-noite">{VISOES[r.perfil].label}</p>
             <p className="mt-2 font-sans text-tinta-2 leading-relaxed max-w-[68ch]">{VISOES[r.perfil].tese}</p>
-            <p className="mt-4 font-sans text-tinta leading-relaxed max-w-[68ch]">
+            <p className="mt-4 font-sans text-noite leading-relaxed max-w-[68ch]">
               <strong>Com IA:</strong> {VISOES[r.perfil].ia}
             </p>
             {r.vizinho && (
               <p className="mt-3 font-sans text-sm text-tinta-2 max-w-[68ch]">
-                Ficou perto de <strong className="text-tinta">{VISOES[r.vizinho].label}</strong>: vale ler também essa leitura do radar.
+                Ficou perto de <strong className="text-noite">{VISOES[r.vizinho].label}</strong>: vale ler também essa leitura do radar.
               </p>
             )}
             <button
               type="button"
               onClick={() => onPerfil(r.perfil)}
-              className="mt-6 inline-flex items-center bg-laranja px-5 py-3 font-sans text-[0.9375rem] font-semibold text-tinta hover:bg-laranja-fundo hover:text-white transition-colors"
+              className="mt-6 inline-flex items-center bg-laranja px-5 py-3 font-sans text-[0.9375rem] font-semibold text-noite hover:bg-laranja-texto hover:text-white transition-colors"
             >
               Ver o radar para {VISOES[r.perfil].label}
             </button>
