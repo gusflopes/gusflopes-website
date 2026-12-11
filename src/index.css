@@ -20,12 +20,12 @@
    * e o laranja. Seções escuras são vidro sobre o quadro; seções de leitura são folhas claras.
    */
   --color-white: #f6f3ea; /* branco quente dos títulos sobre vidro */
-  /* Escuro */
-  --color-noite: #1c1f28; /* vidro escuro (86% sobre o quadro) e título sobre claro (13,8:1) */
-  --color-azul: #353a48; /* fio e superfície elevada sobre o escuro */
-  --color-petroleo: #3b3f4b; /* rótulo sobre claro (8,8:1) e bloco escuro sólido */
+  /* Escuro: índigo, puxado para o azul do quadro e vizinho do azul-escuro oficial da marca */
+  --color-noite: #12243a; /* vidro escuro (88% sobre o quadro) e título sobre claro (13,2:1) */
+  --color-azul: #2b3e59; /* fio e superfície elevada sobre o escuro */
+  --color-petroleo: #1f3552; /* rótulo sobre claro (10,4:1) e bloco escuro sólido */
   /* Texto sobre o escuro */
-  --color-nevoa: #dbd6c8; /* texto: 11,3:1 sólido; 6,4:1 no pior caso do vidro */
+  --color-nevoa: #dbd6c8; /* texto: 10,8:1 sólido; 7,5:1 no pior caso do vidro (quadro branco atrás) */
   --color-ocre: #c2b7a5; /* rótulo */
   --color-ceu: #bdb5a5; /* metadado */
   /* Claro */
@@ -34,11 +34,11 @@
   --color-papel-2: #e3ddcf; /* fundo rebaixado (código inline) */
   --color-regua: #d2cbb9; /* fio decorativo sobre claro */
   --color-tinta-2: #54514b; /* texto secundário sobre claro: 6,6:1 */
-  --color-ocre-escuro: #77726a; /* borda de controle: 4,0:1 no claro, 3,5:1 no escuro */
+  --color-ocre-escuro: #77726a; /* borda de controle: 4,0:1 no claro, 3,3:1 no escuro */
   /* Laranja: a única cor da interface */
-  --color-laranja: #f97316; /* botão, fios, marcas; texto escuro sobre ele 5,9:1 */
-  --color-laranja-claro: #fb923c; /* hover; link, destaque e foco sobre o escuro */
-  --color-laranja-forte: #ea580c; /* botão pressionado */
+  --color-laranja: #f97316; /* botão, fios, marcas; texto escuro sobre ele 5,6:1 */
+  --color-laranja-claro: #fb923c; /* hover; link, destaque e foco sobre o escuro (4,8:1 no pior caso do vidro) */
+  --color-laranja-forte: #ee6410; /* botão pressionado; texto escuro sobre ele 4,8:1 */
   --color-laranja-texto: #a33300; /* link e foco sobre claro: 5,8:1 papel, 5,3:1 campo, 5,1:1 papel-2 */
   /* Estado */
   --color-erro: #a3123a;
@@ -55,7 +55,7 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #101217;
+    background-color: #0b1320;
     color: var(--color-nevoa);
     text-rendering: optimizeLegibility;
   }
@@ -538,7 +538,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #101217 var(--quadro) center / cover no-repeat;
+  background: #0b1320 var(--quadro) center / cover no-repeat;
 }
 /* Janela para o quadro: onde havia uma tela gerada, vê-se o mesmo quadro, alinhado à página. */
 .janela,
@@ -546,7 +546,7 @@ img[src^='/telas/'] {
   display: block;
   width: 100%;
   height: 100%;
-  background: #101217 var(--quadro) center / cover no-repeat fixed;
+  background: #0b1320 var(--quadro) center / cover no-repeat fixed;
 }
 img[src^='/telas/'] {
   object-fit: none;
@@ -554,7 +554,7 @@ img[src^='/telas/'] {
 }
 /* Vidro escuro sobre o quadro. */
 .bg-noite {
-  background-color: rgb(28 31 40 / 0.86);
+  background-color: rgb(18 36 58 / 0.88);
   -webkit-backdrop-filter: blur(18px) saturate(1.15);
   backdrop-filter: blur(18px) saturate(1.15);
 }
@@ -617,5 +617,22 @@ main#conteudo > article > header {
   img[src^='/telas/'] {
     background-attachment: scroll;
     background-position: center 58%;
+  }
+  /* Um recorte por seção: o quadro inteiro aparece uma vez, na abertura; as outras mostram um detalhe. */
+  [aria-labelledby='eixos-title'] .janela {
+    background-size: 260% auto;
+    background-position: 70% 62%;
+  }
+  [aria-labelledby='video-title'] .janela {
+    background-size: 230% auto;
+    background-position: 22% 100%;
+  }
+  [aria-labelledby='ferramenta-title'] .janela {
+    background-size: 300% auto;
+    background-position: 6% 62%;
+  }
+  footer .janela {
+    background-size: 170% auto;
+    background-position: 50% 97%;
   }
 }
