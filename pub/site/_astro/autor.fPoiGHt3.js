@@ -1,1 +1,0 @@
-var e=`/_astro/autor.BK1VWe3j.jpg`;export{e as t};
