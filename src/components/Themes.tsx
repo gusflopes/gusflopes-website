@@ -58,7 +58,7 @@ export function Themes({ fundo }: { fundo: FundoResponsivo }) {
             <div className="lg:col-span-7">
               <p className="font-sans text-lg text-noite leading-relaxed max-w-[60ch]">
                 Antes da tecnologia, atuei em <strong className="font-semibold text-noite underline decoration-laranja decoration-[3px] underline-offset-[5px]">Direito Tributário e Contabilidade</strong>. Por isso fico à vontade em domínios cheios de regra, como precificação, tributos e finanças, e na parte que mais falta aos projetos de IA: transformar um processo de negócio em algo que um agente executa e alguém consegue auditar.
-                Hoje aplico isso como líder técnico de precificação no mais completo ecossistema de mobilidade do Brasil.
+                Hoje aplico isso como líder técnico de precificação no mais completo ecossistema de mobilidade do{"\u00A0"}Brasil.
               </p>
             </div>
           </div>

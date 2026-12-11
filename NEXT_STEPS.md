@@ -8,13 +8,20 @@ Estado das grandes fases:
 
 ---
 
-## Direção "cidade" (branch `design/paleta`, 10/12/2026): próximos passos
+## Direção "cidade" (branch `design/paleta`, fechada em 11/12/2026)
 
-Estado: direção aplicada e aprovada pelo Gustavo como caminho ("ficou boa"); a decisão de levar para o `main` fica para depois. Contexto e capturas em `design-review/direcao-cidade.html`.
+Substitui o Pincelada: o quadro original fixo atrás da página, seções escuras em vidro índigo, seções de leitura em folhas claras, interface só com neutros e laranja. Sistema descrito em `DESIGN.md`; painel visual e o antigo lado a lado em `design-review/design-system-cidade.html`. A mesma branch traz a revisão de texto da home e do rodapé (abertura, seção "sobre"), aprovada pelo Gustavo.
 
-1. **Fechar a direção visual** nesta branch: decidir o escuro (neutro `#1c1f28` atual × índigo `#12243a`, mais perto do azul da marca), variar o recorte do quadro por seção no celular, trocar o quadro por uma versão de maior resolução, remover `scripts/tela/` do build (22 MB sem uso) e refazer as imagens OG.
-2. **Design system, quando a direção estiver batida:** reescrever `DESIGN.md` (e a parte de cor do `PRODUCT.md`) a partir do código final e publicar um design system no Claude Design, com um painel visual de uma página (paleta, tipografia, componentes, o quadro) no estilo do que o Gemini gerou. Só depois do item 1: documentar antes obriga a refazer.
-3. **Revisão de conteúdo e posicionamento, em branch à parte** criada a partir desta (`design/paleta`): abertura da home e seção "sobre" com base no LinkedIn atualizado (agentes além da demo, verificação e custo; Direito e Contabilidade como argumento; o laboratório; "IA conversa, software calcula"). Copy é zona protegida: commits isolados e aval do Gustavo. Não citar o empregador pelo nome.
+Pendências desta direção:
+
+- [ ] Refazer as imagens de compartilhamento (OG) a partir do quadro e remover `scripts/tela/` do build (gera 22 MB que as páginas não usam mais).
+- [ ] Trocar `public/quadro/` por uma versão de maior resolução (hoje 1920×1080).
+- [ ] Testar em aparelho (iPhone, iPad): só foi conferido em 390×844 e 1440×900 no Chrome.
+- [ ] Medir o custo do desfoque do vidro em máquina fraca.
+- [ ] Renomear os tokens de cor para nomes de função (`ocre`, `ceu`, `petroleo` hoje são neutros ou índigo).
+- [ ] `PRODUCT.md` ainda cita os claros `#FFF8F2`/`#FDEED9` e o azul-escuro `#0B1A33` como compromisso de marca: atualizar é decisão do Gustavo.
+- [ ] `src/config/site.ts`: descrição do site e bio do autor seguem o posicionamento antigo; a home descreve o cargo de um jeito e a página Sobre de outro.
+- [ ] Publicar o design system v2 no Claude Design (o publicado lá descreve um site anterior).
 
 ---
 

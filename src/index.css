@@ -575,10 +575,13 @@ img[src^='/telas/'] {
 main#conteudo {
   background: transparent;
   padding: var(--vao);
-  display: flow-root;
 }
 main#conteudo > * + * {
   margin-top: var(--vao);
+}
+/* Páginas claras: o claro vinha do <main>; agora cada bloco sem fundo próprio é uma folha. */
+main#conteudo.bg-papel > :not(article):not([class*='bg-']) {
+  background-color: var(--color-papel);
 }
 /* Texto longo: a folha de leitura fica centrada e o quadro aparece dos dois lados. */
 main#conteudo > article > .papel,
