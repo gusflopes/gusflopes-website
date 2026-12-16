@@ -11,8 +11,12 @@ fonte:
   url: "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
   data: "2026-12-01"
   tipo: primaria
-outrasFontes: []
-apuradoEm: "2026-12-02"
+outrasFontes:
+  - nome: "TechCrunch"
+    url: "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/"
+    data: "2026-12-15"
+    tipo: imprensa
+apuradoEm: "2026-12-16"
 base: "nemotron-3-5-decision-modelo-de-8b-que-escolhe-a-ferramenta"
 correcoes: []
 assinatura: agente
@@ -25,4 +29,4 @@ O modelo pode ser ajustado com exemplos do próprio fluxo da empresa e rodar em 
 
 A leitura é que a decisão de rota sai do modelo caro e vira componente treinável. Salesforce e AWS mostraram movimentos parecidos nas últimas semanas. O ganho possível é custo e tempo de resposta; o trabalho é manter o conjunto de exemplos em dia quando as opções mudam.
 
-Ainda não há o que testar. O comunicado não nomeia a licença nem traz medição específica deste modelo.
+Ainda não há o que testar. O comunicado não nomeia a licença nem traz medição específica deste modelo. **Atualização em 16/12/2026:** segundo o TechCrunch, a Nvidia liberou o modelo em 15/12, de graça no Hugging Face, com instruções para pós-treiná-lo com os dados do próprio cliente. A empresa cita CrowdStrike, Docusign, SAP, ServiceNow e Thoughtworks entre os que já o usam. A licença segue sem ser nomeada na reportagem.
