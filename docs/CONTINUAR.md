@@ -27,7 +27,7 @@ Documento de passagem para a próxima sessão (humana ou de agente). Leia este a
 
 **No ar:** a nova identidade visual (direção **Pincelada**): telas pintadas geradas no build a partir do slug
 (`scripts/tela/`), claros quentes da Shelfye (papel `#FFF8F2`, creme `#FDEED9`), laranja de detalhe, artigo "menos
-decorado" com o header do site, favicon = ícone do Substack. Regras de cor e marca: `PRODUCT.md`; sistema visual:
+decorado" com o header do site, favicon = ícone do Substack (trocados em 31/12/2026 pelo símbolo novo, com o nome em Sora). Regras de cor e marca: `PRODUCT.md`; sistema visual:
 `DESIGN.md`; histórico das 5 rodadas e das direções: `docs/redesign-versoes.md` e `docs/redesign/HANDOFF.md`
 (branch `design/base`). Evolução e Concretismo ficam nas branches `design/evolucao` e `design/concretismo` como
 referência (Concretismo deve ser testado no projeto da reforma).

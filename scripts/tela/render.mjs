@@ -61,11 +61,11 @@ export async function texto({ conteudo, familia = 'literata', peso = 600, px = 4
   return { input: data, width: info.width, height: info.height };
 }
 
-/** Título que cabe em `maxLinhas`: tenta tamanhos decrescentes. */
-export async function tituloQueCabe({ conteudo, largura, tamanhos, maxLinhas, ...rest }) {
+/** Título que cabe em `maxLinhas` (e em `alturaMax`, se houver): tenta tamanhos decrescentes. */
+export async function tituloQueCabe({ conteudo, largura, tamanhos, maxLinhas, alturaMax = Infinity, ...rest }) {
   for (const px of tamanhos) {
     const t = await texto({ conteudo, largura, px, ...rest });
-    if (t.height <= px * (rest.entrelinha ?? 1.15) * maxLinhas + px * 0.5) return { ...t, px };
+    if (t.height <= px * (rest.entrelinha ?? 1.15) * maxLinhas + px * 0.5 && t.height <= alturaMax) return { ...t, px };
   }
   const px = tamanhos.at(-1);
   return { ...(await texto({ conteudo, largura, px, ...rest })), px };
@@ -96,44 +96,49 @@ export function telaSharp({ semente, largura, altura, escala = 1, material, para
 
 /**
  * Composição "tela + faixa sólida com título" — OG do site (faixa azul-escuro) e capa do
- * Substack (faixa papel). O fio laranja separa a pintura da faixa, como na home.
+ * Substack (faixa papel). O fio laranja separa a pintura da faixa, como na home. O logo assina embaixo.
  */
-export async function capaComTitulo({ semente, titulo, rotulo, largura = 1200, altura = 630, tema = 'noite', assinatura = 'gusflopes.dev', params }) {
+const NOITE = '#12243A'; // --color-noite do site; CORES.noite é a tinta da pintura
+const logoArquivo = (tema) => new URL(`../../src/assets/logo-${tema}.svg`, import.meta.url).pathname;
+
+export async function capaComTitulo({ semente, titulo, rotulo, largura = 1200, altura = 630, tema = 'noite', params }) {
   const claro = tema === 'papel';
-  const fundo = claro ? CORES.papel : CORES.noite;
-  const corTitulo = claro ? CORES.noite : '#F5F7FA';
+  const fundo = claro ? CORES.papel : NOITE;
+  const corTitulo = claro ? NOITE : '#F6F3EA';
   const corRotulo = claro ? '#C2410C' : CORES.laranjaClaro;
-  const corAssin = claro ? '#3D4E68' : CORES.nevoa;
   const s = largura / 1200;
   const margem = Math.round(64 * s);
   const fio = Math.max(4, Math.round(5 * s));
   const alturaTela = Math.round(altura * 0.4);
   const larguraTexto = largura - margem * 2;
+  const topoFaixa = alturaTela + fio;
+  const gap = Math.round(18 * s);
+  const alturaLogo = Math.round(38 * s);
+  const topoLogo = Math.round(altura - margem * 0.7 - alturaLogo);
+  // o título fica entre o fio e o logo, com o rótulo acima e folga dos dois lados
+  const alturaMax = topoLogo - topoFaixa - margem * 0.75 - (rotulo ? 24 * s + gap : 0);
 
-  const [tela, rot, tit, ass] = await Promise.all([
+  const [tela, rot, tit, logo] = await Promise.all([
     // a faixa pintada é a janela centrada da capa do texto, na escala fixa (1 px de arquivo = 1 px de tela)
     janelaSharp({ semente, papel: 'capa', janela: { ...centroCapa(largura, alturaTela) }, larguraArquivo: largura, params }).resize(largura, alturaTela).png().toBuffer(),
     rotulo ? texto({ conteudo: rotulo.toUpperCase(), familia: 'hanken', peso: 700, px: Math.round(21 * s), cor: corRotulo, espacamento: 0.12 }) : null,
-    tituloQueCabe({ conteudo: titulo, largura: larguraTexto, tamanhos: [58, 52, 46, 40].map((n) => Math.round(n * s)), maxLinhas: 3, familia: 'literata', peso: 600, cor: corTitulo, entrelinha: 1.12 }),
-    texto({ conteudo: assinatura, familia: 'hanken', peso: 600, px: Math.round(22 * s), cor: corAssin }),
+    tituloQueCabe({ conteudo: titulo, largura: larguraTexto, tamanhos: [58, 52, 46, 40].map((n) => Math.round(n * s)), maxLinhas: 3, alturaMax, familia: 'literata', peso: 600, cor: corTitulo, entrelinha: 1.12 }),
+    sharp(logoArquivo(claro ? 'papel' : 'noite'), { density: 300 }).resize({ height: alturaLogo }).png().toBuffer(),
   ]);
 
-  const topoFaixa = alturaTela + fio;
   const camadas = [
     { input: tela, top: 0, left: 0 },
     { input: { create: { width: largura, height: fio, channels: 4, background: CORES.laranja } }, top: alturaTela, left: 0 },
   ];
-  // bloco de texto centrado verticalmente na faixa, assinatura ancorada embaixo
-  const gap = Math.round(18 * s);
-  const baseAssin = altura - margem * 0.75 - ass.height;
+  // bloco de texto centrado verticalmente na faixa, logo ancorado embaixo
   const blocoAltura = (rot ? rot.height + gap : 0) + tit.height;
-  let y = Math.round(topoFaixa + Math.max(margem * 0.6, (baseAssin - topoFaixa - blocoAltura) / 2 - gap / 2));
+  let y = Math.round(topoFaixa + Math.max(margem * 0.4, (topoLogo - topoFaixa - blocoAltura) / 2));
   if (rot) {
     camadas.push({ input: rot.input, top: y, left: margem });
     y += rot.height + gap;
   }
   camadas.push({ input: tit.input, top: y, left: margem });
-  camadas.push({ input: ass.input, top: Math.round(baseAssin), left: margem });
+  camadas.push({ input: logo, top: topoLogo, left: margem });
 
   return sharp({ create: { width: largura, height: altura, channels: 4, background: fundo } }).composite(camadas);
 }

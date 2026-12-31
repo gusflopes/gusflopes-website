@@ -22,10 +22,10 @@ as cores e as fontes fazem o resto.
 
 | Arquivo | Uso no Substack |
 |---|---|
-| `logo.svg`, `logo-512.png` | Logo/ícone da publicação (quadrado). "g" em Literata com o ponto laranja e o fio laranja na base — é também o favicon do site (`public/favicon.svg`, cópia deste arquivo). Suba o PNG. |
+| `logo.svg`, `logo-512.png` | Logo/ícone da publicação (quadrado): o símbolo novo sobre o azul-escuro `#12243A`. Suba o PNG. O favicon do site é a versão para tamanho pequeno do mesmo desenho, com o ponto maior. |
 | `wordmark.svg`, `wordmark.png` | Wordmark horizontal com fundo transparente e texto azul-escuro: para o cabeçalho sobre fundo claro (`#FFF8F2` ou branco). |
-| `wordmark-noite.svg`, `wordmark-noite.png` | Mesma marca sobre azul-escuro `#0B1A33`, para onde o fundo for escuro (redes, e-mail com cabeçalho escuro). |
-| `capa-publicacao.png` (2400×1350) | Capa/cover da publicação (página "about", cartões de compartilhamento da home da publicação). Tela gerada (semente "Radar de IA") + faixa papel com nome e promessa. |
+| `wordmark-noite.svg`, `wordmark-noite.png` | Mesma marca para fundo azul-escuro `#12243A` (arquivo transparente), para onde o fundo for escuro (redes, e-mail com cabeçalho escuro). |
+| `capa-publicacao.png` (2400×1350) | Capa/cover da publicação (página "about", cartões de compartilhamento da home da publicação). Quadro da cidade + painel azul-escuro com o logo e o nome da newsletter. |
 | `gerar-capa.mjs` | Gera a capa de cada post. |
 | `exemplos/` | Capas geradas com títulos reais (edição #1 e um texto de Engenharia & IA). |
 
@@ -62,14 +62,12 @@ O espelho da edição no site (`/newsletter/<id>`) usa a imagem do frontmatter `
 
 ## Proveniência dos rasters
 
-Todos os PNG deste diretório são gerados por código, sem fotos nem IA de imagem:
+Origem de cada arquivo:
 
-- `logo-512.png`, `wordmark*.png`: `node docs/substack-kit/gerar-marca.mjs` — contornos da Literata SemiBold
-  (`@fontsource/literata`, licença OFL) extraídos com `opentype.js`, rasterizados com `sharp`.
-- `capa-publicacao.png`: mesmo script — tela de `scripts/tela/pincel.mjs` (semente "Radar de IA", versão do
-  gerador em `VERSAO`) + texto Literata/Hanken Grotesk (`@fontsource`, OFL) via `sharp`/Pango.
+- `logo*`, `wordmark*`, `capa-publicacao.png`: kit de marca 2.0 (31/12/2026), com o texto em curvas. O kit completo
+  (redes, ícones, manual) fica fora deste repositório.
 - `exemplos/*.png`: `gerar-capa.mjs` com os títulos reais de `src/content/newsletter/radar-semanal-01.md` e
   `src/content/insights/agent-skills-pacotes-de-contexto.md`.
 
-Regerar tudo: `node docs/substack-kit/gerar-marca.mjs` e os dois comandos de capa acima. O resultado é
+Regerar os exemplos: os dois comandos de capa acima. O resultado é
 determinístico enquanto `VERSAO` em `scripts/tela/pincel.mjs` não mudar.
