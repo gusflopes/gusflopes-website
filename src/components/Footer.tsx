@@ -5,7 +5,7 @@ import { site, newsletter, projetos, comUtm } from '../config/site';
 import { CHAMADAS } from './Header';
 import { telaRodape } from '../lib/telas';
 import { TelaPicture } from './TelaPicture';
-import logoLight from '../assets/logo.webp?url';
+import logoLight from '../assets/logo-noite.svg?url';
 
 interface FooterProps {
   rodape?: string;
@@ -34,11 +34,11 @@ export function Footer({ rodape = 'padrao', secoes = [], sobre = '/#about' }: Fo
             <div className="mb-6">
               <ImageWithFallback
                 src={logoLight}
-                alt="Gusflopes.dev"
-                width={311}
-                height={168}
+                alt="gusflopes.dev"
+                width={468}
+                height={94}
                 loading="lazy"
-                className="h-14 w-auto"
+                className="h-10 w-auto"
               />
             </div>
             <p className="font-serif text-nevoa text-base leading-relaxed max-w-xs">
