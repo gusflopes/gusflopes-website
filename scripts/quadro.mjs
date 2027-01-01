@@ -10,12 +10,20 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const RECORTE = { left: 3903, top: 17, width: 3777, height: 2125 };
-const TOM = { ganho: [0.718, 0.725, 0.753], desvio: [-3.9, -3.8, -8.9] };
+// Matriz de cor ajustada por mínimos quadrados entre a pintura e o quadro-original.png.
+const TOM = {
+  matriz: [
+    [0.8123, -0.0649, 0.0178],
+    [-0.0126, 0.8199, -0.0217],
+    [-0.0916, 0.1834, 0.6921],
+  ],
+  desvio: [-9.1, -11.9, -14],
+};
 
 const origem = process.argv[2];
 if (!origem) throw new Error('uso: node scripts/quadro.mjs <panorama.jpg>');
 const raiz = path.resolve(import.meta.dirname, '..');
-const tom = (img) => (TOM ? img.linear(TOM.ganho, TOM.desvio) : img);
+const tom = (img) => (TOM ? img.recomb(TOM.matriz).linear([1, 1, 1], TOM.desvio) : img);
 
 const recorte = await sharp(origem).extract(RECORTE).toBuffer();
 for (const w of [1920, 2880]) {
