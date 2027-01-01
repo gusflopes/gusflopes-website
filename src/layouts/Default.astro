@@ -136,8 +136,8 @@ const jsonLd = {
     <link rel="canonical" href={canonicalUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="preload" href="/quadro/cidade-1920.jpg" as="image" media="(min-width: 768px)" />
-    <link rel="preload" href="/quadro/cidade-1200.jpg" as="image" media="(max-width: 767px)" />
+    <link rel="preload" href="/quadro/cidade-2880.webp" as="image" media="(min-width: 1921px), (min-width: 768px) and (min-resolution: 1.5dppx)" />
+    <link rel="preload" href="/quadro/cidade-1920.webp" as="image" media="(max-width: 767px), (max-width: 1920px) and (max-resolution: 1.49dppx)" />
     <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />

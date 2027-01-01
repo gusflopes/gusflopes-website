@@ -524,12 +524,13 @@
  * estas regras passam por cima dos utilitários de fundo (bg-noite, bg-papel) sem tocar nos componentes.
  */
 :root {
-  --quadro: url('/quadro/cidade-1920.jpg');
+  --quadro: url('/quadro/cidade-1920.webp');
   --vao: clamp(8px, 1.1vw, 16px);
 }
-@media (max-width: 767px) {
+/* Monitor grande ou de alta densidade. Mudou aqui, mude os preloads de src/layouts/Default.astro. */
+@media (min-width: 1921px), (min-width: 768px) and (min-resolution: 1.5dppx) {
   :root {
-    --quadro: url('/quadro/cidade-1200.jpg');
+    --quadro: url('/quadro/cidade-2880.webp');
   }
 }
 /* O quadro inteiro, fixo atrás de tudo (pseudo-elemento: background-attachment fixo falha no iOS). */
