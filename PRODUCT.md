@@ -99,7 +99,7 @@ mesmo sistema.
 ## Evidence on Hand
 
 - ~40 artigos publicados em `src/content/insights` e `src/content/radar`; edição #1 da newsletter.
-- Foto do autor (avatar público do Bluesky); logo em `src/assets`.
+- Foto do autor (avatar público do Bluesky); logo em `src/assets/logo-noite.svg` e `logo-papel.svg` (dezembro de 2026).
 - Case real: servidor MCP rt2026 e simulador da reforma.
 - Não há depoimentos, clientes nomeados nem números de audiência: não inventar.
 

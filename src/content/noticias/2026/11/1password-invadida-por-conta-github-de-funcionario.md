@@ -11,8 +11,12 @@ fonte:
   url: "https://1password.com/blog/update-on-nov-2026-security-incident"
   data: "2026-11-25"
   tipo: primaria
-outrasFontes: []
-apuradoEm: "2026-11-27"
+outrasFontes:
+  - nome: "1Password (causa raiz)"
+    url: "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026"
+    data: "2026-12-17"
+    tipo: primaria
+apuradoEm: "2026-12-20"
 base: "1password-invadida-por-conta-github-de-funcionario"
 correcoes: []
 assinatura: agente
@@ -26,3 +30,5 @@ Esses serviços baixaram dados administrativos de parte dos usuários, como nome
 A leitura é sobre o caminho do ataque, não sobre o cofre: credencial de desenvolvedor, depois repositório, depois CI/CD, depois serviço em produção. A 1Password diz ter trocado todos os segredos que a pipeline guardava.
 
 O que ainda não se sabe: como a conta foi tomada e quantos usuários foram afetados. A empresa promete a análise da causa nas próximas semanas.
+
+**Atualização em 20/12/2026:** em 17/12, a 1Password publicou a causa raiz. A entrada foi um teste de código de um falso recrutador, rodado no computador pessoal de um desenvolvedor. Depois, o invasor criou uma tag de release que levou código a produção sem passar pela revisão de pull request, e workflows num branch não revisado conseguiram ler segredos do repositório. A revisão existia; a tag de release passava por fora dela.

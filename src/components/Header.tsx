@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import logo from '../assets/logo.webp?url';
+import logo from '../assets/logo-noite.svg?url';
 
 interface HeaderProps {
   pathname: string;
@@ -39,7 +39,7 @@ export function Header({ pathname: rawPathname, secoes = [] }: HeaderProps) {
     <header className="sticky top-0 z-50 bg-noite border-b border-azul">
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-[72px] flex items-center justify-between gap-6">
         <a href="/" onClick={(e) => handleClick(e, '/')} className="shrink-0">
-          <ImageWithFallback src={logo} alt="Gusflopes.dev" width={311} height={168} className="h-10 md:h-11 w-auto" />
+          <ImageWithFallback src={logo} alt="gusflopes.dev" width={468} height={94} className="h-8 md:h-9 w-auto" />
         </a>
 
         <nav aria-label="Principal" className="hidden lg:flex items-center gap-7">
