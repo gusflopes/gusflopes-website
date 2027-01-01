@@ -80,8 +80,8 @@ const CANTO: Record<QuadranteId, { x: number; y: number; anchor: 'start' | 'end'
   ferramenta: { x: 8, y: TAM - 8, anchor: 'start' },
   modelo: { x: TAM - 8, y: TAM - 8, anchor: 'end' },
 };
-/** Tons dos anéis, do centro para fora (papel e creme da paleta). */
-const TONS = ['#FDEED9', '#F9F2EC', '#F3ECE6', '#EEE7E1'];
+/** Tons dos anéis, do centro para fora (os claros de src/index.css). */
+const TONS = ['fill-papel-2', 'fill-campo', 'fill-papel', 'fill-white'];
 const SANS = 'Hanken Grotesk Variable, Hanken Grotesk, system-ui, sans-serif';
 const SERIF = 'Literata Variable, Literata, Georgia, serif';
 
@@ -139,20 +139,20 @@ function Disco({ blips, visao }: { blips: BlipNumerado[]; visao: VisaoId }) {
       className="w-full max-w-[34rem] h-auto mx-auto block"
     >
       {[3, 2, 1, 0].map((k) => (
-        <circle key={k} cx={C} cy={C} r={RAIOS[k + 1]} fill={TONS[k]} stroke="#E6D9C8" strokeWidth={1} />
+        <circle key={k} cx={C} cy={C} r={RAIOS[k + 1]} className={`${TONS[k]} stroke-regua`} strokeWidth={1} />
       ))}
-      <line x1={C - RAIOS[4]} y1={C} x2={C + RAIOS[4]} y2={C} stroke="#F97316" strokeWidth={2} />
-      <line x1={C} y1={C - RAIOS[4]} x2={C} y2={C + RAIOS[4]} stroke="#F97316" strokeWidth={2} />
+      <line x1={C - RAIOS[4]} y1={C} x2={C + RAIOS[4]} y2={C} className="stroke-laranja" strokeWidth={2} />
+      <line x1={C} y1={C - RAIOS[4]} x2={C} y2={C + RAIOS[4]} className="stroke-laranja" strokeWidth={2} />
       {ANEL_IDS.map((anel, k) => {
         const meio = (RAIOS[k] + RAIOS[k + 1]) / 2;
         return [C - meio, C + meio].map((x, i) => (
-          <text key={`${anel}-${i}`} x={x} y={C - 5} textAnchor="middle" fontSize={k === 0 ? 10 : 8.5} fontWeight={700} fill="#315B6F" fontFamily={SANS}>
+          <text key={`${anel}-${i}`} x={x} y={C - 5} textAnchor="middle" fontSize={k === 0 ? 10 : 8.5} fontWeight={700} className="fill-petroleo" fontFamily={SANS}>
             {ANEIS[anel]}
           </text>
         ));
       })}
       {QUADRANTE_IDS.map((q) => (
-        <text key={q} x={CANTO[q].x} y={CANTO[q].y} textAnchor={CANTO[q].anchor} fontSize={15} fontWeight={600} fill="#0B1A33" fontFamily={SERIF}>
+        <text key={q} x={CANTO[q].x} y={CANTO[q].y} textAnchor={CANTO[q].anchor} fontSize={15} fontWeight={600} className="fill-noite" fontFamily={SERIF}>
           {QUADRANTES[q]}
         </text>
       ))}
@@ -168,13 +168,13 @@ function Disco({ blips, visao }: { blips: BlipNumerado[]; visao: VisaoId }) {
                 cy={p.y}
                 r={11.5}
                 fill="none"
-                stroke="#0B1A33"
+                className="stroke-noite"
                 strokeWidth={1.5}
                 strokeDasharray={b.mudanca.tipo === 'novo' ? undefined : '3 2.5'}
               />
             )}
-            <circle cx={p.x} cy={p.y} r={8} fill="#F97316" />
-            <text x={p.x} y={p.y + 3} textAnchor="middle" fontSize={8.5} fontWeight={700} fill="#0B1A33" fontFamily={SANS}>
+            <circle cx={p.x} cy={p.y} r={8} className="fill-laranja" />
+            <text x={p.x} y={p.y + 3} textAnchor="middle" fontSize={8.5} fontWeight={700} className="fill-noite" fontFamily={SANS}>
               {b.n}
             </text>
           </a>
@@ -188,8 +188,8 @@ function Disco({ blips, visao }: { blips: BlipNumerado[]; visao: VisaoId }) {
 function Marca({ tracejado, anel = true }: { tracejado?: boolean; anel?: boolean }) {
   return (
     <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-      {anel && <circle cx="11" cy="11" r="9.5" fill="none" stroke="#0B1A33" strokeWidth="1.5" strokeDasharray={tracejado ? '3 2.5' : undefined} />}
-      <circle cx="11" cy="11" r={anel ? 6 : 8} fill="#F97316" />
+      {anel && <circle cx="11" cy="11" r="9.5" fill="none" className="stroke-noite" strokeWidth="1.5" strokeDasharray={tracejado ? '3 2.5' : undefined} />}
+      <circle cx="11" cy="11" r={anel ? 6 : 8} className="fill-laranja" />
     </svg>
   );
 }
