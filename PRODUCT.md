@@ -13,8 +13,9 @@ web
 
 - **Profissional técnico** (dev, tech lead, arquiteto) que acompanha IA aplicada, agentes e arquitetura e quer leitura
   sem hype para decidir o que testar. Chega por LinkedIn, Bluesky, X e busca; lê no celular e no desktop.
-- **Empresário e dono de escritório** (contabilidade, advocacia, PME) que quer entender onde a IA ajuda no negócio e
-  onde inventa. Não se reconhece em jargão de engenharia.
+- **Quem lidera tecnologia** e precisa decidir o que fazer com IA dentro de uma empresa que já existe.
+- O empresário e dono de escritório (contabilidade, advocacia, PME) **deixou de ser público deste site** (Gustavo,
+  19/12/2026): quem fala com ele é a hub67.ai. Aqui o texto pode usar o vocabulário de engenharia.
 - **Assinante da newsletter Radar de IA** (Substack): lê no e-mail e no app do Substack, toda semana.
 
 ## Product Purpose
@@ -50,6 +51,10 @@ mesmo sistema.
 - Voz: direta, sem juridiquês, sem hype; Engenharia e Negócios informativos, Bastidores pessoal.
 - Cores oficiais (confirmado em 03/10): azul-escuro com laranja (atual `#F97316`). Qualquer direção visual varia mundo,
   estrutura e tipografia, não a paleta.
+  - **Direção "Cidade" (PR #15, 11/12/2026):** os valores em uso estão no `DESIGN.md` e em `src/index.css`: escuro
+    índigo `#12243A`, claros neutros quentes, laranja `#F97316` como única cor da interface, sem tons amostrados do
+    quadro. Os valores listados abaixo (azul-escuro `#0B1A33`, claros da Shelfye, cores de apoio) são histórico das
+    rodadas anteriores.
 - Referência artística: o quadro do hero (cidade noturna em pinceladas, `docs/referencia-visual/quadro-original.png`; no build entra `src/assets/quadro.webp`) e Van Gogh são
   inspiração da marca.
 - Papéis das cores (Gustavo, 04/10, depois da rodada 3 do redesign):
@@ -101,6 +106,6 @@ mesmo sistema.
 ## Product Principles
 
 1. O texto é o produto: leitura confortável vence efeito.
-2. Falar com dois públicos sem diluir: o técnico e o empresário reconhecem-se na mesma página.
+2. Falar com quem é de tecnologia, do dev a quem lidera: o negócio entra como contexto da decisão técnica, não como segundo público (o empresário é da hub67.ai).
 3. Uma identidade, dois canais: o que o site é precisa caber no Substack.
 4. Sem hype, sem vitrine: provas reais ou nada.
