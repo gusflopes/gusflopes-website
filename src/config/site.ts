@@ -84,8 +84,9 @@ export const politicaNoticias = {
    * A1 — enquanto a data do build for anterior a esta, toda notícia individual (/noticias/<slug>/) sai com
    * `noindex, follow` e fora do sitemap. A página da semana (/noticias/semana/…), o índice /noticias/ e a
    * análise continuam indexados. 2027-01-18 = 8 semanas depois de 23/11 (o início foi antecipado para 18/11 em 18/11/2026; o prazo do noindex ficou). Para estender, mude a data; ao passar
-   * dela, o próximo deploy indexa todas as notícias publicadas (decidir antes a regra de depois, ex.: só corpo
-   * com 150 palavras ou mais).
+   * dela, vale a regra de baixo.
    */
   noindexAte: "2027-01-18",
+  /** Depois de `noindexAte`, só entra no índice a notícia com este mínimo de palavras no corpo. 0 = todas. */
+  minPalavrasIndice: 150,
 } as const;

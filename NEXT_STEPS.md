@@ -153,7 +153,7 @@ anterior ao início, então não vão ao ar mesmo se alguém tirar o `rascunho`.
 
 | # | Decisão | Onde está |
 |---|---|---|
-| A1 | O agente publica notícias no site. Notícia individual sai `noindex, follow` e fora do sitemap nas primeiras 8 semanas; o índice `/noticias/`, a página da semana e a análise ficam indexados. Só vira notícia publicada item com score ≥ 12 (regra do agente, não do site). | `politicaNoticias.noindexAte` em `src/config/site.ts` (hoje `2027-01-18`, comparado com a data do build); `noticiaSemIndice()` em `src/lib/noticias.ts`; `scripts/pos-build.mjs` tira páginas noindex do sitemap |
+| A1 | O agente publica notícias no site. Notícia individual sai `noindex, follow` e fora do sitemap nas primeiras 8 semanas; o índice `/noticias/`, a página da semana e a análise ficam indexados. Só vira notícia publicada item com score ≥ 12 (regra do agente, não do site). | `politicaNoticias.noindexAte` em `src/config/site.ts` (hoje `2027-01-18`, comparado com a data do build) e, depois dela, `minPalavrasIndice` (150); `noticiaSemIndice()` em `src/lib/noticias.ts`; `scripts/pos-build.mjs` tira páginas noindex do sitemap |
 | A4 | Reforma Tributária: só o fato e o link para o simulador, sem explicar regra. | Notícia com tema `fiscal-br` e análise com bloco `fiscal-br` mostram a caixa "Abrir o Simulador da Reforma Tributária" (UTM `utm_content=noticia-<slug>` / `analise-<id>`) |
 | A6 | Sem notícias retroativas. | `politicaNoticias.inicio = 2026-11-23`: notícia/análise com `date` anterior nunca entra no build de produção |
 | A7 | Tema `agentes` dividido em `agentes-negocio` e `agentes-engenharia` (revisão em 20/12). | `src/lib/temas.ts`; os exemplos foram migrados |
@@ -322,8 +322,8 @@ muda o status do item para `publicado`. UTM não é responsabilidade do site: os
 - **Gustavo:** criar os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no repo; mergear a
   `recalibracao-v2` no `main` (o merge é dele, então o portão libera); aplicar o ruleset do `main` (B1).
 - Desligar o GitHub Pages do repo (branch `gh-pages`, deploy na fila desde 26/04), para não haver duas origens.
-- Em ~18/01/2027 (fim das 8 semanas de noindex): decidir a regra de indexação depois do corte (ex.: só notícia com
-  150 palavras ou mais) antes de deixar a data passar; hoje, passada a data, o próximo deploy indexa todas.
+- [x] Regra de indexação depois de 18/01/2027: só notícia com 150 palavras ou mais no corpo
+  (`politicaNoticias.minPalavrasIndice`, 01/01/2027). Com as 480 notícias de hoje no ar, entrariam 134.
 - Nome da newsletter "Radar de IA" ainda em aberto (conflito com o Radar, agora o tech radar em `/radar/`).
 - Conferido em 16/11 num build de verificação no CI (run 43982070126, revertido em seguida): notícia com
   `noindex, follow`, autor `gusflopes.dev` no JSON-LD e em `article:author`, assinatura "Revisado por Gustavo em
