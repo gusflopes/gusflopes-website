@@ -138,7 +138,7 @@ A marca tem uma pintura: a cidade noturna em pinceladas (`docs/referencia-visual
 
 Três camadas, de trás para a frente:
 
-1. **O quadro**, fixo atrás da página inteira (`body::before`, `public/quadro/cidade-1920.webp`; `cidade-2880.webp` em tela grande ou de alta densidade; gerados por `scripts/quadro.mjs`).
+1. **O quadro**, fixo atrás da página inteira (`body::before`, `public/quadro/cidade-1920.webp`; `cidade-2880.webp` em tela grande ou de alta densidade; gerados por `scripts/quadro.mjs`, nas cores originais da pintura).
 2. **Vidro**: toda seção escura (`.bg-noite`: cabeçalho, aberturas, simulador, rodapé) é índigo a 88% com desfoque de 18px sobre o quadro. Em quem pede menos transparência (`prefers-reduced-transparency`) o vidro vira índigo sólido.
 3. **Folha**: toda seção de leitura é uma superfície clara e opaca (`papel` ou `campo`).
 

@@ -21,7 +21,7 @@ Pendências desta direção:
 - [ ] Medir o custo do desfoque do vidro em máquina fraca.
 - [ ] Renomear os tokens de cor para nomes de função (`ocre`, `ceu`, `petroleo` hoje são neutros ou índigo).
 - [ ] `PRODUCT.md` ainda cita os claros `#FFF8F2`/`#FDEED9` e o azul-escuro `#0B1A33` como compromisso de marca: atualizar é decisão do Gustavo.
-- [ ] `src/config/site.ts`: descrição do site e bio do autor seguem o posicionamento antigo; a home descreve o cargo de um jeito e a página Sobre de outro.
+- [x] `src/config/site.ts`: descrição do site, cargo e bio do autor no posicionamento atual (01/01/2027, PR #17).
 - [x] Publicar o design system v2 no Claude Design (31/12/2026: https://claude.ai/artifact/7k8BhsRguUgrZvdMDtDjpL, privado).
 
 ---

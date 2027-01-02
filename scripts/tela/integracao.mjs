@@ -177,7 +177,7 @@ export async function gerarTelas({ raiz, producao, log = console.log }) {
   for (const [grupo, nome, p, semente, params] of TELAS_PAPEL) papel(`${grupo}:${nome}`, grupo, nome, p, semente, params);
 
   // Entra na impressão digital das OG: mudar o logo ou o desenho da faixa refaz só elas, não as telas.
-  const VERSAO_OG = 'quadro';
+  const VERSAO_OG = 'quadro-cores-originais';
 
   // OG padrão (home e páginas sem texto próprio): a tagline em faixa sólida sob a tela
   const ogPadrao = caminhoOg('site', 'padrao');

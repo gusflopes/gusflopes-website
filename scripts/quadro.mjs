@@ -3,15 +3,16 @@
  *   node scripts/quadro.mjs <panorama.jpg>
  * A pintura inteira fica fora do Git, em personal-branding/marca-2.0/quadro/.
  *
- * O recorte e o tom repetem docs/referencia-visual/quadro-original.png (1920×1080), que é a mesma pintura,
- * menor e cerca de 30% mais escura. `TOM = null` mostra as cores da pintura como ela é.
+ * O recorte repete docs/referencia-visual/quadro-original.png (1920×1080), que é a mesma pintura, menor e
+ * cerca de 30% mais escura. O site mostra as cores da pintura como ela é (decisão de 01/01/2027); para voltar
+ * ao tom escuro, use `TOM = TOM_ESCURO`.
  */
 import path from 'node:path';
 import sharp from 'sharp';
 
 const RECORTE = { left: 3903, top: 17, width: 3777, height: 2125 };
 // Matriz de cor ajustada por mínimos quadrados entre a pintura e o quadro-original.png.
-const TOM = {
+const TOM_ESCURO = {
   matriz: [
     [0.8123, -0.0649, 0.0178],
     [-0.0126, 0.8199, -0.0217],
@@ -19,6 +20,7 @@ const TOM = {
   ],
   desvio: [-9.1, -11.9, -14],
 };
+const TOM = null;
 
 const origem = process.argv[2];
 if (!origem) throw new Error('uso: node scripts/quadro.mjs <panorama.jpg>');
