@@ -61,8 +61,15 @@ export async function getAnalises(): Promise<AnaliseEntry[]> {
   return (await getCollection('analises', (e) => publicado(e) && desdeOInicio(e))).sort(porDataDesc);
 }
 
-/** A1: notícia individual fora do índice dos buscadores até `politicaNoticias.noindexAte` (data do build). */
-export const noticiaSemIndice = () => hoje < politicaNoticias.noindexAte;
+/** Palavras do corpo em markdown, sem contar o endereço dos links. */
+const palavras = (body = '') => body.replace(/\]\([^)]*\)/g, ']').match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+
+/**
+ * A1: notícia individual fora do índice dos buscadores até `politicaNoticias.noindexAte` (data do build). Depois
+ * dessa data, só a que tem corpo curto demais (`minPalavrasIndice`) continua fora.
+ */
+export const noticiaSemIndice = (e: NoticiaEntry) =>
+  hoje < politicaNoticias.noindexAte || palavras(e.body) < politicaNoticias.minPalavrasIndice;
 
 export async function getEdicoesRadar(): Promise<EdicaoRadarEntry[]> {
   return (await getCollection('radar', publicado)).sort(porDataDesc);

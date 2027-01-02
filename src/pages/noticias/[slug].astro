@@ -40,7 +40,7 @@ const fonte = (f: typeof d.fonte) => ({ nome: f.nome, url: f.url, diaMes: diaMes
   type="article"
   publishedDate={d.date}
   autoria={autoriaDe(d.assinatura)}
-  noindex={noticiaSemIndice()}
+  noindex={noticiaSemIndice(entry)}
 >
   <NoticiaPage
     slug={entry.id}
