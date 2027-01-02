@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
 import { pintar, CORES } from './pincel.mjs';
@@ -14,8 +15,8 @@ const require = createRequire(import.meta.url);
 
 /** Fontes estáticas do @fontsource (WOFF 1) convertidas para TTF num cache local. */
 const FONTES = {
-  literata: { pacote: '@fontsource/literata', arquivo: (p) => `literata-latin-${p}-normal.woff`, nome: { 400: 'Literata', 500: 'Literata Medium', 600: 'Literata SemiBold', 700: 'Literata Bold' } },
-  hanken: { pacote: '@fontsource/hanken-grotesk', arquivo: (p) => `hanken-grotesk-latin-${p}-normal.woff`, nome: { 400: 'Hanken Grotesk', 500: 'Hanken Grotesk Medium', 600: 'Hanken Grotesk SemiBold', 700: 'Hanken Grotesk Bold' } },
+  literata: { pacote: '@fontsource/literata', arquivo: (p) => `literata-latin-${p}-normal.woff`, nome: { 400: 'Literata', 500: 'Literata Medium', 600: 'Literata SemiBold', 700: 'Literata, Bold' } },
+  hanken: { pacote: '@fontsource/hanken-grotesk', arquivo: (p) => `hanken-grotesk-latin-${p}-normal.woff`, nome: { 400: 'Hanken Grotesk', 500: 'Hanken Grotesk Medium', 600: 'Hanken Grotesk SemiBold', 700: 'Hanken Grotesk, Bold' } },
 };
 const CACHE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../node_modules/.cache/gusflopes-telas');
 
@@ -28,14 +29,11 @@ export function fonte(familia, peso) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(ttf, woffParaSfnt(fs.readFileSync(path.join(pkg, 'files', f.arquivo(peso)))));
   }
-  // vírgula final: o Pango lê o nome inteiro como família ("Literata SemiBold"), sem tratar "SemiBold" como peso
-  return { arquivo: ttf, descricao: `${f.nome[peso]},` };
+  // vírgula final: o Pango lê o nome inteiro como família ("Literata SemiBold"), sem tratar "SemiBold" como peso.
+  // O 700 é exceção: no arquivo a família é "Hanken Grotesk" e o peso é Bold; sem a vírgula no meio, cai na fonte do sistema.
+  const nome = f.nome[peso];
+  return { arquivo: ttf, descricao: nome.includes(',') ? nome : `${nome},` };
 }
-
-const centroCapa = (w, h) => {
-  const [mw, mh] = PAPEIS.capa.mestre;
-  return { x: Math.round((mw - w) / 2), y: Math.round((mh - h) / 2), w, h };
-};
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -95,13 +93,22 @@ export function telaSharp({ semente, largura, altura, escala = 1, material, para
 }
 
 /**
- * Composição "tela + faixa sólida com título" — OG do site (faixa azul-escuro) e capa do
+ * Composição "trecho do quadro + faixa sólida com título" — OG do site (faixa azul-escuro) e capa do
  * Substack (faixa papel). O fio laranja separa a pintura da faixa, como na home. O logo assina embaixo.
  */
 const NOITE = '#12243A'; // --color-noite do site; CORES.noite é a tinta da pintura
+/** A pintura da marca inteira (3840×1080), feita por scripts/quadro.mjs. */
+const PANORAMA = new URL('./panorama.webp', import.meta.url).pathname;
+/** Recorte largo da cidade: cada texto mostra um trecho (semente = slug); sem semente, a cidade inteira. */
+function trechoDoQuadro(semente, largura, altura) {
+  const w = semente ? 2400 : 3840;
+  const h = Math.round((w * altura) / largura);
+  const sorteio = semente ? crypto.createHash('sha1').update(semente).digest().readUInt32BE(0) / 2 ** 32 : 0;
+  return sharp(PANORAMA).extract({ left: Math.round((3840 - w) * sorteio), top: Math.round((930 - h) * (semente ? 0.8 : 1)), width: w, height: h }).resize(largura, altura);
+}
 const logoArquivo = (tema) => new URL(`../../src/assets/logo-${tema}.svg`, import.meta.url).pathname;
 
-export async function capaComTitulo({ semente, titulo, rotulo, largura = 1200, altura = 630, tema = 'noite', params }) {
+export async function capaComTitulo({ semente, titulo, rotulo, largura = 1200, altura = 630, tema = 'noite' }) {
   const claro = tema === 'papel';
   const fundo = claro ? CORES.papel : NOITE;
   const corTitulo = claro ? NOITE : '#F6F3EA';
@@ -119,8 +126,7 @@ export async function capaComTitulo({ semente, titulo, rotulo, largura = 1200, a
   const alturaMax = topoLogo - topoFaixa - margem * 0.75 - (rotulo ? 24 * s + gap : 0);
 
   const [tela, rot, tit, logo] = await Promise.all([
-    // a faixa pintada é a janela centrada da capa do texto, na escala fixa (1 px de arquivo = 1 px de tela)
-    janelaSharp({ semente, papel: 'capa', janela: { ...centroCapa(largura, alturaTela) }, larguraArquivo: largura, params }).resize(largura, alturaTela).png().toBuffer(),
+    trechoDoQuadro(semente, largura, alturaTela).png().toBuffer(),
     rotulo ? texto({ conteudo: rotulo.toUpperCase(), familia: 'hanken', peso: 700, px: Math.round(21 * s), cor: corRotulo, espacamento: 0.12 }) : null,
     tituloQueCabe({ conteudo: titulo, largura: larguraTexto, tamanhos: [58, 52, 46, 40].map((n) => Math.round(n * s)), maxLinhas: 3, alturaMax, familia: 'literata', peso: 600, cor: corTitulo, entrelinha: 1.12 }),
     sharp(logoArquivo(claro ? 'papel' : 'noite'), { density: 300 }).resize({ height: alturaLogo }).png().toBuffer(),

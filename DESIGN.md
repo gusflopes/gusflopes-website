@@ -138,7 +138,7 @@ A marca tem uma pintura: a cidade noturna em pinceladas (`docs/referencia-visual
 
 Três camadas, de trás para a frente:
 
-1. **O quadro**, fixo atrás da página inteira (`body::before`, `public/quadro/cidade-1920.jpg` e `cidade-1200.jpg`).
+1. **O quadro**, fixo atrás da página inteira (`body::before`, `public/quadro/cidade-1920.webp`; `cidade-2880.webp` em tela grande ou de alta densidade; gerados por `scripts/quadro.mjs`, nas cores originais da pintura).
 2. **Vidro**: toda seção escura (`.bg-noite`: cabeçalho, aberturas, simulador, rodapé) é índigo a 88% com desfoque de 18px sobre o quadro. Em quem pede menos transparência (`prefers-reduced-transparency`) o vidro vira índigo sólido.
 3. **Folha**: toda seção de leitura é uma superfície clara e opaca (`papel` ou `campo`).
 
@@ -224,8 +224,7 @@ Canto reto em tudo (`rounded.none`), exceto código inline (2px) e avatar.
 
 ## Pendências
 
-- `scripts/tela/` ainda roda no build e gera as telas antigas (22 MB); hoje só as imagens de compartilhamento (OG) as usam. Refazer as OG a partir do quadro e remover o gerador.
-- O quadro tem 1920×1080: estica em monitor grande e perde nitidez nos recortes do celular. Trocar por uma versão de maior resolução.
+- `scripts/tela/` ainda roda no build e gera as telas antigas (22 MB); as páginas não usam mais. As imagens de compartilhamento já saem do quadro (`scripts/tela/panorama.webp`), então só falta remover o gerador.
 - Não testado em aparelho (só em 390×844 no Chrome). iPad usa o quadro fixo, que o Safari do iOS pode não respeitar nas janelas.
 - Custo do desfoque em máquinas fracas não medido.
 - Renomear tokens para nomes de função; atualizar a seção de cor do `PRODUCT.md`, que ainda cita os claros antigos.

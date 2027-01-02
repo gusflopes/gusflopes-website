@@ -92,7 +92,8 @@ export function Footer({ rodape = 'padrao', secoes = [], sobre = '/#about' }: Fo
         </div>
 
         <div className="border-t border-azul pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <p className="text-ceu text-xs">
+          {/* Na virada do ano, o ano do build difere do ano no navegador até o próximo deploy */}
+          <p className="text-ceu text-xs" suppressHydrationWarning>
             © {new Date().getFullYear()} Gusflopes.dev. Todos os direitos reservados.
           </p>
           <div className="flex gap-6 text-xs text-ceu">

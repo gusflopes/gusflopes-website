@@ -83,7 +83,7 @@ export function arquivosJanela(grupo, nome, papel) {
 /**
  * Executa uma tarefa de geração (no processo principal ou num worker):
  * - `papel`: pinta cada janela do papel na maior largura e deriva as menores por redução;
- * - `og`: compõe tela + faixa sólida com o título (1200×630).
+ * - `og`: compõe um trecho do quadro + faixa sólida com o título (1200×630).
  */
 export async function executar(t) {
   const sharp = (await import('sharp')).default;
@@ -110,7 +110,7 @@ export async function executar(t) {
       await Promise.all(tarefas);
     }
   } else if (t.tipo === 'og') {
-    const img = await capaComTitulo({ semente: t.semente, titulo: t.titulo, rotulo: t.rotulo, params: t.params });
+    const img = await capaComTitulo({ semente: t.semente, titulo: t.titulo, rotulo: t.rotulo });
     await img.jpeg({ quality: QUALIDADE.jpg, mozjpeg: true }).toFile(t.arquivo);
   }
 }
@@ -177,11 +177,11 @@ export async function gerarTelas({ raiz, producao, log = console.log }) {
   for (const [grupo, nome, p, semente, params] of TELAS_PAPEL) papel(`${grupo}:${nome}`, grupo, nome, p, semente, params);
 
   // Entra na impressão digital das OG: mudar o logo ou o desenho da faixa refaz só elas, não as telas.
-  const VERSAO_OG = 'logo-08a';
+  const VERSAO_OG = 'quadro-cores-originais';
 
   // OG padrão (home e páginas sem texto próprio): a tagline em faixa sólida sob a tela
   const ogPadrao = caminhoOg('site', 'padrao');
-  job('og:padrao', `${VERSAO_OG}|${ABERTURA.semente}`, [ogPadrao], { tipo: 'og', arquivo: path.join(pub, ogPadrao), semente: ABERTURA.semente, titulo: ABERTURA.semente });
+  job('og:padrao', `${VERSAO_OG}|${ABERTURA.semente}`, [ogPadrao], { tipo: 'og', arquivo: path.join(pub, ogPadrao), titulo: ABERTURA.semente });
 
   // Faixas dos hubs e dos eixos (sem lua garantida: faixa baixa)
   for (const nome of FAIXAS) papel(`faixa:${nome}`, 'faixa', nome, 'faixa', nome, { ...(ARQUETIPO_FAIXA[nome] ? { arquetipo: ARQUETIPO_FAIXA[nome] } : {}), ...SEM_LUAS });
@@ -202,7 +202,7 @@ export async function gerarTelas({ raiz, producao, log = console.log }) {
     papel(`margem:${e.colecao}/${e.id}`, e.colecao, `${e.id}-margem`, 'margem', `${e.id}|margem`, PARAMS_MARGEM);
     if (e.colecao === 'curadoria') continue; // item externo não tem página nem OG
     const og = caminhoOg(e.colecao, e.id);
-    job(`og:${e.colecao}/${e.id}`, `${VERSAO_OG}|${e.id}|${e.title}|${e.eixo}`, [og], { tipo: 'og', arquivo: path.join(pub, og), semente: e.id, titulo: e.title, rotulo: EIXO_LABEL[e.eixo], params: paramsCapa(e.eixo) });
+    job(`og:${e.colecao}/${e.id}`, `${VERSAO_OG}|${e.id}|${e.title}|${e.eixo}`, [og], { tipo: 'og', arquivo: path.join(pub, og), semente: e.id, titulo: e.title, rotulo: EIXO_LABEL[e.eixo] });
   }
 
   const t0 = Date.now();
