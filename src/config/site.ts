@@ -10,13 +10,13 @@ export const site = {
   url: "https://gusflopes.dev",
   email: "gustavo@gusflopes.dev",
   description:
-    "Tecnologia e negócio, partes do mesmo sistema: arquitetura, plataformas e IA aplicada por Gustavo Lopes.",
+    "Tecnologia e negócio, partes do mesmo sistema: agentes de IA e arquitetura de software que funcionam além da demonstração, por Gustavo Lopes.",
 } as const;
 
 export const author = {
   name: "Gustavo Lopes",
-  role: "Especialista em Tecnologia e Negócios",
-  bio: "Especialista em Tecnologia e Negócios. Advogado, contador e engenheiro de software: aplico Direito e Contabilidade para resolver problemas de negócio com tecnologia e IA.",
+  role: "Engenheiro e arquiteto de software",
+  bio: "Engenheiro e arquiteto de software, líder técnico. Antes, advogado tributarista e contador. Escrevo sobre sistemas de agentes de IA que funcionam além da demonstração: contexto bem modelado, verificação e custo sob controle.",
 } as const;
 
 export const socials = {
